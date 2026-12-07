@@ -22,7 +22,7 @@ export const projectNotes = {
   'lookback-daily-memory-journal': {
     displayTitle: 'LookBack',
     summary: 'A leather-bound Android diary: one small thing a day (words, a photo or your voice), and on the same date a year later it comes back as a letter from your past self, so you can write back.',
-    metric: '120 Hz', finding: 'Frame timing showed the GPU, not JavaScript, was the bottleneck; caching still objects as GPU textures cut scroll jank in a 73-memory year from 19% to 1.8%. Pages shared between phones go direct over WebRTC with Ed25519-signed handshakes, so no server ever holds them.',
+    metric: '120 Hz', finding: 'Frame timing showed the GPU, not JavaScript, was the bottleneck; caching still objects as GPU textures cut scroll jank in a 73-memory year from 19% to 1.8%. Pages shared between phones go direct over WebRTC with Ed25519-signed handshakes; when phones can’t meet, they wait sealed end to end, so the server only ever holds sealed bytes.',
     annotation: 'One small thing a day.', stages: ['Write today', 'Wait a year', 'Write back'],
     liveLabel: 'Join the Play test',
   },

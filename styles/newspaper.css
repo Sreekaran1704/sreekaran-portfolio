@@ -2400,6 +2400,7 @@ input:focus-visible {
 .np-teaser-projects { --tone: var(--c-projects); }
 .np-teaser-about { --tone: var(--c-about); }
 .np-teaser-writing { --tone: var(--c-writing); }
+.np-teaser-experience { --tone: var(--c-experience); }
 
 .np-teaser:hover {
 	transform: translate(-3px, -3px);

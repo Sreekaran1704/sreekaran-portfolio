@@ -33,12 +33,12 @@ const tickerItems = [
 
 const topStories = [
 	{
-		figure: '5/5',
-		tone: 'projects',
-		kicker: 'Forecasting',
-		headline: 'ARIMA outperformed XGBoost and LightGBM across five loan series in this backtest',
-		href: '/projects/loan-default-forecasting',
-		cta: 'Read the story',
+		figure: '1 yr',
+		tone: 'experience',
+		kicker: 'Android app',
+		headline: 'LookBack lets you write back to your past self',
+		href: '/projects/lookback-daily-memory-journal',
+		cta: 'Explore the diary',
 	},
 	{
 		figure: '40.6%',

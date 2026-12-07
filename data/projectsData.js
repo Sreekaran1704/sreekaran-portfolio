@@ -6,7 +6,7 @@ export const projectsData = [
 		githubUrl: 'https://github.com/Sreekaran1704/LookBack',
 		// In a Google Play closed test: join the testers' group, then opt in on Play.
 		liveUrl: 'https://groups.google.com/g/lookback-testers',
-		downloadsNote: 'v1.3 · Google Play closed test: join the lookback-testers Google Group, then opt in at play.google.com/apps/testing/com.yearbook.app and install from Play · Android, free · The older v1.2 APK (previous design) is on GitHub releases',
+		downloadsNote: 'v1.5.1 · Google Play closed test: join the lookback-testers Google Group, then opt in at play.google.com/apps/testing/com.yearbook.app and install from Play · Android, free · The older v1.2 APK (previous design) is on GitHub releases',
 		category: 'Mobile App',
 		type: 'Project',
 		// Link-preview card, rendered from design/og-project.html?p=lookback.
@@ -15,7 +15,7 @@ export const projectsData = [
 		ProjectHeader: {
 			title: 'LookBack: A Leather Diary That Writes Back a Year Later',
 			publishDate: '2026',
-			tags: 'Product Design / React Native / Expo / Local-First / WebRTC + Ed25519 / 120 Hz Performance',
+			tags: 'Product Design / React Native / Expo / Local-First / WebRTC + End-to-End Encryption / Skia / 120 Hz Performance',
 		},
 		ProjectImages: [],
 		// Shown on the project page: a working prototype of the app, then the Play Store screenshots.
@@ -24,15 +24,19 @@ export const projectsData = [
 			shotsLayout: 'phones',
 			images: [
 				{ title: 'A letter from last year: the same day, one year ago', img: '/images/lookback/screens/1.jpg' },
-				{ title: 'Then write back, in sepia ink under the original', img: '/images/lookback/screens/2.jpg' },
-				{ title: 'Your voice on tape: up to a minute, on a little recorder', img: '/images/lookback/screens/3.jpg' },
+				{ title: 'Then write back to your past self, under the original', img: '/images/lookback/screens/2.jpg' },
+				{ title: 'Your voice on tape: up to a minute, on a little cassette', img: '/images/lookback/screens/3.jpg' },
 				{ title: 'A diary for every year, each its own book on the shelf', img: '/images/lookback/screens/4.jpg' },
 				{ title: 'Open a year and every page is there', img: '/images/lookback/screens/5.jpg' },
-				{ title: 'Draw your portrait, one frame of 35mm film', img: '/images/lookback/screens/6.jpg' },
-				{ title: 'Give a page to someone: phone to phone, encrypted', img: '/images/lookback/screens/7.jpg' },
-				{ title: 'Yours, and only yours: no ads, no tracking', img: '/images/lookback/screens/8.jpg' },
+				{ title: 'A keepsake every month, a piece for every day you write', img: '/images/lookback/screens/6.jpg' },
+				{ title: 'Every day you wrote, bound in gold', img: '/images/lookback/screens/7.jpg' },
+				{ title: 'Yours, and only yours: your paper, your cassette, no ads, no tracking', img: '/images/lookback/screens/8.jpg' },
+				{ title: 'Send them a song, right in your chat', img: '/images/lookback/screens/9.jpg' },
+				{ title: 'Just the part that says it: 5 to 30 seconds, and a line of your own', img: '/images/lookback/screens/10.jpg' },
+				{ title: 'Keep the bits of a chat that mattered', img: '/images/lookback/screens/11.jpg' },
+				{ title: 'Into today’s memory, as a little card on the page', img: '/images/lookback/screens/12.jpg' },
 			],
-			note: 'Google Play screenshots of version 1.3, made from sample memories so no real diary is shown.',
+			note: 'Screenshots of version 1.5.1, taken on the phone: the diary shots use sample memories so no real diary is shown, and the chat shots are a test chat with the friend’s name blurred.',
 		},
 		ProjectInfo: {
 			ClientHeading: 'Project Type',
@@ -45,17 +49,17 @@ export const projectsData = [
 				{
 					id: 1212,
 					title: 'Platform',
-					details: 'Android: in a Google Play closed test (1.3), with signed APKs of 1.0 to 1.2 on GitHub. The codebase is Expo / React Native, so it is cross-platform, but iOS is not released',
+					details: 'Android: in a Google Play closed test (latest build 1.5.1), with signed APKs of 1.0 to 1.2 on GitHub. The codebase is Expo / React Native; the iPhone version is written (including Sign in with Apple and report / block for App Store rules) but not released',
 				},
 				{
 					id: 1213,
 					title: 'How it was built',
-					details: 'With an AI coding assistant (Claude Code). I set the product direction, design and priorities, reviewed and tested every build on a real phone, and made the performance, privacy, security and release decisions. First commit 9 November 2026; 1.0 on 11 November, 1.1 on 17, 1.2 on 19, and 1.3 (full redesign and sharing) into Google Play testing on 23 November',
+					details: 'With an AI coding assistant (Claude Code). I set the product direction, design and priorities, reviewed and tested every build on a real phone, and made the performance, privacy, security and release decisions. First commit 9 November 2026; 1.0 on 11 November, 1.1 on 17, 1.2 on 19, 1.3 (full redesign and sharing) into Google Play testing on 23 November, then friends and chat (1.3.3, 27 November), charms, search and letters to your future self (1.4, 4 December), monthly keepsakes and a gold calendar (1.5, 5 December) and finer cassettes with a new opening (1.5.1, 6 December)',
 				},
 				{
 					id: 1214,
 					title: 'Privacy',
-					details: 'Local-first: the diary stays on the phone, with no ads and no tracking. Optional backup goes to your own Google Drive; pages you give go phone to phone and are never stored on a server',
+					details: 'Local-first: the diary stays on the phone, with no ads and no tracking. Optional backup goes to your own Google Drive. Pages and messages you send go phone to phone; when that can’t happen they wait sealed end to end, for that phone only, for at most a week',
 				},
 			],
 			ObjectivesHeading: 'Objective',
@@ -117,7 +121,12 @@ export const projectsData = [
 				{
 					title: 'Giving a page, without trusting a server',
 					details:
-						'I wanted to give a page to someone the way you hand over a letter, while keeping the promise that memories never sit in a cloud.\n\nPhone to phone: a page goes directly between the two phones over a WebRTC data channel, encrypted with DTLS, on the same Wi-Fi or across networks. There is no relay server: I accepted that a few mobile networks which block direct connections will fail (and retry) rather than route pages through a third party.\n\nSupabase only introduces phones: Google sign-in, nearby tokens over Bluetooth, a private Realtime inbox per account for short signalling notes, and push alerts through Firebase Cloud Messaging when the app is closed. Notes go through a database function (send_note) that stamps the real sender, and clients can’t write to the Realtime tables directly.\n\nSigned handshakes: each phone has an Ed25519 key kept in secure storage. Each side signs its connection offer, which contains the encryption fingerprint, and the other side checks it against the key saved for that person, from their QR code or first contact (trust on first use). A mismatch drops the connection, so even a compromised server can’t read or redirect a page in transit.\n\nBugs only real phones showed: signalling notes sometimes arrived twice and made two connections that broke each other (every note is now handled once, and the handshake is single-flight); and Android’s first WebRTC connection in a fresh run found no network addresses (a throwaway warm-up connection fixes it).',
+						'I wanted to give a page to someone the way you hand over a letter, while keeping the promise that memories never sit in a cloud.\n\nPhone to phone: a page goes directly between the two phones over a WebRTC data channel, encrypted with DTLS, on the same Wi-Fi or across networks. There is no relay server: I accepted that a few mobile networks which block direct connections will fail (and retry) rather than route pages through a third party.\n\nSupabase only introduces phones: Google sign-in, nearby tokens over Bluetooth, a private Realtime inbox per account for short signalling notes, and push alerts through Firebase Cloud Messaging when the app is closed. Notes go through a database function (send_note) that stamps the real sender, and clients can’t write to the Realtime tables directly.\n\nSigned handshakes: each phone has an Ed25519 key kept in secure storage. Each side signs its connection offer, which contains the encryption fingerprint, and the other side checks it against the key saved for that person, from their QR code or first contact (trust on first use). A mismatch drops the connection, so even a compromised server can’t read or redirect a page in transit.\n\nA sealed mailbox for when phones can’t meet (1.3.2, built for long-distance couples): if the other phone doesn’t answer in 4 seconds, the page is sealed for that phone only (X25519 derived from its Ed25519 key, HKDF, XChaCha20-Poly1305), signed with yours, and left in a mailbox. It is picked up the next time they open the app and deleted once kept; after 7 days it goes back to the giver. The server only ever holds sealed bytes, and it runs on the existing free Supabase project, with no paid relay.\n\nBugs only real phones showed: signalling notes sometimes arrived twice and made two connections that broke each other (every note is now handled once, and the handshake is single-flight); and Android’s first WebRTC connection in a fresh run found no network addresses (a throwaway warm-up connection fixes it).',
+				},
+				{
+					title: 'After the redesign: friends, chat and things to come back for',
+					details:
+						'Tester feedback drove 1.3.3 (“sharing is slow”, “making the portrait is tiring”). Friends work like Snapchat: both people add each other with a QR code. Once a page has passed between two friends, a chat opens with text, voice messages, reactions, delivery and seen ticks, and delete for everyone until it’s seen. Every message is sealed end to end, the same way as a page. Shared pages and chats back up to each person’s own Google Drive.\n\n1.4 added a charm for each day written, a little diary per month that you wear on your portrait. It also added search across the diary, letters to your future self that stay sealed until a chosen day, a bound year in review, and songs in chat: search a song, pick 5 to 30 seconds, add a line.\n\n1.5 added one keepsake a month, built a piece for every day you write: a gilt diary’s studs, a mantel clock’s hour marks, a portrait frame’s pearls. When the month ends it is placed where it belongs, finished or half made. A calendar shows written days gold-stamped and chained in runs. In a chat, Memories crumbles the conversation to dust (one Skia runtime shader) and the shared pages fall into place. You can swipe back on every page.\n\n1.5.1 made the cassettes finer: one SVG drawing serves the app, the widget and all 24 launcher icons, with wound tape, moulded hubs, countersunk screws and engraved lettering. It also has a new opening: the tape winds on, draws out onto the first ruled line of today’s page, and the dark sheet parts along it.',
 				},
 				{
 					title: 'Retention without nagging',
@@ -132,7 +141,7 @@ export const projectsData = [
 				{
 					title: 'Engineering: the 120 Hz pass',
 					details:
-						'All numbers were measured on a real phone (OnePlus Nord 5) with Android’s own frame-timing tools and Perfetto traces.\n\nRefresh rate: the app ran at the phone’s default 90 Hz. A native config plugin now requests the fastest display mode, capped at 120 Hz.\n\nScrolling a year of 73 memories: janky frames fell from 19% to 1.8%, and GPU time per frame from 11–12 ms to 6 ms, inside the 8.3 ms budget at 120 Hz.\n\nHome and Settings: janky frames while scrolling Home fell from 9.2% to 0–0.3%, and idle GPU time from 12 ms to about 5 ms per frame. Settings went from 16.6 ms to 5.5 ms per frame.\n\nOpening things: the slowest frame when opening a memory went from about 1 s to about 20 ms; opening a diary, from 150 ms to 44 ms.\n\nSwiping between the main pages: a hand-built JavaScript slider never felt attached to the finger, so I replaced it with Android’s native pager: 0.3% janky frames, 9 ms median.\n\nDownload size: the release APK went from 179 MB to 58 MB with an arm64-only build.',
+						'All numbers were measured on a real phone (OnePlus Nord 5) with Android’s own frame-timing tools and Perfetto traces.\n\nRefresh rate: the app ran at the phone’s default 90 Hz. A native config plugin now requests the fastest display mode, capped at 120 Hz.\n\nScrolling a year of 73 memories: janky frames fell from 19% to 1.8%, and GPU time per frame from 11–12 ms to 6 ms, inside the 8.3 ms budget at 120 Hz.\n\nHome and Settings: janky frames while scrolling Home fell from 9.2% to 0–0.3%, and idle GPU time from 12 ms to about 5 ms per frame. Settings went from 16.6 ms to 5.5 ms per frame.\n\nOpening things: the slowest frame when opening a memory went from about 1 s to about 20 ms; opening a diary, from 150 ms to 44 ms.\n\nSwiping between the main pages: a hand-built JavaScript slider never felt attached to the finger, so I replaced it with Android’s native pager: 0.3% janky frames, 9 ms median.\n\nDownload size: the release APK went from 179 MB to 58 MB with an arm64-only build.\n\nLater passes, the same way: Chat → Memories, slowest frame 46 ms → under 9.3 ms during the motion, by keeping both lists built. The opening animation: no frame over 8.4 ms from the cassette’s arrival to Home. Its clock only starts once frames arrive on time, and nothing in React changes while it runs. Opening the Look page: about a second of building, then a 167 ms frame, became one ~30 ms frame before the slide. Each cassette went from about 150 native views to one Skia view painted once into a picture, about 20 ms → 3 ms each.',
 				},
 				{
 					title: 'How the frames were won',
@@ -142,12 +151,12 @@ export const projectsData = [
 				{
 					title: 'Architecture and quality',
 					details:
-						'Repository pattern: all data access goes through repositories, so Drive backup and sharing plugged in without touching any screen.\n\nVersioned SQLite migrations: 10 schema versions tracked with PRAGMA user_version, and a shipped migration is never edited.\n\nTested core logic: dates and leap years, on-this-day matching, notification planning, backup merging, the sharing protocol, signed identity, portraits, polaroid text layout, voice rules, year layout, the icon’s mood and paper themes are pure modules with no React Native imports, covered by 168 unit tests in 17 suites.\n\nNative config without hand-edited native code: Expo config plugins for 120 Hz, release signing and optional hardware features (so Play doesn’t hide the app from tablets and Chromebooks). Scripts (Skia / CanvasKit) draw the icons, splash and Play feature graphic, and the eight Play screenshots are rendered from an HTML panorama with headless Chrome, from sample data so no real diary content is published.',
+						'Repository pattern: all data access goes through repositories, so Drive backup and sharing plugged in without touching any screen.\n\nVersioned SQLite migrations: 17 schema versions tracked with PRAGMA user_version, and a shipped migration is never edited.\n\nTested core logic: dates and leap years, on-this-day matching, notification planning, backup merging, the sharing protocol, signed identity, portraits, polaroid text layout, voice rules, year layout, the icon’s mood and paper themes are pure modules with no React Native imports, as are the sealed mailbox, chat, mentions and keepsakes. They are covered by 329 unit tests in 37 suites.\n\nNative config without hand-edited native code: Expo config plugins for 120 Hz, release signing and optional hardware features (so Play doesn’t hide the app from tablets and Chromebooks). Scripts (Skia / CanvasKit) draw the icons, splash and Play feature graphic, and the eight Play screenshots are rendered from an HTML panorama with headless Chrome, from sample data so no real diary content is published.',
 				},
 				{
 					title: 'Shipping, and shipping again',
 					details:
-						'Signed releases: a release signing key kept outside the repo; every APK’s signer and SHA-256 checked and published on GitHub. Before going public I ran a secrets audit, and later answered GitHub secret-scanning alerts by restricting the (public-by-design) Firebase key to the app’s package and signing key.\n\nOne key for GitHub and Play: I uploaded the same key to Play App Signing, so a GitHub install updates cleanly from Play and nobody loses their memories.\n\nA release-process lesson: in 1.2, Gradle reused a cached developer build, so the release briefly shipped a hidden developer panel. Clean rebuilds are now a required release step.\n\nGoogle Play: content rating, Data safety form, privacy policy and account-deletion page, store listing and graphics are done, and 1.3.0 is in a closed test. New personal developer accounts need 12+ testers for 14 days before production; that test is running. It is not public on Play yet.\n\nI built LookBack with an AI coding assistant, acting as product owner and tech lead: setting the direction, reviewing every build on a real device, and deciding what to measure, what to cut and what to ship.',
+						'Signed releases: a release signing key kept outside the repo; every APK’s signer and SHA-256 checked and published on GitHub. Before going public I ran a secrets audit, and later answered GitHub secret-scanning alerts by restricting the (public-by-design) Firebase key to the app’s package and signing key.\n\nOne key for GitHub and Play: I uploaded the same key to Play App Signing, so a GitHub install updates cleanly from Play and nobody loses their memories.\n\nA release-process lesson: in 1.2, Gradle reused a cached developer build, so the release briefly shipped a hidden developer panel. Clean rebuilds are now a required release step.\n\nGoogle Play: content rating, Data safety form, privacy policy and account-deletion page, store listing and graphics are done, and the app is in a closed test (1.3.0 first; 1.5.1 is the latest build). New personal developer accounts need 12+ testers for 14 days before production; that test is running. It is not public on Play yet.\n\nI built LookBack with an AI coding assistant, acting as product owner and tech lead: setting the direction, reviewing every build on a real device, and deciding what to measure, what to cut and what to ship.',
 				},
 			],
 			SocialSharingHeading: '',
