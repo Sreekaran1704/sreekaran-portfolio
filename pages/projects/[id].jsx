@@ -7,6 +7,7 @@ import Link from 'next/link';
 import ProjectVideo from '../../components/projects/ProjectVideo';
 import ConnectHeadDemo from '../../components/projects/ConnectHeadDemo';
 import LookBackDemo from '../../components/projects/LookBackDemo';
+import DiaryOpening from '../../components/projects/lookback/DiaryOpening';
 
 // Some data strings carry a literal "&amp;".
 const decode = (text = '') => text.replace(/&amp;/g, '&');
@@ -34,6 +35,7 @@ function ProjectSingle({ project }) {
 	const tech = info.Technologies[0];
 	const note = projectNotes[project.url];
 	const media = project.ProjectMedia;
+	const hasDiaryOpening = media?.demo === 'lookback';
 	// An app with files to download offers one button per platform in place of the live link.
 	const links = [
 		...(project.downloads
@@ -41,6 +43,27 @@ function ProjectSingle({ project }) {
 			: [project.liveUrl && project.liveUrl !== '#' && { href: project.liveUrl, label: note?.liveLabel || 'Live site' }]),
 		project.githubUrl && project.githubUrl !== '#' && { href: project.githubUrl, label: 'GitHub' },
 	].filter(Boolean);
+	const projectLinks = (
+		<>
+			{links.length > 0 && (
+				<div className="fh-study-links">
+					{links.map((link, i) => (
+						<a
+							key={link.href}
+							href={link.href}
+							target="_blank"
+							rel="noopener noreferrer"
+							className={`notice-link-btn ${i > 0 && !link.download ? 'notice-link-outline' : ''}`}
+							aria-label={link.download ? `${link.label}: ${project.title}` : `${link.label} for ${project.title}`}
+						>
+							{link.label} {link.download ? <FiDownload aria-hidden="true" /> : <FiArrowUpRight aria-hidden="true" />}
+						</a>
+					))}
+				</div>
+			)}
+			{project.downloadsNote && <p className="pj-downloads-note">{project.downloadsNote}</p>}
+		</>
+	);
 
 	return (
 		<div className="reader project-detail-page px-6 py-8 sm:px-10 lg:px-16">
@@ -62,31 +85,20 @@ function ProjectSingle({ project }) {
 						{project.ProjectHeader.publishDate} · {decode(project.ProjectHeader.tags)}
 					</p>
 
-					{links.length > 0 && (
-						<div className="fh-study-links">
-							{links.map((link, i) => (
-								<a
-									key={link.href}
-									href={link.href}
-									target="_blank"
-									rel="noopener noreferrer"
-									className={`notice-link-btn ${i > 0 && !link.download ? 'notice-link-outline' : ''}`}
-									aria-label={link.download ? `${link.label}: ${project.title}` : `${link.label} for ${project.title}`}
-								>
-									{link.label} {link.download ? <FiDownload aria-hidden="true" /> : <FiArrowUpRight aria-hidden="true" />}
-								</a>
-							))}
-						</div>
-					)}
-
-					{project.downloadsNote && <p className="pj-downloads-note">{project.downloadsNote}</p>}
-
-					{media?.demo && (
+					{!hasDiaryOpening && projectLinks}
+					{media?.demo && !hasDiaryOpening && (
 						<a href="#live-prototype" className="pj-try-line">
 							<span className="chd-stage-pulse" aria-hidden="true" /> You can try the app’s interface below, no download needed <span aria-hidden="true">↓</span>
 						</a>
 					)}
 				</header>
+
+				{hasDiaryOpening && (
+					<>
+						<DiaryOpening />
+						{projectLinks}
+					</>
+				)}
 
 				{/* Everything a skimming reader needs, before any section is opened. */}
 				<section className="rd-glance" aria-label="At a glance">

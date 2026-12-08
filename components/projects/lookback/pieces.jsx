@@ -3,7 +3,7 @@
 // letters from your past self in airmail envelopes, the volumes on the walnut bookshelf, and the tape recorder.
 
 import { useEffect, useId, useRef, useState } from 'react';
-import { type, useTheme, withAlpha, mixHex } from './theme';
+import { CASSETTES, type, useTheme, withAlpha, mixHex } from './theme';
 import { diaryDate, displayDate, formatVoiceMs, mulberry32, planWords, replyLabel, seededRng, shortDay, useFrame, yearsAgoLabel, yearsBetween, parseDate } from './lib';
 import { ActionRow, Icon, PillButton, Texture } from './ui';
 
@@ -63,66 +63,20 @@ export function Photo({ photo }) {
 
 /* ---------- The cassette (Cassette.tsx) ---------- */
 
-const CASS = { label: '#F4F1EA', band: '#E9DFC4', stripe: '#C8372B', tape: '#4A2E1F', tapeEdge: '#2E1C12', hub: '#F2F2F0', window: '#2A211C', ink: '#23304A' };
-
-/** A 90s compact cassette (100 × 63 units): screws, a paper label with "A" and the title, the window, hubs, band. */
-export function Cassette({ width, title, detail, played = 0.15, spinning = false }) {
-	const u = width / 100;
+// These sprite sheets use the native app’s cassette shell and separately drawn hubs.
+export function Cassette({ width, title, detail, played = 0.15, spinning = false, variant }) {
+	const { cassette } = useTheme();
+	const row = Math.max(0, CASSETTES.indexOf(variant ?? cassette));
+	const column = played < 0.33 ? 0 : played < 0.67 ? 1 : 2;
 	const h = width * 0.63;
-	const hubR = 7.5 * u;
-	const hubs = [29 * u, 71 * u];
-	const packMin = 9 * u;
-	const packMax = 17 * u;
-	const packs = [packMin + (packMax - packMin) * (1 - played), packMin + (packMax - packMin) * played];
-	const WL = 14 * u;
-	const WT = 21.5 * u;
-	const screws = [
-		[1.5 * u, 1.5 * u],
-		[width - 5.5 * u, 1.5 * u],
-		[1.5 * u, h - 5.5 * u],
-		[width - 5.5 * u, h - 5.5 * u],
-		[width / 2 - 1.8 * u, h - 13.5 * u],
-	];
+	const darkLabel = ['black', 'blue'].includes(CASSETTES[row]);
 	return (
-		<span className="lb-cass" style={{ width, height: h, borderRadius: 3 * u, borderWidth: Math.max(1, 0.6 * u), boxShadow: `0 ${2 * u}px ${4 * u}px rgba(0,0,0,0.35)` }}>
-			<span className="lb-abs" style={{ left: WL, top: WT, width: 72 * u, height: 19.5 * u, borderRadius: 2.2 * u, overflow: 'hidden', background: CASS.window, border: `${0.6 * u}px solid #55555A` }}>
-				{hubs.map((x, i) => (
-					<span key={`p${i}`} className="lb-abs" style={{ left: x - WL - packs[i], top: 31 * u - WT - packs[i], width: packs[i] * 2, height: packs[i] * 2, borderRadius: '50%', background: `radial-gradient(circle, ${CASS.tape} 40%, ${CASS.tapeEdge} 100%)` }} />
-				))}
-				<span className="lb-abs" style={{ left: 0, right: 0, bottom: 1.5 * u, height: 0.9 * u, background: CASS.tape }} />
-				{hubs.map((x, i) => (
-					<span key={`h${i}`} className={`lb-abs lb-hub${spinning ? ' is-spinning' : ''}`} style={{ left: x - WL - hubR, top: 31 * u - WT - hubR, width: hubR * 2, height: hubR * 2, boxShadow: `inset 0 0 0 ${0.6 * u}px #BDBDBB` }}>
-						<span style={{ width: hubR * 0.95, height: hubR * 0.95, borderRadius: '50%', background: '#1A1A1A' }} />
-						{[0, 60, 120].map((a) => (
-							<span key={a} className="lb-abs" style={{ width: 1.3 * u, height: hubR * 1.3, background: CASS.hub, transform: `rotate(${a}deg)` }} />
-						))}
-					</span>
-				))}
-				<span className="lb-abs" style={{ inset: 0, background: 'linear-gradient(160deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.04) 35%, rgba(0,0,0,0.25) 100%)' }} />
-			</span>
-			<span className="lb-abs" style={{ left: 6 * u, right: 6 * u, top: 17.6 * u, height: 1.6 * u, background: CASS.stripe }} />
-			<span className="lb-abs lb-row" style={{ left: 6 * u, right: 6 * u, top: 4 * u, height: 13.6 * u, borderRadius: 1.2 * u, background: CASS.label, padding: `0 ${2 * u}px`, gap: 2 * u }}>
-				<span style={{ width: 7 * u, height: 7 * u, background: '#4A2A3A', color: CASS.label, fontSize: 5 * u, lineHeight: `${7 * u}px`, fontWeight: 700, textAlign: 'center', fontFamily: 'Georgia, serif', flexShrink: 0 }}>A</span>
-				<span style={{ flex: 1, minWidth: 0, height: 10 * u, display: 'flex', flexDirection: 'column', justifyContent: 'flex-end' }}>
-					<span style={{ ...type.hand, color: CASS.ink, fontSize: 8 * u, lineHeight: `${9.5 * u}px`, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{title}</span>
-					<span style={{ height: Math.max(0.5, 0.4 * u), background: '#9A9A9A' }} />
-				</span>
-			</span>
-			<span className="lb-abs lb-row" style={{ left: 6 * u, right: 6 * u, top: 44 * u, height: 7 * u, borderRadius: 0.8 * u, background: CASS.band, justifyContent: 'space-between', padding: `0 ${2 * u}px`, overflow: 'hidden' }}>
-				<span style={{ ...type.stamp, color: '#2A2118', fontSize: 4 * u, lineHeight: `${5 * u}px`, letterSpacing: 0.4 * u, position: 'relative' }}>LOOKBACK</span>
-				<span className="lb-abs" style={{ left: 40 * u, top: 0, bottom: 0, width: 12 * u, background: CASS.stripe, opacity: 0.85 }} />
-				<span style={{ ...type.stamp, color: '#2A2118', fontSize: 4 * u, lineHeight: `${5 * u}px`, letterSpacing: 0.2 * u, position: 'relative' }}>{detail ?? 'C·60'}</span>
-			</span>
-			<span className="lb-abs lb-row" style={{ left: 20 * u, right: 20 * u, bottom: 0, height: 9 * u, borderRadius: `${2 * u}px ${2 * u}px 0 0`, background: '#141416', border: `${0.4 * u}px solid #3A3A3D`, justifyContent: 'space-evenly' }}>
-				{[3.5, 2.5, 2.5, 3.5].map((s, i) => (
-					<span key={i} style={{ width: s * u, height: s * u, borderRadius: '50%', background: '#050505' }} />
-				))}
-			</span>
-			{screws.map(([l, t]) => (
-				<span key={`${l}-${t}`} className="lb-abs lb-screw" style={{ left: l, top: t, width: 3.6 * u, height: 3.6 * u }}>
-					<span style={{ width: 2.4 * u, height: Math.max(0.5, 0.5 * u), background: '#555', transform: 'rotate(45deg)' }} />
-				</span>
+		<span className="lb-native-cassette" style={{ width, height: h, backgroundPosition: `${column * 50}% ${row * 20}%` }} aria-hidden="true">
+			{[29, 71].map((x) => (
+				<span key={x} className={`lb-native-reel${spinning ? ' is-spinning' : ''}`} style={{ left: `${x - 7}%`, backgroundPosition: `0 ${row * 20}%` }} />
 			))}
+			<span className="lb-native-cassette-label" style={{ ...type.hand, fontSize: width * 0.09, color: darkLabel ? '#f3e8cf' : '#291914' }}>{title}</span>
+			{width >= 88 && detail ? <span className="lb-native-cassette-length" style={{ fontSize: width * 0.048, color: darkLabel ? '#f3e8cf' : '#291914' }}>{detail}</span> : null}
 		</span>
 	);
 }

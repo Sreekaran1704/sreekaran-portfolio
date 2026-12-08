@@ -2,23 +2,35 @@
 // Years · Write · Shared · You), pages you open pushed on top, the round Write button, notes that ease up, and the
 // volume flying off the shelf. The visitor's own pages and choices live only in this browser.
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { makeTheme, ThemeContext, control } from './theme';
-import { addDays, hashString, loadStored, sampleEntries, saveStored, shiftYears, toLocalDate, useReducedMotion } from './lib';
+import { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
+import { DEFAULT_LOOK, makeTheme, ThemeContext, control } from './theme';
+import { addDays, displayDate, hashString, loadStored, onThisDay, sampleEntries, saveStored, shiftYears, toLocalDate, useReducedMotion } from './lib';
 import { PaperTabs, Stitches, Texture, Toast, Icon, WashIn } from './ui';
 import { type } from './theme';
 import { randomPortrait, defaultPortrait } from './portrait';
-import { BookFlight, EntryScreen, GiveScreen, HomeScreen, MemoryScreen, PersonSeal, PortraitScreen, SettingsScreen, SharedScreen, WelcomeScreen, YearScreen, YearsScreen, YouScreen } from './screens';
+import { BookFlight, EntryScreen, GiveScreen, HomeScreen, LookScreen, MemoryScreen, PersonSeal, PortraitScreen, SettingsScreen, WelcomeScreen, YearScreen, YearsScreen, YouScreen } from './screens';
+import { CalendarScreen, FutureComposeScreen, FutureLetterScreen, FutureScreen, KeepsakesScreen, ReviewScreen, SearchScreen } from './ExtraScreens';
+import { ChatInbox, ChatScreen } from './Chat';
 
 const STORE = 'lb-demo-v13';
 const SCREEN_W = 363;
 const TABS = [
 	{ key: 'home', label: 'Home', icon: 'home' },
 	{ key: 'years', label: 'Years', icon: 'library' },
-	{ key: 'shared', label: 'Shared', icon: 'mail' },
+	{ key: 'shared', label: 'Chat', icon: 'mail' },
 	{ key: 'you', label: 'You', icon: 'person' },
 ];
-const EMPTY = { mine: [], edits: {}, deleted: [], profile: { name: '', portrait: null }, reminder: { enabled: true, hour: 20, minute: 0 }, autoAccept: true };
+const EMPTY = {
+	mine: [],
+	edits: {},
+	deleted: [],
+	profile: { name: '', portrait: null },
+	reminder: { enabled: true, hour: 20, minute: 0 },
+	autoAccept: true,
+	futureLetters: [],
+	chatMessages: [],
+	chatReactions: {},
+};
 
 /** A page given to you by a sample friend (GiftArrival / the Shared page), so the flow is there to see. */
 function samplePeople(today) {
@@ -61,7 +73,7 @@ async function blobToData(url) {
 	});
 }
 
-export default function LookBackApp({ look, onLook }) {
+export default function LookBackApp({ look, onLook, controlsRef }) {
 	const theme = makeTheme(look);
 	const reduce = useReducedMotion();
 	const [today] = useState(() => toLocalDate());
@@ -89,8 +101,14 @@ export default function LookBackApp({ look, onLook }) {
 	const [tab, setTab] = useState(0);
 	const [stack, setStack] = useState([]);
 	const [leaving, setLeaving] = useState(null);
+	const [flight, setFlight] = useState(null);
+	const routeIndex = useRef(0);
 	const top = stack[stack.length - 1];
-	const go = useCallback((route) => setStack((s) => [...s, { ...route, key: `${route.name}-${Date.now()}` }]), []);
+	const routeWithKey = useCallback((route) => ({ ...route, key: `${route.name}-${++routeIndex.current}` }), []);
+	const go = useCallback((route) => {
+		const next = routeWithKey(route);
+		setStack((s) => [...s, next]);
+	}, [routeWithKey]);
 	const back = useCallback(() => {
 		setStack((s) => {
 			if (!s.length) return s;
@@ -107,10 +125,28 @@ export default function LookBackApp({ look, onLook }) {
 		toastTimer.current = setTimeout(() => setToastText(''), 2200);
 	}, []);
 
+	useImperativeHandle(controlsRef, () => ({
+		launch(destination) {
+			const latest = onThisDay(entries, today)[0];
+			const available = {
+				letter: { tab: 0, route: latest && { name: 'memory', id: latest.id } },
+				write: { tab: 0, route: { name: 'entry' } },
+				years: { tab: 1 },
+				chat: { tab: 2, route: { name: 'chat', person: people[0] } },
+				look: { tab: 3, route: { name: 'look' } },
+			};
+			const target = available[destination];
+			if (!target) return;
+			setLeaving(null);
+			setFlight(null);
+			setTab(target.tab);
+			setStack(target.route ? [routeWithKey(target.route)] : []);
+		},
+	}), [entries, people, routeWithKey, today]);
+
 	/* ---------- A volume off the shelf ---------- */
 
 	const rootRef = useRef(null);
-	const [flight, setFlight] = useState(null);
 	const openYear = (year, rect) => {
 			const root = rootRef.current?.getBoundingClientRect();
 			const k = root ? root.width / SCREEN_W : 1;
@@ -125,7 +161,9 @@ export default function LookBackApp({ look, onLook }) {
 	/* ---------- Changing the diary ---------- */
 
 	const saveMine = (entry) =>
-		update((s) => ({ ...s, mine: [...s.mine.filter((e) => e.localDate !== entry.localDate), entry], deleted: entry.id.startsWith('seed-') ? s.deleted : s.deleted }));
+		update((s) => ({ ...s, mine: [...s.mine.filter((e) => e.localDate !== entry.localDate), entry] }));
+	const todayId = `mine-${today}`;
+	const todayEntry = entries.find((e) => e.localDate === today && e.id === todayId);
 	const keepVoice = (entry) => {
 		if (!entry.voice?.url?.startsWith('blob:')) return;
 		blobToData(entry.voice.url).then((data) => {
@@ -135,6 +173,51 @@ export default function LookBackApp({ look, onLook }) {
 	const app = {
 		entries,
 		today,
+		tomorrow: addDays(today, 1),
+		futureLetters: store.futureLetters,
+		chatMessages: store.chatMessages,
+		chatReactions: store.chatReactions,
+		reactToChat: (id, reaction) => update((s) => ({ ...s, chatReactions: { ...s.chatReactions, [id]: reaction } })),
+		sealLetter: (text, opensOn) => {
+			const createdAt = Date.now();
+			update((s) => ({ ...s, futureLetters: [{ id: `letter-${createdAt}-${s.futureLetters.length}`, text, opensOn }, ...s.futureLetters] }));
+			toast(`Sealed until ${displayDate(opensOn)}`);
+		},
+		addChatMessage: async ({ text = '', clip, voice }) => {
+			const createdAt = Date.now();
+			let savedVoice = voice;
+			if (voice?.url?.startsWith('blob:')) {
+				let data;
+				try {
+					data = await blobToData(voice.url);
+				} catch {
+					data = null;
+				} finally {
+					URL.revokeObjectURL(voice.url);
+				}
+				if (!data) {
+					toast('That recording could not be saved. Try a shorter voice message.');
+					return;
+				}
+				savedVoice = { ...voice, url: data };
+			}
+			update((s) => ({
+				...s,
+				chatMessages: [...s.chatMessages, { id: `message-${createdAt}-${s.chatMessages.length}`, text, clip, voice: savedVoice, createdAt }]
+					.sort((a, b) => (a.createdAt ?? 0) - (b.createdAt ?? 0)),
+			}));
+		},
+		keepChatExcerpt: (excerpt) => {
+			update((s) => {
+				const existing = s.mine.find((entry) => entry.id === todayId);
+				const page = existing ?? { id: todayId, localDate: today, text: '', photo: null, voice: null, reply: null, createdAt: today };
+				const excerpts = page.chatExcerpts ?? [];
+				if (excerpts.some((item) => item.id === excerpt.id)) return s;
+				return { ...s, mine: [...s.mine.filter((entry) => entry.id !== todayId), { ...page, chatExcerpts: [...excerpts, excerpt] }] };
+			});
+			toast('Kept on today’s page');
+			go({ name: 'memory', id: todayId });
+		},
 		profile: store.profile,
 		setProfile: (profile) => update((s) => ({ ...s, profile })),
 		reminder: store.reminder,
@@ -163,7 +246,7 @@ export default function LookBackApp({ look, onLook }) {
 			toast(`Kept until ${shiftYears(today, 1).slice(0, 4)} · ${new Date(`${today}T12:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`);
 		},
 		saveToday: ({ text, photo, voice }) => {
-			const entry = { id: `mine-${today}`, localDate: today, text, photo, voice, reply: null, createdAt: today };
+			const entry = { reply: null, createdAt: today, ...todayEntry, id: todayId, localDate: today, text, photo, voice };
 			saveMine(entry);
 			keepVoice(entry);
 			return entry;
@@ -187,7 +270,7 @@ export default function LookBackApp({ look, onLook }) {
 			setStore(EMPTY);
 			setStack([]);
 			setTab(0);
-			onLook({ paper: 'navy', tone: 'dark' });
+			onLook(DEFAULT_LOOK);
 			toast('The sample diary is back');
 		},
 	};
@@ -263,10 +346,28 @@ export default function LookBackApp({ look, onLook }) {
 				return <GiveScreen app={app} id={route.id} />;
 			case 'settings':
 				return <SettingsScreen app={app} />;
+			case 'look':
+				return <LookScreen app={app} />;
 			case 'portrait':
 				return <PortraitScreen app={app} />;
 			case 'welcome':
 				return <WelcomeScreen app={app} />;
+			case 'search':
+				return <SearchScreen app={app} year={route.year} />;
+			case 'calendar':
+				return <CalendarScreen app={app} year={route.year} />;
+			case 'review':
+				return <ReviewScreen app={app} year={route.year} />;
+			case 'keepsakes':
+				return <KeepsakesScreen app={app} />;
+			case 'future':
+				return <FutureScreen app={app} />;
+			case 'future-compose':
+				return <FutureComposeScreen app={app} />;
+			case 'future-letter':
+				return <FutureLetterScreen app={app} letter={route.letter} />;
+			case 'chat':
+				return <ChatScreen app={app} person={route.person} />;
 			default:
 				return null;
 		}
@@ -274,25 +375,27 @@ export default function LookBackApp({ look, onLook }) {
 
 	return (
 		<ThemeContext.Provider value={theme}>
-			<div ref={rootRef} className={`lb${theme.dark ? ' is-night' : ''}${reduce ? ' is-reduced' : ''}`} style={{ background: theme.colors.desk, color: theme.colors.onDesk }}>
+			<div ref={rootRef} className={`lb${theme.dark ? ' is-night' : ''}${reduce ? ' is-reduced' : ''}`} style={{ background: theme.colors.desk, color: theme.colors.onDesk }} onKeyDown={(event) => {
+				if (event.key === 'Escape' && top && !event.defaultPrevented) back();
+			}}>
 				<div className="lb-status" style={{ color: theme.dark ? '#F0E4CC' : '#2A2118' }} aria-hidden="true">
-					<span>{new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }).replace(/\s?[AP]M/i, '')}</span>
+					<span suppressHydrationWarning>{new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }).replace(/\s?[AP]M/i, '')}</span>
 					<span className="lb-status-icons">
 						<i />
 						<i />
 						<b />
 					</span>
 				</div>
-				<div className={`lb-pager${drag ? ' is-dragging' : ''}`} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp} onClickCapture={onClickCapture} aria-hidden={!!top}>
+				<div className={`lb-pager${drag ? ' is-dragging' : ''}`} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp} onClickCapture={onClickCapture} inert={!!top} aria-hidden={!!top}>
 					<div className="lb-pager-track" style={{ transform: `translateX(${-tab * SCREEN_W + drag}px)` }}>
-						{[HomeScreen, YearsScreen, SharedScreen, YouScreen].map((S, i) => (
+						{[HomeScreen, YearsScreen, ChatInbox, YouScreen].map((S, i) => (
 							<section key={TABS[i].key} className="lb-pager-page" aria-label={TABS[i].label} aria-hidden={i !== tab} inert={i !== tab}>
 								<S app={app} />
 							</section>
 						))}
 					</div>
 				</div>
-				<div className={`lb-nav${top ? ' is-away' : ''}`}>
+				<div className={`lb-nav${top ? ' is-away' : ''}`} inert={!!top} aria-hidden={!!top}>
 					<PaperTabs
 						items={TABS.map((t, i) => ({ key: t.key, icon: t.icon, label: t.label, active: i === tab, onPress: () => setTab(i), picture: t.key === 'you' ? me : undefined, badge: t.key === 'shared' ? received.length : undefined }))}
 						center={writeButton}
@@ -302,12 +405,12 @@ export default function LookBackApp({ look, onLook }) {
 					/>
 				</div>
 				{stack.map((route, i) => (
-					<div key={route.key} className={`lb-pushed${i === stack.length - 1 ? ' is-top' : ''}`} inert={i !== stack.length - 1}>
+					<div key={route.key} className={`lb-pushed${i === stack.length - 1 ? ' is-top' : ''}`} inert={i !== stack.length - 1} aria-hidden={i !== stack.length - 1}>
 						{screenFor(route)}
 					</div>
 				))}
 				{leaving ? (
-					<div key={`${leaving.key}-out`} className="lb-pushed is-leaving" aria-hidden="true">
+					<div key={`${leaving.key}-out`} className="lb-pushed is-leaving" inert aria-hidden="true">
 						{screenFor(leaving)}
 					</div>
 				) : null}
@@ -320,6 +423,7 @@ export default function LookBackApp({ look, onLook }) {
 					/>
 				) : null}
 				<Toast text={toastText} />
+				<div className="lb-gesture-bar" aria-hidden="true" />
 			</div>
 		</ThemeContext.Provider>
 	);

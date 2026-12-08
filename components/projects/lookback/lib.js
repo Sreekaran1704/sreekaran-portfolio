@@ -258,7 +258,7 @@ export function useVoicePlayer(voice) {
 	const audio = useRef(null);
 	const analyser = useRef(null);
 	const timer = useRef(null);
-	const key = voice ? voice.url || voice.seed : null;
+	const key = voice ? voice.url || `${voice.seed}:${voice.startMs ?? 0}:${voice.ms}` : null;
 	const dur = voice?.ms ?? 0;
 
 	const halt = () => {
@@ -307,7 +307,8 @@ export function useVoicePlayer(voice) {
 			audio.current.currentTime = from / 1000;
 			audio.current.play().catch(() => {});
 		} else if (ctx) {
-			nodes.current = hum(ctx, voice.seed, from / 1000, dur / 1000);
+			const start = voice.startMs ?? 0;
+			nodes.current = hum(ctx, voice.seed, (start + from) / 1000, (start + dur) / 1000);
 		}
 		startedAt.current = performance.now();
 		setPlaying(true);
@@ -345,7 +346,7 @@ export function useVoicePlayer(voice) {
 			for (let i = 0; i < buf.length; i++) peak = Math.max(peak, Math.abs(buf[i] - 128) / 128);
 			return Math.min(1, peak * 2.2);
 		}
-		return humLevel(voice.seed, position() / 1000);
+		return humLevel(voice.seed, ((voice.startMs ?? 0) + position()) / 1000);
 	};
 	return { playing, dur, position, progress: () => (dur ? position() / dur : 0), level, toggle: () => (playing ? pause() : play()), play, pause, stop, rewind };
 }

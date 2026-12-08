@@ -43,7 +43,8 @@ export const PAPERS = [
 	{ name: 'navy', label: 'Navy', light: '#D9E4F0', lightDeep: '#C6D5E6', dark: '#122337', darkDeep: '#0B1726', dots: '#3D78B3', accent2: '#C2804A', titleDay: '#16263D', giltDay: '#3D6E9E', giltNight: '#5A8CBE', titleNight: '#8BAED1' },
 	{ name: 'plum', label: 'Plum', light: '#E5DDEE', lightDeep: '#D5CAE2', dark: '#211830', darkDeep: '#160F21', dots: '#76608F', accent2: '#A8833F', titleDay: '#2E2142', ...GOLD },
 ];
-export const DEFAULT_LOOK = { paper: 'navy', tone: 'dark' };
+export const CASSETTES = ['clear', 'retro', 'black', 'ivory', 'blue', 'metal'];
+export const DEFAULT_LOOK = { paper: 'ivory', tone: 'dark', cassette: 'ivory' };
 export const paperByName = (name) => PAPERS.find((p) => p.name === name) ?? PAPERS[0];
 
 const DAY_CARD_LIFT = 0.3;
@@ -168,7 +169,8 @@ export function paperShadow(tint, lift = 1, dark = false) {
 const cache = new Map();
 /** The whole theme for a look (makeTheme in src/theme/index.ts). */
 export function makeTheme(look) {
-	const key = `${look.paper}:${look.tone}`;
+	const cassette = CASSETTES.includes(look.cassette) ? look.cassette : DEFAULT_LOOK.cassette;
+	const key = `${look.paper}:${look.tone}:${cassette}`;
 	if (cache.has(key)) return cache.get(key);
 	const paper = paperByName(look.paper);
 	const dark = look.tone === 'dark';
@@ -197,8 +199,10 @@ export function makeTheme(look) {
 	const theme = {
 		dark,
 		paper,
+		cassette,
 		colors,
 		nav,
+		card: { bg: dark ? mixHex(nav.strip, '#ffffff', 0.05) : colors.panel, ink: dark ? nav.ink : colors.ink, muted: dark ? nav.inkMuted : colors.inkMuted },
 		bar: dark ? { bg: nav.strip, ink: nav.ink, muted: nav.inkMuted, texture: 0.16 } : { bg: colors.panel, ink: colors.ink, muted: withAlpha(colors.ink, 0.74), texture: 0.5 },
 		shadow: (lift = 1) => paperShadow(colors.shadowBase, lift, dark),
 		year: yearPalette,

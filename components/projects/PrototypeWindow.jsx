@@ -15,7 +15,7 @@ const WIDE = '(min-width: 768px)';
 const EDGE = 8;
 const KEY_STEP = 24;
 
-function PrototypeWindow({ label, title, storageKey, inset, size, scale, download, className = '', children }) {
+function PrototypeWindow({ label, title, storageKey, inset, size, scale, download, autoPopOut = true, className = '', children }) {
 	const [wide, setWide] = useState(false);
 	const [pip, setPip] = useState(false);
 	const [pinned, setPinned] = useState(false);
@@ -63,7 +63,7 @@ function PrototypeWindow({ label, title, storageKey, inset, size, scale, downloa
 	// place on the page is back in view.
 	useEffect(() => {
 		const slot = slotRef.current;
-		if (!slot || !wide || typeof IntersectionObserver === 'undefined') return undefined;
+		if (!slot || !wide || !autoPopOut || typeof IntersectionObserver === 'undefined') return undefined;
 		const observer = new IntersectionObserver(
 			([entry]) => {
 				const inView = entry.intersectionRatio > 0.2;
@@ -77,7 +77,7 @@ function PrototypeWindow({ label, title, storageKey, inset, size, scale, downloa
 		);
 		observer.observe(slot);
 		return () => observer.disconnect();
-	}, [wide, used, dismissed, pinned, enterPip]);
+	}, [wide, used, dismissed, pinned, enterPip, autoPopOut]);
 
 	const close = () => {
 		setMinimized(false);

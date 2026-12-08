@@ -2,7 +2,7 @@
 // the writing page, a year's volume, the portrait maker, Settings and the first-run pages. Copy is the app's own.
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { PAPERS, type, useTheme, withAlpha, mixHex } from './theme';
+import { CASSETTES, PAPERS, type, useTheme, withAlpha, mixHex } from './theme';
 import {
 	addDays,
 	diaryDate,
@@ -45,6 +45,7 @@ import {
 } from './ui';
 import { Cassette, DiaryPage, LetterDeck, Letter, LiftedCassette, MemoryCard, Photo, ScrapObject, TapeRecorder, YearsCupboard } from './pieces';
 import { defaultPortrait, FilmPortrait, PORTRAIT_OPTIONS, PORTRAIT_SECTIONS, PORTRAIT_SWATCHES, randomPortrait } from './portrait';
+import { DeskCard, HomeGreeting, HomeStreak, NativeSearchButton } from './NativeDetails';
 
 const SCREEN_W = 363;
 const CONTENT_W = SCREEN_W - 48;
@@ -71,9 +72,12 @@ export function Dock({ actions, children }) {
 export function LookPicker({ look, onLook }) {
 	const theme = useTheme();
 	const { colors } = theme;
+	const rail = useRef(null);
 	return (
 		<div style={{ display: 'grid', gap: 16, padding: '8px 0' }}>
-			<div className="lb-paperstrip" role="radiogroup" aria-label="Paper">
+			<div className="lb-paper-picker">
+			<button type="button" aria-label="Previous paper colors" onClick={() => rail.current?.scrollBy({ left: -145, behavior: 'auto' })}><Icon name="back" size={16} color={colors.ink} /></button>
+			<div className="lb-paperstrip lb-native-paperstrip" ref={rail} role="radiogroup" aria-label="Paper">
 				{PAPERS.map((p) => {
 					const on = p.name === look.paper;
 					return (
@@ -86,6 +90,8 @@ export function LookPicker({ look, onLook }) {
 						</button>
 					);
 				})}
+			</div>
+			<button type="button" aria-label="More paper colors" onClick={() => rail.current?.scrollBy({ left: 145, behavior: 'auto' })}><Icon name="forward" size={16} color={colors.ink} /></button>
 			</div>
 			<div className="lb-switch" role="radiogroup" aria-label="Tone" style={{ background: colors.panel, boxShadow: theme.shadow(0.6) }}>
 				<Texture kind="paper" opacity={0.5} radius={12} />
@@ -105,6 +111,36 @@ export function LookPicker({ look, onLook }) {
 				})}
 			</div>
 		</div>
+	);
+}
+
+export function LookScreen({ app }) {
+	const { colors, cassette } = useTheme();
+	const label = cassette[0].toUpperCase() + cassette.slice(1);
+	return (
+		<>
+			<Page bar="dock" gap={24}>
+				<PageHeader title="Look" subtitle="your paper and your cassette" />
+				<Panel>
+					<CardTitle icon="color" title="Look" />
+					<LookPicker look={app.look} onLook={app.setLook} />
+					<Help>The colour of your paper. Night is the same paper by lamplight.</Help>
+					<div className="lb-cassette-preview" style={{ background: colors.desk }}>
+						<Cassette width={192} title="LookBack" detail="C·60" />
+					</div>
+					<p style={{ ...type.label, color: colors.ink, textAlign: 'center' }}>{label}</p>
+					<div className="lb-cassette-picker" role="group" aria-label="Cassette style">
+						{CASSETTES.map((name) => (
+							<button type="button" key={name} aria-pressed={name === cassette} onClick={() => app.setLook({ ...app.look, cassette: name })} aria-label={`${name} cassette`}>
+								<Cassette width={58} title="LookBack" variant={name} />
+							</button>
+						))}
+					</div>
+				</Panel>
+				<PageFooter label="your paper · your cassette" />
+			</Page>
+			<Dock actions={[{ key: 'back', label: 'Back', icon: 'back', onPress: app.back }]} />
+		</>
 	);
 }
 
@@ -261,15 +297,22 @@ function TodaySpread({ entry, today, onOpen, onWrite, onKeep }) {
 
 export function HomeScreen({ app }) {
 	const { entries, today, profile, go, openYear, flying, keepToday } = app;
-	const theme = useTheme();
+	const { colors, card } = useTheme();
 	const memories = onThisDay(entries, today);
 	const todayEntry = entries.find((e) => e.localDate === today);
+	const todayPage = (
+		<div>
+			<SectionHeader title="Today’s page" />
+			<TodaySpread entry={todayEntry} today={today} onOpen={() => todayEntry && go({ name: 'memory', id: todayEntry.id })} onWrite={() => go({ name: 'entry' })} onKeep={keepToday} />
+		</div>
+	);
 	return (
-		<Page>
-			<PageHeader title="Your memories" subtitle={profile.name ? `a little of your life, ${profile.name}` : 'a little of your life, kept for you'} onEmblem={() => tapeSound('clunk', 0.4)} />
-			<div>
-				<SectionHeader title="From your past self" detail={monthDay(today)} />
-				{memories.length > 1 ? (
+		<Page gap={24}>
+			<HomeGreeting today={today} profile={profile} onOpen={() => app.setTab(3)} />
+			{memories.length ? (
+				<div>
+					<SectionHeader title="From your past self" detail={monthDay(today)} native />
+					{memories.length > 1 ? (
 					<div data-hold-pager>
 						<LetterDeck entries={memories} today={today} width={CONTENT_W * 0.8} name={profile.name} onOpen={(id) => go({ name: 'memory', id })} />
 					</div>
@@ -277,20 +320,25 @@ export function HomeScreen({ app }) {
 					<div style={{ display: 'grid', justifyItems: 'center', gap: 12 }}>
 						<Letter entry={memories[0]} today={today} width={CONTENT_W * 0.82} name={profile.name} onOpen={(id) => go({ name: 'memory', id })} />
 					</div>
-				) : (
-					<BuddySays text="Nothing came back today. Whatever you write now returns to you on this day next year." />
-				)}
+					) : null}
+				</div>
+			) : todayPage}
+			<HomeStreak app={app} />
+			{memories.length ? todayPage : null}
+			<div>
+				<SectionHeader title="For later" native />
+				<DeskCard>
+					<button className="lb-native-tile" type="button" onClick={() => go({ name: 'future-compose' })}>
+						<Icon name="mail" size={25} color={colors.gilt} />
+						<span><strong style={{ ...type.label, color: card.ink }}>Future me</strong><small style={{ ...type.small, color: card.muted }}>Seal a letter for a day to come</small></span>
+					</button>
+				</DeskCard>
 			</div>
 			<div>
-				<SectionHeader title="Today’s page" />
-				<TodaySpread entry={todayEntry} today={today} onOpen={() => todayEntry && go({ name: 'memory', id: todayEntry.id })} onWrite={() => go({ name: 'entry' })} onKeep={keepToday} />
-			</div>
-			<div>
-				<SectionHeader title="Years" />
+				<SectionHeader title="Your years" native />
 				<YearsCupboard groups={groupByYear(entries)} today={today} onOpenYear={openYear} flying={flying} />
 			</div>
 			<PageFooter label="page 1 · the cover" />
-			<span hidden>{theme.dark}</span>
 		</Page>
 	);
 }
@@ -298,10 +346,11 @@ export function HomeScreen({ app }) {
 /* ---------- Years (src/app/(tabs)/years.tsx) ---------- */
 
 export function YearsScreen({ app }) {
-	const { entries, today, openYear, flying } = app;
+	const { entries, today, openYear, flying, go } = app;
 	const groups = groupByYear(entries);
 	const oldest = groups[groups.length - 1]?.year;
 	return (
+		<>
 		<Page>
 			<PageHeader
 				title="Years"
@@ -320,6 +369,8 @@ export function YearsScreen({ app }) {
 			<YearsCupboard groups={groups} today={today} onOpenYear={openYear} flying={flying} />
 			<PageFooter label="the bookshelf" />
 		</Page>
+		<NativeSearchButton onClick={() => go({ name: 'search' })} />
+		</>
 	);
 }
 
@@ -417,9 +468,12 @@ export function YearScreen({ app, year }) {
 				</div>
 				{list.length > 0 ? <PageFooter label={`${year} · ${list.length} ${list.length === 1 ? 'page' : 'pages'}`} /> : null}
 			</Page>
+			<NativeSearchButton scoped onClick={() => go({ name: 'search', year })} />
 			<Dock
 				actions={[
 					{ key: 'back', icon: 'back', label: 'Back', onPress: back },
+					{ key: 'calendar', icon: 'calendar', label: 'Days', onPress: () => go({ name: 'calendar', year }) },
+					{ key: 'review', icon: 'library', label: 'Review', onPress: () => go({ name: 'review', year }) },
 					{ key: 'tidy', icon: tidy ? 'shuffle' : 'albums', label: tidy ? 'Scatter' : 'Tidy up', tint: colors.giltBright, active: tidy, onPress: () => setTidy((t) => !t) },
 				]}
 			/>
@@ -496,6 +550,14 @@ export function MemoryScreen({ app, id }) {
 						</div>
 					) : null}
 					{hasPage ? <MemoryCard entry={entry} width={cardW} back={turned} onTurn={() => setTurned((t) => !t)} /> : null}
+					{entry.chatExcerpts?.map((excerpt) => (
+						<div key={excerpt.id} style={{ width: '100%' }}>
+							<Panel>
+								<CardTitle icon="mail" title={`From a chat with ${excerpt.person}`} />
+								<p style={{ ...type.hand, color: colors.ink, overflowWrap: 'anywhere' }}>{excerpt.text}</p>
+							</Panel>
+						</div>
+					))}
 					{!writing && entry.voice && player ? (
 						<div style={{ width: '100%' }}>
 							<TapeRecorder player={player} label={label} held={held} onLift={() => setHeld(true)} />
@@ -602,7 +664,7 @@ export function MemoryScreen({ app, id }) {
 
 /* ---------- The writing page (src/app/entry.tsx, VoiceRecorder.tsx) ---------- */
 
-function useRecorder(onDone) {
+export function useRecorder(onDone) {
 	const [recording, setRecording] = useState(false);
 	const [elapsed, setElapsed] = useState(0);
 	const [level, setLevel] = useState(0);
@@ -610,8 +672,23 @@ function useRecorder(onDone) {
 	const started = useRef(0);
 	const stream = useRef(null);
 	const analyser = useRef(null);
+	const context = useRef(null);
 	const sample = useRef(false);
 	const chunks = useRef([]);
+	const active = useRef(false);
+	const pending = useRef(false);
+	useEffect(() => {
+		active.current = true;
+		return () => {
+			active.current = false;
+			if (rec.current) {
+				rec.current.onstop = null;
+				if (rec.current.state !== 'inactive') rec.current.stop();
+			}
+			stream.current?.getTracks().forEach((track) => track.stop());
+			void context.current?.close().catch(() => {});
+		};
+	}, []);
 	useFrame(recording, () => {
 		const t = performance.now() - started.current;
 		setElapsed(t);
@@ -630,15 +707,25 @@ function useRecorder(onDone) {
 		stream.current?.getTracks().forEach((tr) => tr.stop());
 		stream.current = null;
 		analyser.current = null;
+		void context.current?.close().catch(() => {});
+		context.current = null;
+		rec.current = null;
 		onDone(url ? { url, ms, title: null } : { seed: Math.floor(Math.random() * 1e9), ms, title: null, sample: true });
 	};
 	const start = async () => {
+		if (pending.current || recording) return;
+		pending.current = true;
 		chunks.current = [];
 		sample.current = false;
 		try {
 			const s = await navigator.mediaDevices.getUserMedia({ audio: true });
+			if (!active.current) {
+				s.getTracks().forEach((track) => track.stop());
+				return;
+			}
 			stream.current = s;
 			const ctx = new (window.AudioContext || window.webkitAudioContext)();
+			context.current = ctx;
 			const an = ctx.createAnalyser();
 			an.fftSize = 256;
 			ctx.createMediaStreamSource(s).connect(an);
@@ -652,7 +739,15 @@ function useRecorder(onDone) {
 			// No microphone (refused or none): record a sample tape instead, so the flow still shows.
 			sample.current = true;
 			rec.current = null;
+			stream.current?.getTracks().forEach((track) => track.stop());
+			stream.current = null;
+			analyser.current = null;
+			void context.current?.close().catch(() => {});
+			context.current = null;
+		} finally {
+			pending.current = false;
 		}
+		if (!active.current) return;
 		tapeSound('start', 0.4);
 		started.current = performance.now();
 		setElapsed(0);
@@ -726,7 +821,7 @@ export function EntryScreen({ app }) {
 	const camRef = useRef(null);
 	const rec = useRecorder((v) => setVoice(v));
 	const player = useVoicePlayer(rec.recording ? null : voice);
-	const canSave = text.trim().length > 0 || !!photo || !!voice;
+	const canSave = text.trim().length > 0 || !!photo || !!voice || Boolean(existing?.chatExcerpts?.length);
 	const comesBack = displayDate(shiftYears(today, 1));
 	const preview = { id: existing?.id ?? `mine-${today}`, localDate: today, text, photo, voice: voice && !rec.recording ? voice : null, reply: null, createdAt: today };
 	const pick = (ref) => {
@@ -883,58 +978,6 @@ export function EntryScreen({ app }) {
 
 /* ---------- Shared (src/app/(tabs)/shared.tsx) and giving a page (src/app/letters.tsx) ---------- */
 
-export function SharedScreen({ app }) {
-	const { people, received, go, toast, profile } = app;
-	const theme = useTheme();
-	const { colors } = theme;
-	return (
-		<Page>
-			<PageHeader title="Shared" subtitle="pages passed between you and your people" emblem={false} />
-			<Panel>
-				<h4 style={{ ...type.heading, color: colors.ink, borderBottom: `1px solid ${colors.ruleLine}`, paddingBottom: 4, marginBottom: 8 }}>Given to you</h4>
-				{received.length === 0 ? <Help>Pages people give you are kept here, on this phone only.</Help> : null}
-				{received.map((r) => (
-					<button key={r.id} type="button" className="lb-row lb-person lb-press" onClick={() => go({ name: 'memory', id: r.id })}>
-						<PersonSeal name={r.from} portrait={people.find((p) => p.name === r.from)?.portrait} size={52} />
-						<span style={{ flex: 1, minWidth: 0, textAlign: 'left' }}>
-							<span style={{ ...type.label, color: colors.ink, display: 'block' }}>{r.from}</span>
-							<span style={{ ...type.caption, fontSize: 15, color: colors.inkMuted, display: 'block', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-								a page from {displayDate(r.localDate)} · {r.voice ? 'recorded' : 'written'}
-							</span>
-						</span>
-						<Icon name="forward" size={18} color={colors.ink} />
-					</button>
-				))}
-			</Panel>
-			<Panel>
-				<h4 style={{ ...type.heading, color: colors.ink, borderBottom: `1px solid ${colors.ruleLine}`, paddingBottom: 4, marginBottom: 8 }}>Your people</h4>
-				{people.map((p) => (
-					<div key={p.name} className="lb-row lb-person">
-						<PersonSeal name={p.name} portrait={p.portrait} size={52} />
-						<span style={{ flex: 1 }}>
-							<span style={{ ...type.label, color: colors.ink, display: 'block' }}>{p.name}</span>
-							<span style={{ ...type.caption, fontSize: 15, color: colors.inkMuted }}>added {displayDate(p.added)}</span>
-						</span>
-						<button type="button" className="lb-plain" aria-label={`Remove ${p.name}`} onClick={() => toast(`${p.name} stays in this demo`)}>
-							<Icon name="closeCircle" size={22} color={colors.ink} />
-						</button>
-					</div>
-				))}
-				<p style={{ ...type.caption, color: colors.inkMuted, textAlign: 'center', marginTop: 8 }}>Looking for people beside you… ask them to open Shared on their phone.</p>
-				<div className="lb-row" style={{ gap: 8, marginTop: 4 }}>
-					<Icon name="radio" size={18} color="#4A7FC0" />
-					<span style={{ ...type.caption, color: colors.inkMuted }}>People beside you can find you as {profile.name || 'you'} while this page is open.</span>
-				</div>
-			</Panel>
-			<div className="lb-row" style={{ gap: 12 }}>
-				<PillButton label="My code" icon="qr" grow onClick={() => toast('On the phone this shows your QR code')} />
-				<PillButton label="Scan" icon="scan" grow onClick={() => toast("On the phone this scans a friend's code")} />
-			</div>
-			<PageFooter label="shared · phone to phone" />
-		</Page>
-	);
-}
-
 export function GiveScreen({ app, id }) {
 	const { entries, people, back, toast } = app;
 	const theme = useTheme();
@@ -981,9 +1024,9 @@ export function GiveScreen({ app, id }) {
 /* ---------- You (src/app/(tabs)/you.tsx, SettingsCards.tsx) ---------- */
 
 export function YouScreen({ app }) {
-	const { profile, setProfile, look, setLook, reminder, setReminder, go, toast, people, received, autoAccept, setAutoAccept } = app;
+	const { profile, setProfile, look, reminder, setReminder, go, toast, people, received, autoAccept, setAutoAccept } = app;
 	const theme = useTheme();
-	const { colors } = theme;
+	const { colors, paper } = theme;
 	const [editing, setEditing] = useState(false);
 	const [draft, setDraft] = useState(profile.name);
 	const save = () => {
@@ -993,16 +1036,15 @@ export function YouScreen({ app }) {
 	const time = new Date(2000, 0, 1, reminder.hour, reminder.minute).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 	return (
 		<Page>
-			<PageHeader title="You" subtitle={profile.name ? `${profile.name}'s diary` : 'whose diary is this?'} />
+			<div className="lb-native-profile">
+				<button type="button" className="lb-plain lb-press" onClick={() => go({ name: 'portrait' })} aria-label="Your portrait. Tap to change it">
+					<PersonSeal name={profile.name} portrait={profile.portrait} size={128} />
+				</button>
+				<h2 style={{ ...type.title, color: colors.giltBright }}>{profile.name || 'Your name'}</h2>
+				<p style={{ ...type.caption, color: colors.onDeskMuted }}>{app.entries.length} pages · {people.length} {people.length === 1 ? 'friend' : 'friends'}</p>
+			</div>
 			<Panel>
-				<CardTitle icon="person" title="You" />
-				<div className="lb-row" style={{ gap: 16, padding: '8px 0' }}>
-					<button type="button" className="lb-plain lb-press" onClick={() => go({ name: 'portrait' })} aria-label="Your portrait. Tap to change it">
-						<PersonSeal name={profile.name} portrait={profile.portrait} size={96} />
-					</button>
-					<span style={{ ...type.caption, color: colors.inkMuted, flex: 1 }}>{profile.portrait ? 'Your portrait, on the pages you give.' : 'Make a portrait of yourself for the pages you give.'}</span>
-				</div>
-				<Row label={profile.portrait ? 'Change your portrait' : 'Make your portrait'} divider onClick={() => go({ name: 'portrait' })}>
+				<Row label="Portrait" onClick={() => go({ name: 'portrait' })}>
 					<Icon name="arrow" size={16} color={colors.ink} />
 				</Row>
 				<Row label="Name" divider>
@@ -1033,12 +1075,12 @@ export function YouScreen({ app }) {
 						</button>
 					)}
 				</Row>
-				<Help>People you give a page to see it from this name.</Help>
 			</Panel>
 			<Panel>
-				<CardTitle icon="color" title="Look" />
-				<LookPicker look={look} onLook={setLook} />
-				<Help>The colour of your paper. Night is the same paper by lamplight.</Help>
+				<CardTitle icon="library" title="Your diary" />
+				<Row label="Look" divider onClick={() => go({ name: 'look' })}><span style={{ ...type.small, color: colors.inkMuted }}>{paper.label} · {look.tone === 'dark' ? 'Night' : 'Day'}</span><Icon name="forward" size={16} color={colors.ink} /></Row>
+				<Row label="Keepsakes" divider onClick={() => go({ name: 'keepsakes' })}><Icon name="gift" size={18} color={colors.ink} /></Row>
+				<Row label="Letters to future you" divider onClick={() => go({ name: 'future' })}><Icon name="mail" size={18} color={colors.ink} /></Row>
 			</Panel>
 			<Panel>
 				<CardTitle icon="bell" title="Reminders" />

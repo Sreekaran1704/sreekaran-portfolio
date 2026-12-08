@@ -8,8 +8,11 @@ import {
 	IoAlbumsOutline,
 	IoArrowDown,
 	IoArrowForward,
+	IoBookmarkOutline,
+	IoCalendarOutline,
 	IoCameraOutline,
 	IoCheckmark,
+	IoCheckmarkDone,
 	IoChevronBack,
 	IoChevronForward,
 	IoClose,
@@ -18,6 +21,7 @@ import {
 	IoColorPaletteOutline,
 	IoCreateOutline,
 	IoGiftOutline,
+	IoEllipsisHorizontal,
 	IoHeartOutline,
 	IoHome,
 	IoHomeOutline,
@@ -30,10 +34,12 @@ import {
 	IoMic,
 	IoMicOutline,
 	IoMoonOutline,
+	IoMusicalNotesOutline,
 	IoNotificationsOutline,
 	IoPause,
 	IoPeopleOutline,
 	IoPencil,
+	IoPersonAddOutline,
 	IoPersonCircleOutline,
 	IoPlay,
 	IoPlayBack,
@@ -41,6 +47,8 @@ import {
 	IoRadioOutline,
 	IoRefresh,
 	IoScanOutline,
+	IoSearchOutline,
+	IoSend,
 	IoSettingsOutline,
 	IoShuffle,
 	IoSquareOutline,
@@ -59,13 +67,17 @@ const ICONS = {
 	arrow: IoArrowForward,
 	down: IoArrowDown,
 	back: IoChevronBack,
+	bookmark: IoBookmarkOutline,
+	calendar: IoCalendarOutline,
 	camera: IoCameraOutline,
 	check: IoCheckmark,
+	delivered: IoCheckmarkDone,
 	close: IoClose,
 	closeCircle: IoCloseCircleOutline,
 	cloud: IoCloudUploadOutline,
 	color: IoColorPaletteOutline,
 	edit: IoCreateOutline,
+	ellipsis: IoEllipsisHorizontal,
 	forward: IoChevronForward,
 	gift: IoGiftOutline,
 	google: IoLogoGoogle,
@@ -80,17 +92,21 @@ const ICONS = {
 	mic: IoMicOutline,
 	micOn: IoMic,
 	moon: IoMoonOutline,
+	music: IoMusicalNotesOutline,
 	bell: IoNotificationsOutline,
 	pause: IoPause,
 	people: IoPeopleOutline,
 	pencil: IoPencil,
 	person: IoPersonCircleOutline,
+	personAdd: IoPersonAddOutline,
 	play: IoPlay,
 	rewind: IoPlayBack,
 	qr: IoQrCodeOutline,
 	radio: IoRadioOutline,
 	refresh: IoRefresh,
 	scan: IoScanOutline,
+	search: IoSearchOutline,
+	send: IoSend,
 	settings: IoSettingsOutline,
 	shuffle: IoShuffle,
 	stop: IoSquareOutline,
@@ -175,7 +191,7 @@ export function ScreenTitle({ title, count }) {
 }
 
 /** The top of every page: buttons row, the gilt title, one printed line, and the emblem on the right (PageHeader). */
-export function PageHeader({ title, count, subtitle, emblem = true, left, right, onEmblem }) {
+export function PageHeader({ title, count, subtitle, emblem = true, left, right, portrait, onEmblem }) {
 	const { colors } = useTheme();
 	return (
 		<div>
@@ -190,7 +206,7 @@ export function PageHeader({ title, count, subtitle, emblem = true, left, right,
 					<ScreenTitle title={title} count={count} />
 					{subtitle ? <p style={{ ...type.caption, fontSize: 18, color: colors.onDeskMuted, marginTop: 4 }}>{subtitle}</p> : null}
 				</div>
-				{emblem ? <Emblem size={56} onClick={onEmblem} /> : null}
+				{portrait ?? (emblem ? <Emblem size={56} onClick={onEmblem} /> : null)}
 			</div>
 		</div>
 	);
@@ -206,17 +222,17 @@ export function GiltRule() {
 	);
 }
 
-export function SectionHeader({ title, detail }) {
+export function SectionHeader({ title, detail, native = false }) {
 	const { colors } = useTheme();
 	return (
 		<div style={{ marginBottom: 16, display: 'grid', gap: 4 }}>
 			<div className="lb-row" style={{ alignItems: 'baseline', justifyContent: 'space-between', gap: 8 }}>
-				<h3 className="lb-emboss" style={{ ...type.heading, color: colors.onDesk, whiteSpace: 'nowrap' }}>
+				<h3 className={native ? 'lb-native-stamp' : 'lb-emboss'} style={{ ...(native ? type.stamp : type.heading), color: native ? colors.onDeskMuted : colors.onDesk, whiteSpace: 'nowrap' }}>
 					{title}
 				</h3>
 				{detail ? <span style={{ ...type.caption, color: colors.onDeskMuted, flex: 1, textAlign: 'right', whiteSpace: 'nowrap' }}>{detail}</span> : null}
 			</div>
-			<GiltRule />
+			{native ? null : <GiltRule />}
 		</div>
 	);
 }
