@@ -62,7 +62,7 @@ export const projectsData = [
 				{
 					id: 1213,
 					title: 'How it was built',
-					details: 'With an AI coding assistant (Claude Code). I set the direction, design and priorities, tested every build on a real phone, and made the privacy, security and release calls. 1.0 to 1.6.1 in one month',
+					details: 'I designed the whole UI/UX from user research: interviews and regular feedback rounds with users and testers. Built with an AI coding assistant (Claude Code); I set the priorities, tested every build on a real phone, and made the privacy, security and release calls',
 				},
 				{
 					id: 1214,
