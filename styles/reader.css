@@ -397,7 +397,7 @@
 
 @media (min-width: 820px) {
 	.reader .rd-glance-grid {
-		grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+		grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
 	}
 
 	.reader .rd-facts {

@@ -376,7 +376,7 @@ function ProjectVideo({ video }) {
 	const showPoster = ytId && (!started || ended);
 
 	return (
-		<figure className="pj-video">
+		<figure className={`pj-video${video.wide ? ' is-wide' : ''}`}>
 			<div
 				ref={slotRef}
 				className={`pj-video-slot${pip ? ' is-holding' : ''}`}

@@ -5284,6 +5284,22 @@ html[data-edition='bw'] .np-intro-fx {
 	display: none;
 }
 
+/* A landscape (16:9) film, e.g. LookBack's launch video: wider on the page and
+   in its floating window; the portrait shape above stays the default. */
+.pj-video.is-wide {
+	max-width: 48rem;
+}
+
+.pj-video.is-wide .pj-video-yt,
+.pj-video.is-wide .pj-video-frame video,
+.pj-video.is-wide .pj-video-frame iframe {
+	aspect-ratio: 16 / 9;
+}
+
+.pj-video.is-wide .pj-window.is-pip {
+	width: min(26rem, calc(100vw - 2rem));
+}
+
 /* While dragging, the YouTube iframe must not swallow the pointer. */
 .pj-window.is-dragging iframe {
 	pointer-events: none;

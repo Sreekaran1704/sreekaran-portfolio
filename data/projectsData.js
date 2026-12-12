@@ -4,9 +4,9 @@ export const projectsData = [
 		title: 'LookBack: A Leather Diary That Writes Back a Year Later',
 		url: 'lookback-daily-memory-journal',
 		githubUrl: 'https://github.com/Sreekaran1704/LookBack',
-		// In a Google Play closed test: join the testers' group, then opt in on Play.
-		liveUrl: 'https://groups.google.com/g/lookback-testers',
-		downloadsNote: 'v1.5.1 · Google Play closed test: join the lookback-testers Google Group, then opt in at play.google.com/apps/testing/com.yearbook.app and install from Play · Android, free · The older v1.2 APK (previous design) is on GitHub releases',
+		// Public on Google Play since 10 December 2026.
+		liveUrl: 'https://play.google.com/store/apps/details?id=com.yearbook.app',
+		downloadsNote: 'Live on Google Play · Android, free · The older v1.2 APK (previous design) is on GitHub releases',
 		category: 'Mobile App',
 		type: 'Project',
 		// Link-preview card, rendered from design/og-project.html?p=lookback.
@@ -18,8 +18,16 @@ export const projectsData = [
 			tags: 'Product Design / React Native / Expo / Local-First / WebRTC + End-to-End Encryption / Skia / 120 Hz Performance',
 		},
 		ProjectImages: [],
-		// Shown on the project page: a working prototype of the app, then the Play Store screenshots.
+		// Shown on the project page: the launch video, a working prototype of the app, then the Play Store screenshots.
 		ProjectMedia: {
+			video: {
+				youtubeUrl: 'https://youtu.be/cGzIGfsKQNk',
+				poster: '/images/lookback/video-poster.jpg',
+				duration: 45,
+				wide: true,
+				title: 'LookBack in 45 seconds',
+				label: 'Launch video',
+			},
 			demo: 'lookback',
 			shotsLayout: 'phones',
 			images: [
@@ -44,22 +52,22 @@ export const projectsData = [
 				{
 					id: 1211,
 					title: 'Role',
-					details: 'Solo: idea, product, design direction, engineering, testing, release and store listing',
+					details: 'Solo: idea, product, design, engineering, testing and release',
 				},
 				{
 					id: 1212,
 					title: 'Platform',
-					details: 'Android: in a Google Play closed test (latest build 1.5.1), with signed APKs of 1.0 to 1.2 on GitHub. The codebase is Expo / React Native; the iPhone version is written (including Sign in with Apple and report / block for App Store rules) but not released',
+					details: 'Android, live on Google Play since 10 December 2026. The iPhone version is written but not released yet',
 				},
 				{
 					id: 1213,
 					title: 'How it was built',
-					details: 'With an AI coding assistant (Claude Code). I set the product direction, design and priorities, reviewed and tested every build on a real phone, and made the performance, privacy, security and release decisions. First commit 9 November 2026; 1.0 on 11 November, 1.1 on 17, 1.2 on 19, 1.3 (full redesign and sharing) into Google Play testing on 23 November, then friends and chat (1.3.3, 27 November), charms, search and letters to your future self (1.4, 4 December), monthly keepsakes and a gold calendar (1.5, 5 December) and finer cassettes with a new opening (1.5.1, 6 December)',
+					details: 'With an AI coding assistant (Claude Code). I set the direction, design and priorities, tested every build on a real phone, and made the privacy, security and release calls. 1.0 to 1.6.1 in one month',
 				},
 				{
 					id: 1214,
 					title: 'Privacy',
-					details: 'Local-first: the diary stays on the phone, with no ads and no tracking. Optional backup goes to your own Google Drive. Pages and messages you send go phone to phone; when that can’t happen they wait sealed end to end, for that phone only, for at most a week',
+					details: 'Local-first, with no ads and no tracking. Backup goes to your own Google Drive; shared pages go phone to phone, sealed end to end',
 				},
 			],
 			ObjectivesHeading: 'Objective',
@@ -126,7 +134,7 @@ export const projectsData = [
 				{
 					title: 'After the redesign: friends, chat and things to come back for',
 					details:
-						'Tester feedback drove 1.3.3 (“sharing is slow”, “making the portrait is tiring”). Friends work like Snapchat: both people add each other with a QR code. Once a page has passed between two friends, a chat opens with text, voice messages, reactions, delivery and seen ticks, and delete for everyone until it’s seen. Every message is sealed end to end, the same way as a page. Shared pages and chats back up to each person’s own Google Drive.\n\n1.4 added a charm for each day written, a little diary per month that you wear on your portrait. It also added search across the diary, letters to your future self that stay sealed until a chosen day, a bound year in review, and songs in chat: search a song, pick 5 to 30 seconds, add a line.\n\n1.5 added one keepsake a month, built a piece for every day you write: a gilt diary’s studs, a mantel clock’s hour marks, a portrait frame’s pearls. When the month ends it is placed where it belongs, finished or half made. A calendar shows written days gold-stamped and chained in runs. In a chat, Memories crumbles the conversation to dust (one Skia runtime shader) and the shared pages fall into place. You can swipe back on every page.\n\n1.5.1 made the cassettes finer: one SVG drawing serves the app, the widget and all 24 launcher icons, with wound tape, moulded hubs, countersunk screws and engraved lettering. It also has a new opening: the tape winds on, draws out onto the first ruled line of today’s page, and the dark sheet parts along it.',
+						'Tester feedback drove 1.3.3 (“sharing is slow”, “making the portrait is tiring”). Friends work like Snapchat: both people add each other with a QR code. Once a page has passed between two friends, a chat opens with text, voice messages, reactions, delivery and seen ticks, and delete for everyone until it’s seen. Every message is sealed end to end, the same way as a page. Shared pages and chats back up to each person’s own Google Drive.\n\n1.4 added a charm for each day written, a little diary per month that you wear on your portrait. It also added search across the diary, letters to your future self that stay sealed until a chosen day, a bound year in review, and songs in chat: search a song, pick 5 to 30 seconds, add a line.\n\n1.5 added one keepsake a month, built a piece for every day you write: a gilt diary’s studs, a mantel clock’s hour marks, a portrait frame’s pearls. When the month ends it is placed where it belongs, finished or half made. A calendar shows written days gold-stamped and chained in runs. In a chat, Memories crumbles the conversation to dust (one Skia runtime shader) and the shared pages fall into place. You can swipe back on every page.\n\n1.5.1 made the cassettes finer: one SVG drawing serves the app, the widget and all 24 launcher icons, with wound tape, moulded hubs, countersunk screws and engraved lettering. It also has a new opening: the tape winds on, draws out onto the first ruled line of today’s page, and the dark sheet parts along it.\n\n1.5.3 (10 December) redesigned the two home-screen widgets in the diary’s leather and paper, and was the first public release on Google Play. 1.6.1 (11 December) made the ivory cassette the app icon and the default tape, made the moment after saving calmer (today’s piece of the keepsake lands first, then the words), and cut the first-run pages down to one short line each.',
 				},
 				{
 					title: 'Retention without nagging',
@@ -151,12 +159,12 @@ export const projectsData = [
 				{
 					title: 'Architecture and quality',
 					details:
-						'Repository pattern: all data access goes through repositories, so Drive backup and sharing plugged in without touching any screen.\n\nVersioned SQLite migrations: 17 schema versions tracked with PRAGMA user_version, and a shipped migration is never edited.\n\nTested core logic: dates and leap years, on-this-day matching, notification planning, backup merging, the sharing protocol, signed identity, portraits, polaroid text layout, voice rules, year layout, the icon’s mood and paper themes are pure modules with no React Native imports, as are the sealed mailbox, chat, mentions and keepsakes. They are covered by 329 unit tests in 37 suites.\n\nNative config without hand-edited native code: Expo config plugins for 120 Hz, release signing and optional hardware features (so Play doesn’t hide the app from tablets and Chromebooks). Scripts (Skia / CanvasKit) draw the icons, splash and Play feature graphic, and the eight Play screenshots are rendered from an HTML panorama with headless Chrome, from sample data so no real diary content is published.',
+						'Repository pattern: all data access goes through repositories, so Drive backup and sharing plugged in without touching any screen.\n\nVersioned SQLite migrations: 17 schema versions tracked with PRAGMA user_version, and a shipped migration is never edited.\n\nTested core logic: dates and leap years, on-this-day matching, notification planning, backup merging, the sharing protocol, signed identity, portraits, polaroid text layout, voice rules, year layout, the icon’s mood and paper themes are pure modules with no React Native imports, as are the sealed mailbox, chat, mentions and keepsakes. They are covered by 345 unit tests in 39 suites.\n\nNative config without hand-edited native code: Expo config plugins for 120 Hz, release signing and optional hardware features (so Play doesn’t hide the app from tablets and Chromebooks). Scripts (Skia / CanvasKit) draw the icons, splash and Play feature graphic, and the eight Play screenshots are rendered from an HTML panorama with headless Chrome, from sample data so no real diary content is published.',
 				},
 				{
 					title: 'Shipping, and shipping again',
 					details:
-						'Signed releases: a release signing key kept outside the repo; every APK’s signer and SHA-256 checked and published on GitHub. Before going public I ran a secrets audit, and later answered GitHub secret-scanning alerts by restricting the (public-by-design) Firebase key to the app’s package and signing key.\n\nOne key for GitHub and Play: I uploaded the same key to Play App Signing, so a GitHub install updates cleanly from Play and nobody loses their memories.\n\nA release-process lesson: in 1.2, Gradle reused a cached developer build, so the release briefly shipped a hidden developer panel. Clean rebuilds are now a required release step.\n\nGoogle Play: content rating, Data safety form, privacy policy and account-deletion page, store listing and graphics are done, and the app is in a closed test (1.3.0 first; 1.5.1 is the latest build). New personal developer accounts need 12+ testers for 14 days before production; that test is running. It is not public on Play yet.\n\nI built LookBack with an AI coding assistant, acting as product owner and tech lead: setting the direction, reviewing every build on a real device, and deciding what to measure, what to cut and what to ship.',
+						'Signed releases: a release signing key kept outside the repo; every APK’s signer and SHA-256 checked and published on GitHub. Before going public I ran a secrets audit, and later answered GitHub secret-scanning alerts by restricting the (public-by-design) Firebase key to the app’s package and signing key.\n\nOne key for GitHub and Play: I uploaded the same key to Play App Signing, so a GitHub install updates cleanly from Play and nobody loses their memories.\n\nA release-process lesson: in 1.2, Gradle reused a cached developer build, so the release briefly shipped a hidden developer panel. Clean rebuilds are now a required release step.\n\nGoogle Play: content rating, Data safety form, privacy policy and account-deletion page, store listing and graphics are all done. New personal developer accounts need 12+ testers for 14 days before production, so LookBack ran a closed test from 23 November (1.3.0 to 1.5.1), and went public on Google Play on 10 December 2026 with 1.5.3.\n\nI built LookBack with an AI coding assistant, acting as product owner and tech lead: setting the direction, reviewing every build on a real device, and deciding what to measure, what to cut and what to ship.',
 				},
 			],
 			SocialSharingHeading: '',

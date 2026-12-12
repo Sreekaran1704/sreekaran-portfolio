@@ -35,7 +35,8 @@ function ProjectSingle({ project }) {
 	const tech = info.Technologies[0];
 	const note = projectNotes[project.url];
 	const media = project.ProjectMedia;
-	const hasDiaryOpening = media?.demo === 'lookback';
+	// The sample-diary opening is off for now (the user's call, 11 Dec 2026); set ProjectMedia.diaryOpening to bring it back.
+	const hasDiaryOpening = media?.diaryOpening === true;
 	// An app with files to download offers one button per platform in place of the live link.
 	const links = [
 		...(project.downloads
@@ -113,6 +114,12 @@ function ProjectSingle({ project }) {
 						<div>
 							<h2 className="rd-glance-heading">{info.ObjectivesHeading}</h2>
 							<p className="rd-objective">{decode(info.ObjectivesDetails)}</p>
+							{/* The tools sit under the objective, beside the facts, so the two columns end close together. */}
+							<ul className="rd-tools" aria-label={tech.title}>
+								{tech.techs.map((name) => (
+									<li key={name}>{name}</li>
+								))}
+							</ul>
 						</div>
 
 						<dl className="rd-facts">
@@ -125,11 +132,6 @@ function ProjectSingle({ project }) {
 						</dl>
 					</div>
 
-					<ul className="rd-tools" aria-label={tech.title}>
-						{tech.techs.map((name) => (
-							<li key={name}>{name}</li>
-						))}
-					</ul>
 				</section>
 
 				{media && (
