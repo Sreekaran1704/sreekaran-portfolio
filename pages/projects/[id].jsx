@@ -6,7 +6,7 @@ import { projectNotes } from '../../data/projectNotes';
 import Link from 'next/link';
 import ProjectVideo from '../../components/projects/ProjectVideo';
 import ConnectHeadDemo from '../../components/projects/ConnectHeadDemo';
-import LookBackDemo from '../../components/projects/LookBackDemo';
+import LookBackStudy from '../../components/projects/LookBackStudy';
 import DiaryOpening from '../../components/projects/lookback/DiaryOpening';
 
 // Some data strings carry a literal "&amp;".
@@ -65,6 +65,10 @@ function ProjectSingle({ project }) {
 			{project.downloadsNote && <p className="pj-downloads-note">{project.downloadsNote}</p>}
 		</>
 	);
+
+	if (media?.demo === 'lookback') {
+		return <LookBackStudy project={project} links={projectLinks} />;
+	}
 
 	return (
 		<div className="reader project-detail-page px-6 py-8 sm:px-10 lg:px-16">
@@ -138,7 +142,6 @@ function ProjectSingle({ project }) {
 					<section className="pj-media" aria-label="Video and screenshots">
 						{media.video && <ProjectVideo video={media.video} />}
 						{media.demo === 'connect-head' && <ConnectHeadDemo />}
-						{media.demo === 'lookback' && <LookBackDemo />}
 
 						{media.images?.length > 0 && (
 							<div className={`pj-media-shots${media.shotsLayout === 'phones' ? ' pj-media-shots--phones' : ''}`}>
