@@ -10,7 +10,7 @@ export const projectsData = [
 		category: 'Mobile App',
 		type: 'Project',
 		// Link-preview card, rendered from design/og-project.html?p=lookback.
-		ogImage: '/og/lookback.png',
+		ogImage: '/og/lookback-2.png', // a new name, so apps that cached the old preview (the bunny) fetch this one
 		ogImageAlt: 'LookBack: a leather-bound Android diary. One small thing a day (words, a photo or your voice) comes back on the same date a year later as a letter from your past self, and you can write back.',
 		ProjectHeader: {
 			title: 'LookBack: A Leather Diary That Writes Back a Year Later',
