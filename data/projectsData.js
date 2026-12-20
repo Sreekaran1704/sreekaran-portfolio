@@ -1,5 +1,158 @@
 export const projectsData = [
 	{
+		id: 13,
+		title: 'Nothing X, Redesigned for One Hand',
+		url: 'nothing-x-one-handed-redesign',
+		category: 'UI/UX Design',
+		type: 'Project',
+		ui: true,
+		ProjectHeader: {
+			title: 'Nothing X, Redesigned for One Hand',
+			publishDate: 'December 2026',
+			tags: 'UI/UX Design / One-Handed Navigation / Interaction Design / Claude Design',
+		},
+		ProjectImages: [],
+		// Shown above the story: the home screen, old and new, with a drag handle.
+		ProjectMedia: {
+			compare: [
+				{ title: 'Home', before: '/images/nothing-x/before-home.webp', after: '/images/nothing-x/after-home.webp' },
+			],
+			note: 'Drag the red handle to wipe between the current Nothing X app and my redesign. Every comparison on this page works the same way.',
+		},
+		ProjectInfo: {
+			ClientHeading: 'Project Type',
+			CompanyInfo: [
+				{ id: 1311, title: 'Role', details: 'Solo: idea, review research and the whole redesign' },
+				{ id: 1312, title: 'What it is', details: 'An unofficial design concept. I am not affiliated with Nothing, and none of this is shipped' },
+				{ id: 1313, title: 'How it was built', details: 'I took screenshots of every screen in the app on my own phone with my CMF Buds Pro 2, then redesigned them on a Claude Design canvas' },
+				{ id: 1314, title: 'Scope', details: '12 existing screens redesigned, plus one new screen (the My devices tray)' },
+			],
+			ObjectivesHeading: 'Objective',
+			ObjectivesDetails:
+				'Nothing X is the app I open most, for my CMF Buds Pro 2, and almost every time I use it with one hand. The goal was to redesign it so that everything I reach for every day sits within reach of my thumb, without losing the look that makes it a Nothing app.',
+			Technologies: [
+				{
+					title: 'Tools & Methods',
+					techs: ['Claude Design', 'One-handed reach mapping', 'Play Store review analysis', 'Interaction design', 'Information architecture', 'Prototyping'],
+				},
+			],
+			ProjectDetailsHeading: 'The story',
+			ProjectDetails: [
+				{
+					title: 'It started with my bank app',
+					details: `One morning, while brushing my teeth, I opened my bank app to pay my credit card bill. That is when I realised I had about 30 days of runway left before I would be broke.
+
+So, out of necessity, I came up with a different way to look for work. Instead of sending out one more application, I would pick a company, study one of its products, and show what I would change. One company and one skill at a time, until someone hires me.
+
+For the first one I picked the app I use the most: Nothing X, the companion app for my CMF Buds Pro 2.`,
+				},
+				{
+					title: 'The first thing I noticed',
+					details: `As soon as I opened the app with my redesign hat on, one thing stood out. The app is not built for one hand.
+
+I almost always open Nothing X with one hand, whether I am on a walk, on the bus or holding a coffee. But the things I tap most often live at the top of the screen. The My devices title, the device switcher, the add button and my account all sit up where my thumb cannot reach without shuffling the phone in my hand.
+
+So I set myself one rule for the whole redesign. If I use it every day, my thumb should be able to reach it without moving my grip.`,
+				},
+				{
+					title: 'Home: everything at the top moves down to the thumb',
+					compare: [{ title: 'Home', before: '/images/nothing-x/before-home.webp', after: '/images/nothing-x/after-home.webp' }],
+					details: `The biggest change is a navbar at the bottom of the screen. Everything that used to sit at the top (My devices, Add device and my account) moved into it, right where my thumb already rests.
+
+I kept the earbuds, their names and the battery levels at the top, because those are things I look at, not things I tap. Looking can happen anywhere on the screen. Tapping should happen at the bottom.
+
+The highlight on the active tab sits evenly around its icon and label, and the same navbar follows me onto every screen, so I never have to relearn where things are.`,
+				},
+				{
+					title: 'Two buttons that were really one',
+					compare: [
+						{ title: 'Settings', before: '/images/nothing-x/before-settings.webp', after: '/images/nothing-x/after-settings.webp' },
+						{ title: 'About', before: '/images/nothing-x/before-about.webp', after: '/images/nothing-x/after-about.webp' },
+					],
+					details: `In the current app, if I scroll all the way down the home screen, the list ends with two tiles: Device Settings and About. Both are about the device, both are things I open rarely, and both make me scroll to the very bottom to find them.
+
+So I clubbed them into one and gave it a place in the navbar: Settings. Inside it, I moved Firmware update to the very top, because when I open settings, checking for an update is usually the reason. About became a row at the bottom of Settings, with the info icon you would expect, and I took the duplicate firmware card out of the About page.`,
+				},
+				{
+					title: 'Controls: Back where the thumb is, Reset where it is not',
+					compare: [{ title: 'Controls', before: '/images/nothing-x/before-controls.webp', after: '/images/nothing-x/after-controls.webp' }],
+					details: `Controls was the clearest case of a two-handed screen. The Back arrow sat in the top-left corner, the furthest point on the screen from a right thumb.
+
+First, I made it one-handed by moving Back into the navbar. Then I centred the Controls title, so the page reads like the other full-screen pages.
+
+Reset is the one thing I deliberately left at the top. It wipes every gesture I have customised, so I do not want it anywhere my thumb lands by accident. Out of easy reach is exactly where a destructive button belongs.`,
+				},
+				{
+					title: 'My devices: a tray instead of a hunt',
+					compare: [{ title: 'My devices tray', after: '/images/nothing-x/new-tray.webp', caption: 'A new screen: the My devices tray, opened from the navbar.' }],
+					details: `Switching between devices used to mean reaching for the little earbud icon at the top of the screen. In the redesign, My devices lives in the navbar and does two jobs.
+
+Tap it once, and a tray slides up just above the navbar with every device I own, each with its real product photo and name, so I can recognise it at a glance. Past five devices, the tray scrolls sideways.
+
+Double tap it, and the app jumps straight to my next device without opening anything. For someone who switches between earbuds and headphones every day, that is the fastest route I could think of.`,
+				},
+				{
+					title: 'Add device: a list I can search',
+					compare: [
+						{ title: 'Add device', before: '/images/nothing-x/before-add.webp', after: '/images/nothing-x/after-add.webp' },
+						{ title: 'Pairing guide', before: '/images/nothing-x/before-pair.webp', after: '/images/nothing-x/after-pair.webp' },
+					],
+					details: `Adding a device opens a guide with one long wall of product pictures. To find mine, I had to scroll and squint at photos that look very alike.
+
+I wanted it to be easy to find a device in a few seconds. So I grouped the products by type (earbuds, headphones and so on) into sections that collapse, kept the Nothing and CMF tabs at the top, and added a small search button at the bottom, inside thumb reach, to make finding a device even easier.`,
+				},
+				{
+					title: 'The equaliser: the redesign people asked for most',
+					compare: [
+						{ title: 'Equaliser', before: '/images/nothing-x/before-eq.webp', after: '/images/nothing-x/after-eq.webp' },
+						{ title: 'Presets', before: '/images/nothing-x/before-presets.webp', after: '/images/nothing-x/after-presets.webp' },
+					],
+					details: `Before redesigning anything else, I went through the Nothing X reviews on the Play Store. One request kept coming back: people want a better equaliser.
+
+The current one is a round dial with a few preset buttons. It looks calm, but it hides what is actually happening to the sound.
+
+I redesigned it in a style that feels both vintage and futuristic, taking some inspiration from Teenage Engineering. Every band is a physical-looking slider that I can drag with one thumb, with a frequency display above it that shows the curve as I move. The presets sit in a row under the sliders, and Save preset is the one red button on the page, so the main action is never in doubt.`,
+				},
+				{
+					title: 'Ultra Bass: making tech fun again',
+					compare: [{ title: 'Ultra Bass', before: '/images/nothing-x/before-ub.webp', after: '/images/nothing-x/after-ub.webp' }],
+					details: `The Ultra Bass window was already one-handed, so it did not need fixing. Instead, I asked a different question: why not make turning up the bass feel like something?
+
+I gave it five levels as big keys within thumb reach, and an animation of the earbuds that pulses harder at each level, so I can see the bass go up. I designed it to pair with a haptic tick on every level change, so I can feel it as well. Apply level is red, like every main action in the redesign.`,
+				},
+				{
+					title: 'The small rules I kept everywhere',
+					details: `One red: red means selected, or the one main action on the page (Apply, Save preset). Nothing else is red, so it always means something.
+
+One place to go back: Back lives in the navbar on every full-screen page, never in the top corner.
+
+Full pages, not pop-ups: pages that used to open as half sheets now open full screen with the navbar under them, so every screen works the same way.
+
+Nothing look, kept: the dot-matrix numbers, the serif titles and the dark cards stay, because the goal was to make the app easier to hold, not to make it look like someone else's app.`,
+				},
+				{
+					title: 'Every other screen, side by side',
+					compare: [
+						{ title: 'Audio', before: '/images/nothing-x/before-audio.webp', after: '/images/nothing-x/after-audio.webp' },
+						{ title: 'Device', before: '/images/nothing-x/before-device.webp', after: '/images/nothing-x/after-device.webp' },
+						{ title: 'My page', before: '/images/nothing-x/before-profile.webp', after: '/images/nothing-x/after-profile.webp' },
+					],
+					details: `The rest of the app follows the same rules, with the navbar at the bottom, Back inside it, the active tab highlighted, and nothing I tap every day left at the top of the screen.`,
+				},
+				{
+					title: 'What I would do next',
+					details: `This is a concept built from screenshots, not a shipped app, and I have not tested it with other people yet. With the real app in hand, the first thing I would do is watch a few people use both versions one-handed, and count how often they have to shift their grip to finish a task. That number is the one this whole redesign is trying to bring down.`,
+				},
+				{
+					title: 'Why I made this',
+					details: `I made this because I genuinely use this app every day, and because I want to work on products like it.
+
+If anyone at Nothing thinks I could add something to one of your teams, a referral or a conversation would mean a lot. I promise to give it my complete effort.`,
+				},
+			],
+		},
+	},
+	{
 		id: 12,
 		title: 'LookBack: A Leather Diary That Writes Back a Year Later',
 		url: 'lookback-daily-memory-journal',
@@ -9,6 +162,7 @@ export const projectsData = [
 		downloadsNote: 'Live on Google Play · Android, free · The older v1.2 APK (previous design) is on GitHub releases',
 		category: 'Mobile App',
 		type: 'Project',
+		ui: true,
 		// Link-preview card, rendered from design/og-project.html?p=lookback.
 		ogImage: '/og/lookback-2.png', // a new name, so apps that cached the old preview (the bunny) fetch this one
 		ogImageAlt: 'LookBack: a leather-bound Android diary. One small thing a day (words, a photo or your voice) comes back on the same date a year later as a letter from your past self, and you can write back.',
@@ -180,6 +334,7 @@ export const projectsData = [
 		downloadsNote: 'v1.0.0 · Mac: macOS 14+, Apple silicon and Intel · Android: 10+ · Free and open source',
 		category: 'Hardware Hacking',
 		type: 'Project',
+		ui: true,
 		// Link-preview card, rendered from design/og-project.html?p=connecthead.
 		ogImage: '/og/connect-head.png',
 		ogImageAlt: 'Connect Head: an unofficial Mac and Android app for Sony ULT WEAR headphones, where the phone sends commands through the Mac instead of fighting it for the one Bluetooth connection.',

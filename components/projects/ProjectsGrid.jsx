@@ -9,7 +9,12 @@ const FILTERS = [
 	{ value: 'All', label: 'All' },
 	{ value: 'Project', label: 'Projects' },
 	{ value: 'Case Study', label: 'Case Studies' },
+	{ value: 'UI', label: 'UI / UX' },
 ];
+
+// "UI" cuts across types: any project whose interface I designed carries ui: true.
+const matches = (project, value) =>
+	value === 'All' || (value === 'UI' ? project.ui === true : project.type === value);
 
 // How many cards a phone shows first; mobile.css hides the rest until expanded.
 const PHONE_PREVIEW = 4;
@@ -23,8 +28,7 @@ const ordered = [
 	...projectsData.filter((project) => !isFeatured(project)),
 ].map((project, index) => ({ ...project, number: String(index + 1).padStart(2, '0') }));
 
-const countFor = (value) =>
-	value === 'All' ? ordered.length : ordered.filter((p) => p.type === value).length;
+const countFor = (value) => ordered.filter((p) => matches(p, value)).length;
 
 // Where each card sits in the wide layout: write-ups run two to a row, the
 // rest four to a row, all in one grid. A row of briefs is told it starts a
@@ -53,10 +57,7 @@ function ProjectsGrid() {
 	const [expanded, setExpanded] = useState(false);
 	const gridRef = useRef(null);
 
-	const visible =
-		activeFilter === 'All'
-			? ordered
-			: ordered.filter((project) => project.type === activeFilter);
+	const visible = ordered.filter((project) => matches(project, activeFilter));
 
 	return (
 		<div className="np-wrap np-section">

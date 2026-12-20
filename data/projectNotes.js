@@ -1,5 +1,12 @@
 // Short board summaries; full methodology stays in each project's case study.
 export const projectNotes = {
+  'nothing-x-one-handed-redesign': {
+    displayTitle: 'Nothing X, redesigned for one hand',
+    summary: 'I redesigned the Nothing X app, the one I open most for my CMF Buds Pro 2, so everything I tap every day sits within reach of my thumb.',
+    metric: '12 screens', finding: 'Everything from the top of the screen moved into a bottom navbar; Device Settings and About became one Settings tab; Reset stayed at the top on purpose, out of reach of accidental taps.',
+    annotation: 'One thumb. Every screen.', stages: ['Spot the reach', 'Move it down', 'Make it fun'],
+    detailsLabel: 'Read the redesign',
+  },
   'loan-default-forecasting': {
     displayTitle: 'Loan delinquency forecasting',
     featured: true, label: '01 / Question the forecast',
