@@ -42,26 +42,32 @@ export const projectsData = [
 					title: 'It started with my bank app',
 					details: `One morning, while brushing my teeth, I opened my bank app to pay my credit card bill. That is when I realised I had about 30 days of runway left before I would be broke.
 
-So, out of necessity, I came up with a different way to look for work. Instead of sending out one more application, I would pick a company, study one of its products, and show what I would change. One company and one skill at a time, until someone hires me.
+Panic is a strange designer. It made me stop doing the thing that was not working, sending one more application into the void, and try something louder. Pick a company, study one of its products, and show what I would change. One company and one skill at a time, until someone hires me.
 
-For the first one I picked the app I use the most: Nothing X, the companion app for my CMF Buds Pro 2.`,
+For the first one I picked the app I use the most: Nothing X, the companion app for my CMF Buds Pro 2. Designing for an app you already use every day has one big advantage. You do not have to imagine the frustrations. You have already felt every one of them.`,
 				},
 				{
-					title: 'The first thing I noticed',
+					title: 'The first thing I noticed: my thumb',
 					details: `As soon as I opened the app with my redesign hat on, one thing stood out. The app is not built for one hand.
 
-I almost always open Nothing X with one hand, whether I am on a walk, on the bus or holding a coffee. But the things I tap most often live at the top of the screen. The My devices title, the device switcher, the add button and my account all sit up where my thumb cannot reach without shuffling the phone in my hand.
+I almost always open Nothing X with one hand, whether I am on a walk, on the bus or holding a coffee. That is not just me. Steven Hoober’s research on how people really hold their phones found that one-handed use is one of the most common grips, and when you hold a phone that way, your thumb can comfortably cover the bottom and middle of the screen, while the top corners become a stretch.
 
-So I set myself one rule for the whole redesign. If I use it every day, my thumb should be able to reach it without moving my grip.`,
+The current app puts the things I tap most often (the My devices title, the device switcher, the add button and my account) exactly in that stretch zone. Every time I reach for them, I either shuffle the phone in my hand or bring in my other hand. Each reach is small, but the brain keeps score. A small, repeated effort is what turns an app from something you enjoy into something you tolerate.
+
+So I set myself one rule for the whole redesign. If I use it every day, my thumb should be able to reach it without moving my grip.
+
+UI principle: Fitts’s law. The time it takes to hit a target depends on how far away it is and how big it is. On a phone held in one hand, “far away” means the top of the screen. Moving targets closer to the thumb makes every tap faster and calmer.`,
 				},
 				{
-					title: 'Home: everything at the top moves down to the thumb',
+					title: 'Home: looking at the top, tapping at the bottom',
 					compare: [{ title: 'Home', before: '/images/nothing-x/before-home.webp', after: '/images/nothing-x/after-home.webp' }],
 					details: `The biggest change is a navbar at the bottom of the screen. Everything that used to sit at the top (My devices, Add device and my account) moved into it, right where my thumb already rests.
 
-I kept the earbuds, their names and the battery levels at the top, because those are things I look at, not things I tap. Looking can happen anywhere on the screen. Tapping should happen at the bottom.
+I split the screen into two jobs. The top is for looking: the earbuds, their name and the battery levels. The bottom is for doing: everything I tap. Looking can happen anywhere on the screen, because my eyes do not get tired from reaching. Tapping should happen where my thumb lives.
 
-The highlight on the active tab sits evenly around its icon and label, and the same navbar follows me onto every screen, so I never have to relearn where things are.`,
+The highlight on the active tab sits evenly around its icon and label, and the same navbar follows me onto every screen, so I never have to relearn where things are.
+
+UI principle: Jakob’s law. People spend most of their time in other apps, so they expect yours to work the same way. A bottom navbar is how most of the apps on my phone already work, so it asks nothing new of anyone. Being familiar is a feature.`,
 				},
 				{
 					title: 'Two buttons that were really one',
@@ -71,35 +77,51 @@ The highlight on the active tab sits evenly around its icon and label, and the s
 					],
 					details: `In the current app, if I scroll all the way down the home screen, the list ends with two tiles: Device Settings and About. Both are about the device, both are things I open rarely, and both make me scroll to the very bottom to find them.
 
-So I clubbed them into one and gave it a place in the navbar: Settings. Inside it, I moved Firmware update to the very top, because when I open settings, checking for an update is usually the reason. About became a row at the bottom of Settings, with the info icon you would expect, and I took the duplicate firmware card out of the About page.`,
+When two things answer the same question in my head (“something about my earbuds that is not sound”), keeping them apart makes me stop and choose. So I clubbed them into one and gave it a permanent place in the navbar: Settings.
+
+Inside it, I moved Firmware update to the very top, because it is the one row in there that changes over time and might actually need me. About became a single row near the bottom, with the info icon people already associate with it, and I removed the duplicate firmware card from the About page so each thing lives in exactly one place.
+
+UI principle: Hick’s law. The more choices I see at once, the longer it takes me to decide. Turning two similar destinations into one removes a decision before I even have to make it.
+
+UI principle: Gestalt grouping. Things that belong together should look and sit together. Settings and About belong to the same family, so now they share one home.`,
 				},
 				{
 					title: 'Controls: Back where the thumb is, Reset where it is not',
 					compare: [{ title: 'Controls', before: '/images/nothing-x/before-controls.webp', after: '/images/nothing-x/after-controls.webp' }],
-					details: `Controls was the clearest case of a two-handed screen. The Back arrow sat in the top-left corner, the furthest point on the screen from a right thumb.
+					details: `Controls was the clearest example of a two-handed screen. The Back arrow sat in the top-left corner, which is the furthest point on the screen from a right thumb. Going back is the action I repeat most on any screen, so it should be the easiest one to reach.
 
-First, I made it one-handed by moving Back into the navbar. Then I centred the Controls title, so the page reads like the other full-screen pages.
+First, I made it one-handed by moving Back into the navbar. Then I centred the Controls title, so the page reads like a calm, finished page instead of a list hanging off a corner.
 
-Reset is the one thing I deliberately left at the top. It wipes every gesture I have customised, so I do not want it anywhere my thumb lands by accident. Out of easy reach is exactly where a destructive button belongs.`,
+Reset is the one thing I deliberately left at the top. It wipes every gesture I have customised. Good design is not only about making the right things easy; it is also about making the dangerous things slightly hard. Out of easy reach is exactly where a destructive button belongs, so that a stray thumb can never undo ten minutes of setup.
+
+UI principle: Error prevention. One of Jakob Nielsen’s usability heuristics says it is better to prevent a mistake than to write a good error message after it. Distance is the simplest guard rail there is.`,
 				},
 				{
-					title: 'My devices: a tray instead of a hunt',
+					title: 'My devices: recognise, do not remember',
 					compare: [{ title: 'My devices tray', after: '/images/nothing-x/new-tray.webp', caption: 'A new screen: the My devices tray, opened from the navbar.' }],
 					details: `Switching between devices used to mean reaching for the little earbud icon at the top of the screen. In the redesign, My devices lives in the navbar and does two jobs.
 
-Tap it once, and a tray slides up just above the navbar with every device I own, each with its real product photo and name, so I can recognise it at a glance. Past five devices, the tray scrolls sideways.
+Tap it once, and a tray slides up just above the navbar with every device I own. Each one shows its real product photo and name, so I can pick it at a glance instead of reading through a list. Past five devices, the tray scrolls sideways.
 
-Double tap it, and the app jumps straight to my next device without opening anything. For someone who switches between earbuds and headphones every day, that is the fastest route I could think of.`,
+Double tap it, and the app jumps straight to my next device without opening anything. The first time you learn that, it feels like a secret handshake with the app. After that, it becomes muscle memory.
+
+UI principle: Recognition over recall. It is easier for the brain to recognise something it can see than to remember a name. A row of product photos lets me spot my headphones the same way I would spot them on my desk.
+
+UI principle: Shortcuts for frequent users. Nielsen calls this flexibility and efficiency of use. The single tap is for everyone; the double tap is an accelerator for people who switch devices every day. Neither gets in the other’s way.`,
 				},
 				{
-					title: 'Add device: a list I can search',
+					title: 'Add device: less to look at, faster to find',
 					compare: [
 						{ title: 'Add device', before: '/images/nothing-x/before-add.webp', after: '/images/nothing-x/after-add.webp' },
 						{ title: 'Pairing guide', before: '/images/nothing-x/before-pair.webp', after: '/images/nothing-x/after-pair.webp' },
 					],
-					details: `Adding a device opens a guide with one long wall of product pictures. To find mine, I had to scroll and squint at photos that look very alike.
+					details: `Adding a device opens a guide with one long wall of product pictures. To find mine, I had to scroll and compare photos that look very alike. That is a lot of visual work for what should be a three-second task.
 
-I wanted it to be easy to find a device in a few seconds. So I grouped the products by type (earbuds, headphones and so on) into sections that collapse, kept the Nothing and CMF tabs at the top, and added a small search button at the bottom, inside thumb reach, to make finding a device even easier.`,
+I wanted my eyes to have less to process. So I grouped the products by type (earbuds, headphones and so on) into sections that collapse, kept the Nothing and CMF tabs at the top, and added a small search button at the bottom, inside thumb reach, for anyone who already knows the name of their device.
+
+UI principle: Chunking. Our working memory handles a few groups far more easily than one long, flat list. Sorting products by type turns one big scan into a couple of small ones.
+
+UI principle: Progressive disclosure. Show people what they need now, and keep the rest one tap away. Collapsed sections keep the screen calm until I ask for more.`,
 				},
 				{
 					title: 'The equaliser: the redesign people asked for most',
@@ -109,26 +131,36 @@ I wanted it to be easy to find a device in a few seconds. So I grouped the produ
 					],
 					details: `Before redesigning anything else, I went through the Nothing X reviews on the Play Store. One request kept coming back: people want a better equaliser.
 
-The current one is a round dial with a few preset buttons. It looks calm, but it hides what is actually happening to the sound.
+The current one is a round dial with a few preset buttons. It looks calm, but it hides what is actually happening to the sound. When people cannot see the result of what they change, they stop trusting the control, and eventually they stop touching it at all.
 
-I redesigned it in a style that feels both vintage and futuristic, taking some inspiration from Teenage Engineering. Every band is a physical-looking slider that I can drag with one thumb, with a frequency display above it that shows the curve as I move. The presets sit in a row under the sliders, and Save preset is the one red button on the page, so the main action is never in doubt.`,
+I redesigned it in a style that feels both vintage and futuristic, taking some inspiration from Teenage Engineering. Every band is a slider that looks like a physical fader, so it tells you how to use it before you touch it: you drag it up or down with one thumb. A frequency display above the sliders shows the curve change as I move, so I can see what I am hearing. The presets sit in a row under the sliders, and Save preset is the one red button on the page.
+
+UI principle: Affordances. Don Norman’s idea that an object should show you how it wants to be used. A fader looks draggable, so nobody needs a tutorial.
+
+UI principle: Visibility of system status. When something changes, show it. The live curve turns an invisible change in sound into something I can see.`,
 				},
 				{
 					title: 'Ultra Bass: making tech fun again',
 					compare: [{ title: 'Ultra Bass', before: '/images/nothing-x/before-ub.webp', after: '/images/nothing-x/after-ub.webp' }],
 					details: `The Ultra Bass window was already one-handed, so it did not need fixing. Instead, I asked a different question: why not make turning up the bass feel like something?
 
-I gave it five levels as big keys within thumb reach, and an animation of the earbuds that pulses harder at each level, so I can see the bass go up. I designed it to pair with a haptic tick on every level change, so I can feel it as well. Apply level is red, like every main action in the redesign.`,
+I gave it five levels as big keys within thumb reach, and an animation of the earbuds that pulses harder at each level, so I can see the bass go up. I designed it to pair with a haptic tick on every level change, so I can feel it as well. Apply level is red, like every main action in the redesign.
+
+This is the part of the redesign that is not about efficiency at all. It is about emotion. Nothing as a brand is built on making technology feel playful again, and I wanted at least one screen in the app to make people smile.
+
+UI principle: Multisensory feedback. When what I see, what I feel and what I hear all agree, the brain trusts the action more and the interaction feels more real.
+
+UI principle: The aesthetic-usability effect. People perceive products that delight them as easier to use, and they forgive small flaws in them. Delight is not decoration; it is part of usability.`,
 				},
 				{
 					title: 'The small rules I kept everywhere',
-					details: `One red: red means selected, or the one main action on the page (Apply, Save preset). Nothing else is red, so it always means something.
+					details: `One red: red means selected, or the one main action on the page (Apply, Save preset). Because nothing else is red, the eye goes there first. This is the Von Restorff effect, also called the isolation effect: the item that stands out is the one people notice and remember.
 
-One place to go back: Back lives in the navbar on every full-screen page, never in the top corner.
+One place to go back: Back lives in the navbar on every full-screen page, never in a top corner. Consistency means the thumb learns it once and never has to think about it again.
 
-Full pages, not pop-ups: pages that used to open as half sheets now open full screen with the navbar under them, so every screen works the same way.
+Full pages, not pop-ups: pages that used to open as half sheets now open full screen with the navbar under them, so every screen behaves the same way and nothing hides the navigation.
 
-Nothing look, kept: the dot-matrix numbers, the serif titles and the dark cards stay, because the goal was to make the app easier to hold, not to make it look like someone else's app.`,
+Nothing look, kept: the dot-matrix numbers, the serif titles and the dark cards stay. The goal was to make the app easier to hold, not to make it look like someone else’s app. Respecting a brand’s visual language is part of the job.`,
 				},
 				{
 					title: 'Every other screen, side by side',
@@ -141,7 +173,9 @@ Nothing look, kept: the dot-matrix numbers, the serif titles and the dark cards 
 				},
 				{
 					title: 'What I would do next',
-					details: `This is a concept built from screenshots, not a shipped app, and I have not tested it with other people yet. With the real app in hand, the first thing I would do is watch a few people use both versions one-handed, and count how often they have to shift their grip to finish a task. That number is the one this whole redesign is trying to bring down.`,
+					details: `This is a concept built from screenshots, not a shipped app, and I have not tested it with other people yet. Good design ideas are still only hypotheses until real people use them.
+
+With the real app in hand, the first thing I would do is watch a few people use both versions one-handed, and count how often they have to shift their grip to finish a task. That number is the one this whole redesign is trying to bring down.`,
 				},
 				{
 					title: 'Why I made this',
