@@ -1,0 +1,25 @@
+/* Southwest case study: the monthly gap chart. */
+.sw-chart .sw-readout {
+	margin: 0.9rem 0 0.4rem;
+	min-height: 1.6em;
+	font-weight: 700;
+	font-variant-numeric: lining-nums tabular-nums;
+}
+.reader .sw-chart .sw-readout { margin-top: 1rem; }
+.sw-plot svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.reader .sw-chart .fh-chart-note { margin-top: 1.2rem; }
+.sw-grid { stroke: var(--np-ink); stroke-opacity: 0.14; }
+.sw-zero { stroke: var(--np-ink); stroke-opacity: 0.55; }
+.sw-event { stroke: var(--np-ink); stroke-dasharray: 4 4; }
+.sw-cursor { stroke: var(--np-ink); stroke-opacity: 0.4; }
+.sw-line { fill: none; stroke: var(--c-front); stroke-opacity: 0.6; stroke-width: 2; stroke-linejoin: round; }
+.sw-average { stroke: var(--c-front); stroke-width: 5; stroke-linecap: round; }
+.sw-dot { fill: var(--c-front); stroke: var(--np-sheet); stroke-width: 2; }
+.sw-data { margin-top: 0.8rem; }
+.sw-data summary { cursor: pointer; font-weight: 700; }
+
+/* The checks table fits a phone without scrolling sideways. */
+@media (max-width: 640px) {
+	.reader .sw-checks .fh-table { min-width: 0; }
+	.reader .sw-checks :is(th, td) { padding-left: 0.6rem; padding-right: 0.4rem; }
+}

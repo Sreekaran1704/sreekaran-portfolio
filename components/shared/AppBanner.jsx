@@ -33,6 +33,14 @@ const tickerItems = [
 
 const topStories = [
 	{
+		figure: '7 min',
+		tone: 'projects',
+		kicker: 'Causal inference · Flight data',
+		headline: 'Southwest fell further behind its rivals after assigned seating',
+		href: '/projects/southwest-assigned-seating',
+		cta: 'Read the case study',
+	},
+	{
 		figure: '1 yr',
 		tone: 'experience',
 		kicker: 'Android app',

@@ -7,6 +7,13 @@ export const projectNotes = {
     annotation: 'One thumb. Every screen.', stages: ['Spot the reach', 'Move it down', 'Make it fun'],
     detailsLabel: 'Read the redesign',
   },
+  'southwest-assigned-seating': {
+    displayTitle: 'Did assigned seating slow Southwest down?',
+    summary: 'I compared Southwest with American, Delta and United on 324 shared routes, using 33 months of federal flight records.',
+    metric: '1.5 → 7.0 min', finding: 'Southwest’s departure gap to its rivals grew from 1.5 to 7.0 minutes. About 3.6 minutes of the increase came after assigned seating began; bag fees showed no effect separable from noise.',
+    annotation: 'Same routes. Same months. One airline changed.', stages: ['Pair the planes', 'Match the routes', 'Try to break it'],
+    detailsLabel: 'Read case study',
+  },
   'loan-default-forecasting': {
     displayTitle: 'Loan delinquency forecasting',
     featured: true, label: '01 / Question the forecast',
