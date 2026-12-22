@@ -5617,3 +5617,141 @@ html:not([data-edition='bw']) .np-sections {
 	background-image: var(--np-grain) !important;
 	background-repeat: repeat !important;
 }
+
+/* ---------- Before / after screen comparisons (Nothing X redesign) ----------
+   The redesigned screen sits on top of the old one and is clipped from the
+   left, so the handle wipes between them. */
+.ba-group {
+	display: grid;
+	gap: 1.2rem;
+	margin: 1.6rem 0 0.4rem;
+	grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 640px) {
+	.ba-group-2,
+	.ba-group-3 {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 900px) {
+	.ba-group-3 {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+.reader .ba-figure {
+	margin: 0;
+	width: 100%;
+	max-width: 300px;
+	justify-self: center;
+}
+
+.reader .ba-group-1 .ba-figure {
+	max-width: 340px;
+}
+
+.ba-frame {
+	position: relative;
+	aspect-ratio: 390 / 859;
+	border-radius: 18px;
+	overflow: hidden;
+	background: #000;
+	border: 6px solid #1a1a1a;
+	box-shadow: 0 0 0 1px var(--np-ink, #161412);
+	touch-action: pan-y;
+}
+
+.ba-frame img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+	margin: 0;
+	border-radius: 0;
+}
+
+.ba-frame .ba-after {
+	clip-path: inset(0 0 0 var(--ba-split, 50%));
+}
+
+.ba-line {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: var(--ba-split, 50%);
+	width: 3px;
+	margin-left: -1.5px;
+	background: #ff3b21;
+	pointer-events: none;
+}
+
+.ba-line::after {
+	content: '';
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 30px;
+	height: 30px;
+	margin: -15px 0 0 -15px;
+	border-radius: 50%;
+	background: #ff3b21;
+	box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.55);
+}
+
+.ba-tag {
+	position: absolute;
+	top: 10px;
+	padding: 3px 9px;
+	border-radius: 999px;
+	font: 600 0.62rem/1.4 var(--font-sans, system-ui), sans-serif;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	pointer-events: none;
+}
+
+.ba-tag-before {
+	left: 10px;
+	background: rgba(60, 60, 60, 0.9);
+	color: #fff;
+}
+
+.ba-tag-after {
+	right: 10px;
+	background: #ff3b21;
+	color: #fff;
+}
+
+.ba-range {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: ew-resize;
+	-webkit-appearance: none;
+	appearance: none;
+}
+
+.ba-frame:has(.ba-range:focus-visible) {
+	outline: 2px solid var(--c-projects, #c0262d);
+	outline-offset: 3px;
+}
+
+.reader .ba-figure figcaption {
+	margin-top: 0.55rem;
+	font-size: 0.82rem;
+	line-height: 1.45;
+	color: var(--np-muted, #5b544a);
+	text-align: center;
+}
+
+.ba-hint {
+	font-size: 0.85rem;
+	color: var(--np-muted, #5b544a);
+	margin: 0.4rem 0 0;
+}

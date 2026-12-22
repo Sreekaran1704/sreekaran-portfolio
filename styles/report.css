@@ -386,13 +386,9 @@
 .cs-plaque { fill: #e9cf86; }
 .cs-board-cork { fill: #c99a62; }
 .cs-pin { fill: #c0392b; }
-.cs-bin { fill: #8fa3a8; }
 .cs-gate { fill: none; }
-.cs-notice { font-family: 'Kalam', cursive; font-size: 11px; font-weight: 700; fill: #1d1916; }
-.cs-notice.is-pct { text-anchor: end; fill: #b3261e; }
 .cs-prop.is-huge { font-size: 20px; }
 .cs-shout.is-small { font-size: 12px; }
-.cs-pot { fill: #c98b5a; }
 .cs-board { fill: #2f4a3a; }
 .cs-desk { fill: #c9a27b; }
 .cs-sky { fill: #d7ecf5; }
@@ -704,38 +700,6 @@
 	text-anchor: middle;
 }
 
-.sr-tier {
-	stroke: var(--np-ink);
-	stroke-width: 1.2;
-	stroke-dasharray: 4 3;
-}
-
-.sr-interval {
-	stroke: var(--np-ink);
-	stroke-width: 2;
-	stroke-linecap: round;
-	opacity: 0.55;
-}
-
-.sr-point {
-	fill: var(--np-ink);
-}
-
-.is-flagged .sr-interval {
-	stroke: var(--tone);
-	stroke-width: 4;
-	opacity: 1;
-}
-
-.is-flagged .sr-point {
-	fill: var(--tone);
-}
-
-.is-flagged .sr-label {
-	fill: var(--tone);
-	font-weight: 800;
-}
-
 /* Model board */
 
 .sr-board-row {
@@ -875,217 +839,145 @@
 	to { transform: none; }
 }
 
-/* Panel, snapshots, cohorts, ladder */
+/* Avanthi: how families arrived, the PIN-code split, the two ads, the
+   enquiry bars and the two buses. */
 
-.sr-panel {
-	display: flex;
-	flex-direction: column;
-	gap: 0.9rem;
+.sr-routes {
+	display: grid;
+	gap: 0.5rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
 }
 
-.sr-file {
-	display: flex;
-	justify-content: space-between;
+.sr-routes li {
 	padding: 0.8rem 0.9rem;
+	background: var(--np-paper);
+	border: 1.5px solid var(--np-ink);
+	border-left: 6px solid var(--tone);
+	font-family: var(--np-label);
+	font-size: 0.9rem;
+	font-weight: 700;
+}
+
+.sr-pins {
+	display: grid;
+	grid-template-columns: repeat(10, minmax(0, 1fr));
+	gap: 0.35rem;
+}
+
+.sr-pins i {
+	aspect-ratio: 1;
 	border: 1.5px solid var(--np-ink);
 	background: var(--np-paper);
-	font-family: var(--np-label);
-	font-size: 0.85rem;
 }
 
-.sr-reviewers {
+.sr-pins i.is-treated {
+	background: var(--tone);
+}
+
+.sr-ads {
 	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
-	gap: 0.5rem;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.6rem;
+	margin-top: 0.9rem;
 }
 
-.sr-reviewer {
+.sr-ads > div {
 	display: flex;
 	flex-direction: column;
-	align-items: center;
-	gap: 0.4rem;
-	padding: 0.7rem 0.3rem;
-	border: 1px dashed var(--np-ink);
-	font-family: var(--np-label);
-	font-size: 0.7rem;
-	font-weight: 600;
-	animation: sr-in 0.4s ease both;
-}
-
-.sr-reviewer:nth-child(2) { animation-delay: 0.1s; }
-.sr-reviewer:nth-child(3) { animation-delay: 0.2s; }
-.sr-reviewer:nth-child(4) { animation-delay: 0.3s; }
-
-.sr-reviewer i {
-	width: 1.6rem;
-	height: 1.6rem;
-	border-radius: 50%;
+	gap: 0.35rem;
+	padding: 0.7rem 0.8rem;
 	border: 1.5px solid var(--np-ink);
-	background: radial-gradient(circle at 50% 38%, var(--np-ink) 0 22%, transparent 23%),
-		radial-gradient(ellipse at 50% 100%, var(--np-ink) 0 40%, transparent 41%);
+	font-family: var(--np-body);
+	font-size: 0.92rem;
+	line-height: 1.35;
 }
 
-.sr-ladder {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.4rem;
+.sr-ads > div.is-treated {
+	border-color: var(--tone);
 }
 
-.sr-rung {
-	padding: 0.3rem 0.55rem;
-	border: 1px solid var(--np-hairline);
+.sr-ads b {
 	font-family: var(--np-label);
-	font-size: 0.74rem;
-	font-weight: 600;
-	color: var(--np-muted);
-	text-decoration: line-through;
-	text-decoration-color: var(--tone);
-}
-
-.sr-rung em {
-	font-style: normal;
-	font-size: 0.62rem;
+	font-size: 0.72rem;
 	letter-spacing: 0.06em;
 	text-transform: uppercase;
-	text-decoration: none;
 }
 
-.sr-rung.is-top {
-	background: var(--np-ink);
-	border-color: var(--np-ink);
-	color: var(--np-paper);
-	text-decoration: none;
+.sr-ads .is-treated b,
+.sr-ad-new {
+	color: var(--tone);
 }
 
-.sr-rung.is-top b {
-	margin-left: 0.3rem;
-	color: #fff;
-}
-
-/* Avanthi: the mystery percentage, marks to percentages, a student's card,
-   and word of mouth spreading out from the school. */
-
-.sr-mystery {
-	margin: 0;
-	font-family: var(--np-display);
-	font-size: 1.4rem;
+.sr-ad-new {
 	font-weight: 700;
 }
 
-.sr-mystery b {
-	color: var(--tone);
-}
-
-.sr-pct {
-	font-weight: 800;
-	color: var(--tone);
-}
-
-.sr-student {
+.sr-enquiries {
 	display: flex;
 	flex-direction: column;
-	gap: 0.7rem;
-	padding: 0.9rem 1rem;
-	border: 1.5px solid var(--np-ink);
-	background: var(--np-paper);
+	gap: 0.8rem;
 }
 
-.sr-student-head {
-	display: flex;
-	justify-content: space-between;
-	font-family: var(--np-label);
-	font-size: 0.85rem;
-}
-
-.sr-student-facts {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	gap: 0.6rem;
-	margin: 0;
-}
-
-.sr-student-facts dt {
-	font-family: var(--np-label);
-	font-size: 0.66rem;
-	font-weight: 700;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
-	color: var(--np-muted);
-}
-
-.sr-student-facts dd {
-	margin: 0.15rem 0 0;
-	font-family: var(--np-display);
-	font-size: 1.8rem;
-	font-weight: 800;
-	line-height: 1.1;
-}
-
-.sr-student-next {
-	margin: 0;
+.sr-enquiries span {
+	display: block;
+	margin-bottom: 0.25rem;
 	font-family: var(--np-label);
 	font-size: 0.8rem;
 	font-weight: 700;
 }
 
-.sr-student-bar {
-	position: relative;
-	height: 0.7rem;
-	border: 1.5px solid var(--np-ink);
-}
-
-.sr-student-bar i {
-	position: absolute;
-	inset: 0 auto 0 0;
-	background: var(--tone);
-	animation: sr-bar 0.8s ease both;
+.sr-enquiries i {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	height: 2.2rem;
+	padding-right: 0.6rem;
+	background: var(--np-ink);
+	font-style: normal;
+	color: var(--np-paper);
+	animation: sr-bar 0.7s ease both;
 	transform-origin: left;
 }
 
-.sr-student-bar span {
-	position: absolute;
-	top: -0.35rem;
-	bottom: -0.35rem;
-	width: 2px;
-	background: var(--np-ink);
+.sr-enquiries .is-treated i {
+	background: var(--tone);
+	color: #fff;
 }
 
-.sr-word-line {
-	stroke: var(--tone);
-	stroke-width: 2;
-	stroke-dasharray: 4 4;
-	opacity: 0;
-	animation: sr-fade 0.5s ease forwards;
+.sr-enquiries i b {
+	font-family: var(--np-label);
+	font-size: 0.85rem;
 }
 
-.sr-word-node {
-	opacity: 0;
-	animation: sr-fade 0.5s ease forwards;
-}
-
-.sr-word-node circle {
-	fill: var(--np-sheet, #fffdf8);
-	stroke: var(--np-ink);
-	stroke-width: 1.5;
-}
-
-.sr-word-bubble {
-	fill: var(--tone);
-}
-
-.sr-school path {
-	fill: color-mix(in srgb, var(--tone) 18%, var(--np-paper));
+.sr-bus path {
+	fill: var(--np-paper);
 	stroke: var(--np-ink);
 	stroke-width: 2;
 	stroke-linejoin: round;
 }
 
-.sr-school .sr-school-door {
-	fill: var(--np-ink);
+.sr-bus .sr-bus-window {
+	fill: var(--np-sheet, #fffdf8);
+	stroke: var(--np-ink);
+	stroke-width: 1.5;
 }
 
-@keyframes sr-fade {
-	to { opacity: 1; }
+.sr-bus .sr-bus-stripe {
+	fill: var(--np-hairline);
+}
+
+.sr-bus.is-new path {
+	fill: color-mix(in srgb, var(--tone) 30%, var(--np-paper));
+}
+
+.sr-bus.is-new .sr-bus-stripe {
+	fill: var(--tone);
+}
+
+.sr-bus-wheel {
+	fill: var(--np-ink);
 }
 
 /* ---------- Role card link ---------- */
@@ -1196,11 +1088,6 @@
 	.sr-drivers li {
 		grid-template-columns: 7.5rem minmax(0, 1fr);
 	}
-
-	.sr-reviewer {
-		font-size: 0.6rem;
-		white-space: nowrap;
-	}
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1208,16 +1095,9 @@
 	.sr-line,
 	.sr-band-range,
 	.sr-drivers i,
-	.sr-reviewer,
-	.sr-word-line,
-	.sr-word-node {
+	.sr-enquiries i {
 		animation: none;
 		stroke-dashoffset: 0;
-	}
-
-	.sr-word-line,
-	.sr-word-node {
-		opacity: 1;
 	}
 
 	.sr-beat {

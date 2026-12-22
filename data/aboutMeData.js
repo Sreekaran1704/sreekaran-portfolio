@@ -5,7 +5,7 @@ export const aboutMeData = [
 	},
 	{
 		id: 2,
-		bio: "My experience includes building a construction cost estimation ML pipeline, analyzing 50K+ financial and operational records at Avanthi High School, developing a cloud-based movie recommendation SaaS, and fine-tuning Gemma-3-1B-it with QLoRA for genre-controlled story generation.",
+		bio: "My experience includes building a construction cost estimation ML pipeline, analyzing 50K+ expense records at Avanthi High School, developing a cloud-based movie recommendation SaaS, and fine-tuning Gemma-3-1B-it with QLoRA for genre-controlled story generation.",
 	},
 	{
 		id: 3,

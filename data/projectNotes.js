@@ -1,5 +1,25 @@
 // Short board summaries; full methodology stays in each project's case study.
 export const projectNotes = {
+  'nothing-x-one-handed-redesign': {
+    displayTitle: 'Nothing X, redesigned for one hand',
+    summary: 'I redesigned the Nothing X app, the one I open most for my CMF Buds Pro 2, so everything I tap every day sits within reach of my thumb.',
+    metric: '12 screens', finding: 'Everything from the top of the screen moved into a bottom navbar; Device Settings and About became one Settings tab; Reset stayed at the top on purpose, out of reach of accidental taps.',
+    annotation: 'One thumb. Every screen.', stages: ['Spot the reach', 'Move it down', 'Make it fun'],
+    detailsLabel: 'Read the redesign',
+  },
+  'southwest-assigned-seating': {
+    displayTitle: 'Did assigned seating slow Southwest down?',
+    featured: true,
+    summary: 'I compared Southwest with American, Delta and United on 324 shared routes, using 33 months of federal flight records.',
+    metric: '1.5 → 7.0 min', finding: 'Southwest’s departure gap to its rivals grew from 1.5 to 7.0 minutes. About 3.6 minutes of the increase came after assigned seating began; bag fees showed no effect separable from noise.',
+    annotation: 'Same routes. Same months. One airline changed.', visual: 'estimates', detailsLabel: 'Read case study',
+    estimatesLabel: 'Minutes later than its rivals',
+    estimates: [
+      { label: 'Before', sub: 'Jan 2024 to Apr 2025', value: '1.5' },
+      { label: 'After seating', sub: 'Feb to Jul 2026', value: '7.0', tone: 'down' },
+    ],
+    estimatesNote: 'Average departure gap · Same routes, same months'
+  },
   'loan-default-forecasting': {
     displayTitle: 'Loan delinquency forecasting',
     label: 'Question the forecast',
@@ -9,7 +29,7 @@ export const projectNotes = {
   },
   'fanhouse-membership-analysis': {
     displayTitle: 'FanHouse: more product value, more payments?',
-    featured: true, label: '02 / Look beyond the obvious',
+    label: 'Look beyond the obvious',
     summary: 'I followed 40,000 synthetic customers to separate who joins a membership from what the program changes.',
     metric: '+$0.1367/day', finding: 'Net-payment 95% interval: −$0.0232 to +$0.0027 per customer/day. Higher payments were not established.',
     annotation: 'More product value. What did the business keep?', visual: 'estimates', detailsLabel: 'Read case study', liveLabel: 'Explore dashboard',

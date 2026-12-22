@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { reports } from '../../data/reportsData';
-import { PricingCartoon, ScholarshipCartoon } from './ReportCartoons';
+import { PricingCartoon, AdmissionsCartoon } from './ReportCartoons';
 
 // A special report in the manner of a newspaper's scroll-through features: the
 // beats of one real case run down the left, and the exhibit on the right is
@@ -161,215 +161,168 @@ function BidExhibit({ step }) {
 	);
 }
 
-/* ---------- Avanthi: scholarships ---------- */
+/* ---------- Avanthi: the admission-message test ---------- */
 
-// Illustrative predictions on a 10-point scale, with tier lines at 6 and 8.
-const STUDENTS = [
-	['S-07', 8.9, 0.5],
-	['S-12', 7.8, 0.6],
-	['S-19', 6.4, 0.7],
-	['S-23', 5.2, 0.6],
-	['S-31', 8.2, 0.7],
-	['S-38', 6.9, 0.5],
-];
-const TIERS = [6, 8];
-
-function IntervalChart({ flag }) {
-	const x = (v) => 30 + ((v - 4) / 6) * 270;
+function Routes() {
 	return (
-		<svg className="sr-chart" viewBox="0 0 320 170" role="img" aria-label="Illustrative chart: predicted marks with 95% intervals; intervals crossing a tier line are flagged.">
-			{TIERS.map((t) => (
-				<g key={t}>
-					<line x1={x(t)} x2={x(t)} y1="8" y2="150" className="sr-tier" />
-					<text x={x(t)} y="164" className="sr-label is-middle">
-						Tier line {t}
-					</text>
-				</g>
-			))}
-			{STUDENTS.map(([id, mark, half], i) => {
-				const y = 20 + i * 22;
-				const crosses = TIERS.some((t) => mark - half < t && mark + half > t);
-				const hot = flag && crosses;
-				return (
-					<g key={id} className={hot ? 'is-flagged' : ''}>
-						<text x="2" y={y + 4} className="sr-label">
-							{id}
-						</text>
-						<line x1={x(mark - half)} x2={x(mark + half)} y1={y} y2={y} className="sr-interval" />
-						<circle cx={x(mark)} cy={y} r="3.5" className="sr-point" />
-					</g>
-				);
-			})}
-		</svg>
+		<>
+			<ul className="sr-routes" aria-label="How families arrived">
+				<li>School representative</li>
+				<li>Walk-in</li>
+				<li>Phone or online</li>
+			</ul>
+			<p className="sr-count">Five years of admissions and retention, reviewed first</p>
+		</>
 	);
 }
 
-function Panel() {
-	return (
-		<div className="sr-panel">
-			<div className="sr-file">
-				<b>Scholarship file</b>
-				<span>Student S-19</span>
-			</div>
-			<div className="sr-reviewers">
-				{[1, 2, 3, 4].map((n) => (
-					<span key={n} className="sr-reviewer">
-						<i aria-hidden="true" />
-						Reviewer {n}
-					</span>
-				))}
-			</div>
-			<p className="sr-mystery">
-				Scholarship: <b>?%</b>
-			</p>
-			<p className="sr-count">Four people for every decision, and no reason given</p>
-		</div>
-	);
-}
-
-function Ladder() {
-	const rungs = ['Global mean', 'Running average', 'Linear regression'];
-	return (
-		<div className="sr-ladder">
-			{rungs.map((r) => (
-				<span key={r} className="sr-rung">
-					{r} <em>beaten</em>
-				</span>
-			))}
-			<span className="sr-rung is-top">
-				XGBoost <b>0.8 MAE</b>
-			</span>
-		</div>
-	);
-}
-
-// Predicted marks out of 10 decide the tier, and the tier the percentage.
-const TIER_TABLE = [
-	['S-07', '8.9', 'Tier 1', '75%'],
-	['S-12', '7.8', 'Tier 2', '50%'],
-	['S-38', '6.9', 'Tier 2', '50%'],
-	['S-23', '5.2', 'Tier 3', '25%'],
-];
-
-function MarksToPercent() {
+function TwoAreas() {
 	return (
 		<table className="sr-ledger">
 			<thead>
 				<tr>
-					<th>Student</th>
-					<th>Predicted /10</th>
-					<th>Tier</th>
-					<th>Scholarship</th>
+					<th>Area</th>
+					<th>Who goes to whom</th>
+					<th>What to test</th>
 				</tr>
 			</thead>
 			<tbody>
-				{TIER_TABLE.map((row) => (
-					<tr key={row[0]}>
-						{row.map((cell, i) => (
-							<td key={i}>{i === 3 ? <b className="sr-pct">{cell}</b> : cell}</td>
-						))}
-					</tr>
-				))}
+				<tr>
+					<td>Established</td>
+					<td>Families come to the school</td>
+					<td>The message in the ads</td>
+				</tr>
+				<tr>
+					<td>Newer</td>
+					<td>The school goes to families</td>
+					<td>The branding on the bus</td>
+				</tr>
 			</tbody>
 		</table>
 	);
 }
 
-function StudentCard() {
+// Thirty PIN codes, fifteen marked for treatment. The pattern is illustrative.
+const TREATED = new Set([0, 3, 4, 7, 9, 10, 13, 14, 17, 18, 21, 22, 25, 26, 28]);
+
+function PinCodes() {
 	return (
-		<div className="sr-student">
-			<div className="sr-student-head">
-				<b>Student S-12</b>
-				<span>Grade 9</span>
+		<>
+			<div className="sr-pins" role="img" aria-label="Thirty PIN codes, fifteen assigned to control and fifteen to treatment at random">
+				{Array.from({ length: 30 }, (_, i) => (
+					<i key={i} className={TREATED.has(i) ? 'is-treated' : ''} />
+				))}
 			</div>
-			<dl className="sr-student-facts">
+			<div className="sr-ads">
 				<div>
-					<dt>Predicted marks</dt>
-					<dd>7.8 / 10</dd>
+					<b>Control · 15</b>
+					<span>Our past results</span>
 				</div>
-				<div>
-					<dt>Scholarship</dt>
-					<dd className="sr-pct">50%</dd>
+				<div className="is-treated">
+					<b>Treatment · 15</b>
+					<span>Our past results</span>
+					<span className="sr-ad-new">+ Admission test and last date to register</span>
 				</div>
-			</dl>
-			<p className="sr-student-next">Next tier at 8.0</p>
-			<div className="sr-student-bar" aria-label="Illustrative: close to the next tier">
-				<i style={{ width: '78%' }} />
-				<span style={{ left: '80%' }} />
 			</div>
-			<p className="sr-count">A percentage that follows your own marks, and a clear next step.</p>
+		</>
+	);
+}
+
+function EnquiryBars() {
+	return (
+		<div className="sr-enquiries">
+			{[
+				['Control areas', 100],
+				['Treatment areas', 110],
+			].map(([name, value]) => (
+				<div key={name} className={value > 100 ? 'is-treated' : ''}>
+					<span>{name}</span>
+					<i style={{ width: `${(value / 120) * 100}%` }}>
+						<b>{value > 100 ? 'about 110' : value}</b>
+					</i>
+				</div>
+			))}
+			<p className="sr-count">Enquiries to the school, control areas = 100</p>
+			<p className="sr-stamp">About 10% more</p>
 		</div>
 	);
 }
 
-function WordOfMouth() {
-	const ring = [
-		[160, 46, 'Parent'],
-		[262, 86, 'Neighbour'],
-		[262, 178, 'Cousin'],
-		[160, 222, 'Parent'],
-		[58, 178, 'Relative'],
-		[58, 86, 'Friend'],
-	];
+function Limits() {
 	return (
-		<svg className="sr-chart" viewBox="0 0 320 260" role="img" aria-label="Illustrative: the school at the centre, with families passing the word on to neighbours, cousins, relatives and friends.">
-			{ring.map(([x, y], i) => {
-				// From the school's edge to the circle's edge, clear of the labels.
-				const dx = x - 160;
-				const dy = y - 124;
-				const len = Math.hypot(dx, dy);
-				const at = (d) => [160 + (dx / len) * d, 124 + (dy / len) * d];
-				const [x1, y1] = at(46);
-				const [x2, y2] = at(len - 19);
-				return <line key={i} x1={Math.round(x1)} y1={Math.round(y1)} x2={Math.round(x2)} y2={Math.round(y2)} className="sr-word-line" style={{ animationDelay: `${i * 0.15}s` }} />;
-			})}
-			<g className="sr-school">
-				<path d="M128 150 V118 L160 98 L192 118 V150Z" />
-				<path d="M150 150 V132 H170 V150" className="sr-school-door" />
-				<text x="160" y="168" className="sr-label is-middle">AVANTHI</text>
-			</g>
-			{ring.map(([x, y, who], i) => (
-				<g key={i} className="sr-word-node" style={{ animationDelay: `${0.3 + i * 0.15}s` }}>
-					<circle cx={x} cy={y} r="15" />
-					<path d={`M${x - 6} ${y - 4} h12 v7 h-7 l-4 4 v-4 h-1Z`} className="sr-word-bubble" />
-					<text x={x} y={y < 60 ? y - 21 : y + 28} className="sr-label is-middle">
-						{who}
-					</text>
-				</g>
-			))}
-		</svg>
+		<table className="sr-ledger">
+			<thead>
+				<tr>
+					<th>Question</th>
+					<th>Answer</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					<td>Sample</td>
+					<td>30 PIN codes: small</td>
+				</tr>
+				<tr>
+					<td>Formal significance test</td>
+					<td>Not run</td>
+				</tr>
+				<tr>
+					<td>Ads seen across areas</td>
+					<td>Not measured</td>
+				</tr>
+				<tr>
+					<td>Deadline or admission test?</td>
+					<td>Not separated</td>
+				</tr>
+			</tbody>
+		</table>
 	);
 }
 
-function ScholarshipExhibit({ step }) {
-	const titles = ['The old way', 'Marks to a percentage', 'Who still needs a person', 'What a student could see', 'Word of mouth'];
+function BusTest() {
+	return (
+		<>
+			<svg className="sr-chart" viewBox="0 0 320 110" role="img" aria-label="Illustration: a school bus with the old branding and a school bus with the new, more eye-catching branding.">
+				{[
+					[10, 'Old branding', ''],
+					[170, 'New branding', 'is-new'],
+				].map(([x, label, tone]) => (
+					<g key={label} className={`sr-bus ${tone}`} transform={`translate(${x} 8)`}>
+						<path d="M4 8 H112 Q134 8 136 34 V62 H4Z" />
+						{[14, 40, 66, 92].map((w) => (
+							<rect key={w} x={w} y="17" width="18" height="15" className="sr-bus-window" />
+						))}
+						<path d="M4 42 H136 V52 H4Z" className="sr-bus-stripe" />
+						<circle cx="32" cy="64" r="10" className="sr-bus-wheel" />
+						<circle cx="108" cy="64" r="10" className="sr-bus-wheel" />
+						<text x="70" y="94" className="sr-label is-middle">
+							{label}
+						</text>
+					</g>
+				))}
+			</svg>
+			<ul className="sr-chips" aria-label="Test design">
+				<li>Three-year plan</li>
+				<li>Randomized within area categories</li>
+				<li>Documented</li>
+				<li>Team trained</li>
+			</ul>
+			<p className="sr-count">Handed over before I left, so there is no result to report</p>
+		</>
+	);
+}
+
+function AdmissionsExhibit({ step }) {
+	const titles = ['How families arrived', 'Two areas, two questions', 'Thirty PIN codes, split by chance', 'Enquiries, side by side', 'What the test leaves open', 'The bus test'];
+	const views = [Routes, TwoAreas, PinCodes, EnquiryBars, Limits, BusTest];
+	const View = views[step];
 	return (
 		<figure className="sr-exhibit-card">
 			<figcaption className="sr-exhibit-head">
 				<span>Exhibit B</span> {titles[step]}
 			</figcaption>
 			<div className="sr-exhibit-body" key={step}>
-				{step === 0 && <Panel />}
-				{step === 1 && (
-					<>
-						<Ladder />
-						<MarksToPercent />
-						<p className="sr-count">Predicted marks set the tier; the tier sets the percentage.</p>
-					</>
-				)}
-				{step === 2 && (
-					<>
-						<IntervalChart flag />
-						<p className="sr-stamp">Reviewers: 4 → 1</p>
-					</>
-				)}
-				{step === 3 && <StudentCard />}
-				{step === 4 && (
-					<>
-						<WordOfMouth />
-						<p className="sr-count">Families told families.</p>
-					</>
-				)}
+				<View />
 			</div>
 		</figure>
 	);
@@ -377,8 +330,8 @@ function ScholarshipExhibit({ step }) {
 
 /* ---------- The report ---------- */
 
-const EXHIBITS = { 'sree-nirman': BidExhibit, avanthi: ScholarshipExhibit };
-const CARTOONS = { 'sree-nirman': PricingCartoon, avanthi: ScholarshipCartoon };
+const EXHIBITS = { 'sree-nirman': BidExhibit, avanthi: AdmissionsExhibit };
+const CARTOONS = { 'sree-nirman': PricingCartoon, avanthi: AdmissionsCartoon };
 
 function Report({ report }) {
 	const [step, setStep] = useState(0);

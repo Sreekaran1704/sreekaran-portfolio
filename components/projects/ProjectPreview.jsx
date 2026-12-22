@@ -6,10 +6,10 @@ export default function ProjectPreview({ note }) {
         <Image src={note.cover} alt={note.coverAlt} width={720} height={420} className="projects-card-cover" />
       ) : note.visual === 'estimates' ? (
         <div className="preview-estimates" role="img" aria-label={`${note.estimates.map((e) => `${e.label} ${e.sub}: ${e.value}`).join('; ')}. ${note.estimatesNote}.`}>
-          <span className="preview-mini-label">What the matched comparison showed</span>
+          <span className="preview-mini-label">{note.estimatesLabel || 'What the matched comparison showed'}</span>
           <div className="preview-estimates-pair">
             {note.estimates.map((estimate) => (
-              <div key={estimate.label} className={`preview-estimate preview-estimate-${estimate.tone}`}>
+              <div key={estimate.label} className={`preview-estimate preview-estimate-${estimate.tone || 'plain'}`}>
                 <small>{estimate.label}</small>
                 <strong>{estimate.value}</strong>
                 <em>{estimate.sub}</em>

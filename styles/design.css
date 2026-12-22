@@ -158,6 +158,11 @@
 		color: var(--np-ink);
 	}
 
+	/* With no write-up showing there is nothing to be brief beside. */
+	.np-story-grid:not(:has(.np-card-featured))::before {
+		display: none;
+	}
+
 	.np-story-grid:not(:has(.np-card-brief))::before {
 		display: none;
 	}
@@ -500,6 +505,31 @@
 
 	.np-card-featured {
 		grid-column: span 6;
+	}
+
+	/* A write-up on its own fills the row: text left, evidence right. */
+	.np-card-featured.is-lone {
+		display: grid;
+		grid-column: 1 / -1;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-rows: repeat(4, auto) 1fr;
+		column-gap: 3rem;
+		padding-right: 0;
+	}
+
+	.np-card-featured.is-lone > * {
+		grid-column: 1;
+	}
+
+	.np-card-featured.is-lone > .np-card-head {
+		grid-column: 1 / -1;
+	}
+
+	.np-card-featured.is-lone > .np-card-evidence {
+		grid-column: 2;
+		grid-row: 2 / -1;
+		align-self: start;
+		margin-top: 1.2rem;
 	}
 
 	.np-card-brief,

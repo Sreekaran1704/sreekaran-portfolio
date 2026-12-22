@@ -406,14 +406,14 @@ export function PricingCartoon() {
 	);
 }
 
-/* ---------- Avanthi: the word at the school gate ---------- */
+/* ---------- Avanthi: one more line in the ad ---------- */
 
-export function ScholarshipCartoon() {
+export function AdmissionsCartoon() {
 	return (
 		<Panel
 			id="cpa"
-			label="Editorial cartoon: at the gate of Avanthi High School, a mother leans in and whispers to a father: scholarships by marks, not by lottery! He gasps, hand to his cheek: telling my sister tonight! Behind them, students cheer at a classroom window, I pin a list of predicted marks and scholarship percentages to the notice board, the old pot of percentage chits sits in the dustbin, and a crow on the gate listens in."
-			caption="At the school gate, the word travelled faster than any poster."
+			label="Editorial cartoon: at the gate of Avanthi High School, I pin up an ad that shows the school's results and one new line: admission test, register by Friday. A mother leans in and tells a father: there's a last date to register! He gasps, hand to his cheek: calling them today! Behind them, students cheer at a classroom window and a crow on the gate listens in."
+			caption="Same school, same results. One more line in the ad."
 		>
 			<path className="cs-sky" d="M0 0 H300 V330 H0Z" />
 			<path className="cs-floor" d="M0 330 H300 V440 H0Z" />
@@ -433,7 +433,7 @@ export function ScholarshipCartoon() {
 			<Kid x={252} y={118} s={0.4} flip />
 			<path className="cs-sill cs-line" d="M166 150 H278 V156 H166Z" />
 			<text className="cs-shout is-small" x="222" y="171">
-				Tier 1, here we come!
+				See you at the test!
 			</text>
 
 			{/* The gate, and a crow listening in */}
@@ -451,44 +451,24 @@ export function ScholarshipCartoon() {
 			<path className="cs-line" d="M40 330 V236 M120 330 V236" />
 			<path className="cs-board-cork cs-line" d="M24 120 H136 V240 H24Z" />
 			<path className="cs-paper cs-line" d="M34 130 H126 V230 H34Z" />
-			<text className="cs-prop" x="80" y="146">
-				SCHOLARSHIPS
+			<text className="cs-prop" x="80" y="148">
+				OUR RESULTS
 			</text>
-			<text className="cs-prop is-tiny" x="80" y="157">
-				by predicted marks
+			<path className="cs-line cs-thin" d="M42 158 H118 M42 166 H110 M42 174 H114" />
+			<path className="cs-card cs-line" d="M38 184 H122 V224 H38Z" />
+			<text className="cs-prop is-tiny" x="80" y="195">
+				NEW
 			</text>
-			{[
-				['S-07 · 8.9', '75%'],
-				['S-12 · 7.8', '50%'],
-				['S-23 · 5.2', '25%'],
-			].map(([who, pct], i) => (
-				<g key={who}>
-					<text className="cs-notice" x="40" y={178 + i * 18}>
-						{who}
-					</text>
-					<text className="cs-notice is-pct" x="120" y={178 + i * 18}>
-						{pct}
-					</text>
-				</g>
-			))}
+			<text className="cs-prop" x="80" y="207">
+				Admission test
+			</text>
+			<text className="cs-prop is-tiny" x="80" y="218">
+				Register by Friday
+			</text>
 			<circle className="cs-pin" cx="80" cy="128" r="3" />
 
 			<Shadow x={92} y={362} w={40} />
 			<Me x={92} y={278} s={0.5} flip pose="pin" look={-2} />
-
-			{/* The old pot of percentages, binned, with a fly for company */}
-			<path className="cs-paper cs-line" d="M18 270 H42 V282 H18Z" />
-			<text className="cs-prop is-tiny" x="30" y="279">
-				50%?
-			</text>
-			<path className="cs-pot cs-line" d="M14 302 Q12 284 30 282 H34 Q52 284 48 302Z" />
-			<text className="cs-prop" x="31" y="298">
-				%
-			</text>
-			<path className="cs-bin cs-line" d="M8 300 H54 L50 360 H12Z" />
-			<path className="cs-line cs-thin" d="M18 314 V350 M31 314 V350 M44 314 V350" />
-			<path className="cs-line cs-thin" d="M50 262 q4 -6 8 0 q4 6 8 0" />
-			<circle className="ct-ink" cx="66" cy="262" r="1.6" />
 
 			{/* Two parents at the gate */}
 			<Shadow x={184} y={392} w={60} />
@@ -497,8 +477,8 @@ export function ScholarshipCartoon() {
 			<Parent x={256} y={300} s={0.86} hair="cap" pose="gasp" flip />
 			<path className="cs-line cs-thin" d="M206 300 q4 -3 8 0 M206 308 q5 -3 10 0" />
 
-			<Say x={204} y={202} w={164} h={40} tx={196} ty={262} lines={['Scholarships by marks,', 'not by lottery!']} />
-			<Say x={194} y={416} w={140} h={32} tx={244} ty={392} small lines={['Telling my sister', 'tonight!']} />
+			<Say x={204} y={202} w={164} h={40} tx={196} ty={262} lines={['There’s a last date', 'to register!']} />
+			<Say x={194} y={416} w={140} h={32} tx={244} ty={392} small lines={['Calling them', 'today!']} />
 		</Panel>
 	);
 }

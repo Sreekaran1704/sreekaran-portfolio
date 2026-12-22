@@ -8,6 +8,7 @@ import '../styles/lookback-demo.css';
 import '../styles/report.css';
 import '../styles/rain.css';
 import '../styles/smog.css';
+import '../styles/southwest.css';
 import { AnimatePresence } from 'framer-motion';
 import DefaultLayout from '../components/layout/DefaultLayout';
 import UseScrollToTop from '../hooks/useScrollToTop';

@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- Source of the per-project link-preview cards in public/og/. One template,
-     six versions picked by ?p=loan | fanhouse | photocull | dialhack | connecthead | lookback. Every figure here is
+     seven versions picked by ?p=loan | fanhouse | photocull | dialhack | connecthead | southwest | lookback. Every figure here is
      copied from the project's own page; update both together. Regenerate with
      (from the nextjs-tailwindcss-portfolio folder), once per version:
      "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --allow-file-access-from-files --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=8000 --screenshot="$PWD/public/og/loan.png" "file://$PWD/design/og-project.html?p=loan" -->
@@ -164,6 +164,20 @@ const projects = {
 		visual: `<figure class="frame"><img src="../public/images/connect-head/mac-overview-light.jpg" alt="" style="object-position: 50% 0">
 			<figcaption class="label">The Mac home page · free, open source</figcaption></figure>`,
 		cta: 'See the project →',
+	},
+	southwest: {
+		tone: '#b7232a',
+		h1: '50px',
+		section: 'Causal inference',
+		kicker: 'Causal inference · Flight data',
+		headline: 'Did Assigned Seating Slow Southwest Down?',
+		dek: 'I compared Southwest with American, Delta and United on the same routes, in the same months.',
+		stats: [['324', 'Shared routes'], ['900K+', 'Southwest flights'], ['33', 'Months of data']],
+		visual: `<div class="box"><div class="label">Minutes later than rivals</div>
+			<div class="est"><div><span class="label">Before</span><p class="val">1.5</p><small>Jan 2024 to Apr 2025</small></div>
+			<div><span class="label">After seating</span><p class="val down">7.0</p><small>Feb to Jul 2026</small></div></div>
+			<div class="note">Average departure gap · same routes</div></div>`,
+		cta: 'Read the case study →',
 	},
 	lookback: {
 		tone: '#8e2a20',

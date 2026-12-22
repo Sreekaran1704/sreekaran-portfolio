@@ -9,7 +9,12 @@ const FILTERS = [
 	{ value: 'All', label: 'All' },
 	{ value: 'Project', label: 'Projects' },
 	{ value: 'Case Study', label: 'Case Studies' },
+	{ value: 'UI', label: 'UI / UX' },
 ];
+
+// "UI" cuts across types: any project whose interface I designed carries ui: true.
+const matches = (project, value) =>
+	value === 'All' || (value === 'UI' ? project.ui === true : project.type === value);
 
 // How many cards a phone shows first; mobile.css hides the rest until expanded.
 const PHONE_PREVIEW = 4;
@@ -23,24 +28,25 @@ const ordered = [
 	...projectsData.filter((project) => !isFeatured(project)),
 ].map((project, index) => ({ ...project, number: String(index + 1).padStart(2, '0') }));
 
-const countFor = (value) =>
-	value === 'All' ? ordered.length : ordered.filter((p) => p.type === value).length;
+const countFor = (value) => ordered.filter((p) => matches(p, value)).length;
 
 // Where each card sits in the wide layout: write-ups run two to a row, the
 // rest four to a row, all in one grid. A row of briefs is told it starts a
 // row, so it never tucks in beside a lone write-up. When four to a row would
-// strand one brief on the last row, they run three to a row instead.
+// strand one brief on the last row, they run three to a row instead. A lone
+// write-up takes the full row, with its evidence beside the text.
 function layoutFor(projects) {
 	let featured = 0;
 	let brief = 0;
 	const briefs = projects.filter((project) => !isFeatured(project)).length;
+	const lone = projects.length - briefs === 1;
 	const perRow = briefs % 4 === 1 && briefs % 3 !== 1 ? 3 : 4;
 
 	return projects.map((project) => {
 		if (isFeatured(project)) {
 			const col = featured % 2;
 			featured += 1;
-			return { project, col, rowStart: col === 0 };
+			return { project, col, rowStart: col === 0, lone };
 		}
 		const col = brief % perRow;
 		brief += 1;
@@ -53,10 +59,7 @@ function ProjectsGrid() {
 	const [expanded, setExpanded] = useState(false);
 	const gridRef = useRef(null);
 
-	const visible =
-		activeFilter === 'All'
-			? ordered
-			: ordered.filter((project) => project.type === activeFilter);
+	const visible = ordered.filter((project) => matches(project, activeFilter));
 
 	return (
 		<div className="np-wrap np-section">
@@ -89,12 +92,13 @@ function ProjectsGrid() {
 			</div>
 
 			<div ref={gridRef} className={`np-story-grid ${expanded ? '' : 'is-phone-collapsed'}`}>
-				{layoutFor(visible).map(({ project, col, rowStart, third }) => (
+				{layoutFor(visible).map(({ project, col, rowStart, third, lone }) => (
 					<ProjectSingle
 						key={project.id}
 						index={col}
 						rowStart={rowStart}
 						third={third}
+						lone={lone}
 						{...project}
 					/>
 				))}

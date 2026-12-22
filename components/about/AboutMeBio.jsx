@@ -6,8 +6,8 @@ import Reveal from '../shared/Reveal';
 // still leaves with the headline results.
 const stats = [
 	{ value: '50K+', label: 'construction records made trustworthy at Sree Nirman', tone: 'about' },
-	{ value: '50%', label: 'rise in school revenue at Avanthi High School', tone: 'projects' },
-	{ value: '18%', label: 'rise in admissions, checked with an A/B comparison', tone: 'experience' },
+	{ value: '10%', label: 'more enquiries in a randomized ad test at Avanthi High School', tone: 'projects' },
+	{ value: '4 to 1', label: 'reviewers needed for scholarship decisions at Avanthi', tone: 'experience' },
 	{ value: '3.97', label: 'GPA, M.S. Computer Science', tone: 'writing' },
 ];
 
@@ -24,7 +24,7 @@ const chapters = [
 		title: 'Small teams, real stakes',
 		lead: 'My first two jobs were on small teams where I was the person who owned the data, from the raw spreadsheets to the decision in the room.',
 		more: [
-			'At Avanthi High School, I consolidated 12K+ fee records and 50K+ expense records into reporting tables in Python and SQL, then used them to find 10–15% in cost savings. I designed an A/B test of two admission-marketing channels that lifted admissions by 18%. I built a scholarship system with XGBoost and a fine-tuned GPT-2, and walked the principal and correspondent through it, one user story at a time, until they backed the change.',
+			'At Avanthi High School, I consolidated 12K+ fee records and analyzed 50K+ expense records, then used them to find 10 to 15% in potential cost savings. I randomized 30 PIN codes to test a new admission message, and the areas that saw it sent about 10% more enquiries. I built an XGBoost model to support scholarship decisions, and walked the principal and correspondent through it, one user story at a time, until they backed the change.',
 			'At Sree Nirman, a construction startup in Hyderabad, I joined as the second employee. I standardized 50K+ project records, which made reporting 30% more reliable. I built a bid-pricing model from fewer than 200 real records, owned the bidding tool from specs to user testing, and cut bid analysis time in half. Along the way I helped hire 8 engineers and 2 interns, and grew the company YouTube channel to 60K+ subscribers, which brought in 12 construction deals.',
 		],
 	},

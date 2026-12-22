@@ -29,8 +29,10 @@ export const suggestionCategories = [
 		id: 'projects',
 		label: 'Projects',
 		questions: [
+			'Did assigned seating slow Southwest down?',
 			'Tell me about the FanHouse case study.',
 			'What is LookBack, and how do its pages travel phone to phone?',
+			'Why did you redesign the Nothing X app?',
 			'What is Connect Head and why did you build it?',
 			'What is DialHack and how did you build it?',
 			'What is Market Pulse?',
@@ -63,6 +65,24 @@ const followUpTopics = [
 			'What was the hardest part of that role?',
 			'What did you build at the other company?',
 			'How much of that work was SQL?',
+		],
+	},
+	{
+		id: 'southwest',
+		match: /southwest|assigned seat|bag fee|airline|turnaround/i,
+		questions: [
+			'How did you rule out weather and outages?',
+			'Why don’t you claim a bag-fee effect?',
+			'What are the limits of that study?',
+		],
+	},
+	{
+		id: 'nothingx',
+		match: /nothing[- ]?x\b|one[- ]handed|thumb reach|ultra bass/i,
+		questions: [
+			'Which screens did you change the most?',
+			'Why did you keep Reset out of reach?',
+			'How would you test the redesign?',
 		],
 	},
 	{

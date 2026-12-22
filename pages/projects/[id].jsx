@@ -8,6 +8,7 @@ import ProjectVideo from '../../components/projects/ProjectVideo';
 import ConnectHeadDemo from '../../components/projects/ConnectHeadDemo';
 import LookBackStudy from '../../components/projects/LookBackStudy';
 import DiaryOpening from '../../components/projects/lookback/DiaryOpening';
+import BeforeAfterGroup from '../../components/projects/BeforeAfter';
 
 // Some data strings carry a literal "&amp;".
 const decode = (text = '') => text.replace(/&amp;/g, '&');
@@ -142,6 +143,7 @@ function ProjectSingle({ project }) {
 					<section className="pj-media" aria-label="Video and screenshots">
 						{media.video && <ProjectVideo video={media.video} />}
 						{media.demo === 'connect-head' && <ConnectHeadDemo />}
+						{media.compare?.length > 0 && <BeforeAfterGroup items={media.compare} />}
 
 						{media.images?.length > 0 && (
 							<div className={`pj-media-shots${media.shotsLayout === 'phones' ? ' pj-media-shots--phones' : ''}`}>
@@ -167,6 +169,7 @@ function ProjectSingle({ project }) {
 						title={decode(detail.title || `Part ${index + 1}`)}
 					>
 						<DetailText text={detail.details} />
+						{detail.compare?.length > 0 && <BeforeAfterGroup items={detail.compare} />}
 					</ReadingSection>
 				))}
 			</div>

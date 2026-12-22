@@ -26,12 +26,20 @@ const tickerItems = [
 	'Open to work: Data Analyst & Data Scientist',
 	'ARIMA beat XGBoost and LightGBM on 5 of 5 loan-delinquency series',
 	'FanHouse study: 40,000 synthetic customers, 12,153 matched pairs',
-	'50% rise in school revenue at Avanthi High School',
+	'Avanthi High School: 30 PIN codes randomized, about 10% more enquiries',
 	'Market Pulse: a live job-market pipeline with its own MCP server',
 	'M.S. Computer Science, 3.97 GPA',
 ];
 
 const topStories = [
+	{
+		figure: '7 min',
+		tone: 'projects',
+		kicker: 'Causal inference · Flight data',
+		headline: 'Southwest fell further behind its rivals after assigned seating',
+		href: '/projects/southwest-assigned-seating',
+		cta: 'Read the case study',
+	},
 	{
 		figure: '1 yr',
 		tone: 'experience',
@@ -47,14 +55,6 @@ const topStories = [
 		headline: 'Members already spent more before the membership existed',
 		href: '/projects/fanhouse-membership-analysis',
 		cta: 'Read the case study',
-	},
-	{
-		figure: 'Live',
-		tone: 'writing',
-		kicker: 'Data engineering',
-		headline: 'Market Pulse turns daily job postings into market intelligence',
-		href: '/projects/market-pulse-job-market-intelligence',
-		cta: 'See how it works',
 	},
 ];
 
