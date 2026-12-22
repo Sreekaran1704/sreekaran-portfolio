@@ -2,7 +2,7 @@
 export const projectNotes = {
   'loan-default-forecasting': {
     displayTitle: 'Loan delinquency forecasting',
-    featured: true, label: '01 / Question the forecast',
+    label: 'Question the forecast',
     summary: 'Can modern machine learning beat a classical forecast on five U.S. loan-delinquency series?',
     metric: '5 of 5', finding: 'ARIMA beat both ML models after data leakage was fixed.',
     annotation: 'A simpler model. A more honest answer.', visual: 'forecast',
@@ -21,9 +21,17 @@ export const projectNotes = {
   },
   'lookback-daily-memory-journal': {
     displayTitle: 'LookBack',
+    featured: true, label: '01 / One small thing a day',
     summary: 'A leather-bound Android diary: one small thing a day (words, a photo or your voice), and on the same date a year later it comes back as a letter from your past self, so you can write back.',
-    metric: '120 Hz', finding: 'Frame timing showed the GPU, not JavaScript, was the bottleneck; caching still objects as GPU textures cut scroll jank in a 73-memory year from 19% to 1.8%. Pages shared between phones go direct over WebRTC with Ed25519-signed handshakes; when phones can’t meet, they wait sealed end to end, so the server only ever holds sealed bytes.',
-    annotation: 'One small thing a day.', stages: ['Write today', 'Wait a year', 'Write back'],
+    metric: '120 Hz', finding: 'Frame timing showed the GPU, not JavaScript, was the bottleneck. Caching still objects as GPU textures cut janky frames when scrolling a year of 73 memories from 19% to 1.8%.',
+    annotation: 'One small thing a day.', stages: ['Write today', 'Wait a year', 'Write back'], visual: 'letter',
+    // The letter repeats the app's own reminder and reply wording.
+    letter: { from: 'A little letter from 2025', line: 'One year ago today: …', reply: 'Write back to your past self' },
+    facts: [
+      { value: '1', label: 'memory a day' },
+      { value: '1 yr', label: 'until it returns' },
+      { value: '0', label: 'ads or trackers' },
+    ],
     liveLabel: 'Get it on Google Play',
   },
   'connect-head-sony-ult-wear': {

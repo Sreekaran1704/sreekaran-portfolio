@@ -30,6 +30,18 @@ export default function ProjectPreview({ note }) {
           <div className="preview-forecast-categories">{['All loans', 'Card', 'Business', 'Mortgage', 'CRE'].map(label => <div key={label}><span className="preview-check">✓</span><small>{label}</small></div>)}</div>
           <span className="preview-verdict">ARIMA wins across all five series</span>
         </div>
+      ) : note.visual === 'letter' ? (
+        <div className="preview-letter" role="img" aria-label={`${note.letter.from}. ${note.letter.line} Then: ${note.letter.reply}. ${note.facts.map((f) => `${f.value} ${f.label}`).join(', ')}.`}>
+          <span className="preview-mini-label">What today becomes, a year from now</span>
+          <div className="preview-letter-page">
+            <small>{note.letter.from}</small>
+            <p>{note.letter.line}</p>
+            <em>↳ {note.letter.reply}</em>
+          </div>
+          <div className="preview-letter-facts">
+            {note.facts.map((fact) => <div key={fact.label}><strong>{fact.value}</strong><small>{fact.label}</small></div>)}
+          </div>
+        </div>
       ) : note.visual === 'language' ? (
         <div className="preview-story" aria-label="Genre-controlled story generation">
           <div className="preview-story-genres"><span>Fantasy</span><span>Romance</span><span>Sci-fi</span></div>
