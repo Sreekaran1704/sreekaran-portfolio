@@ -9,10 +9,16 @@ export const projectNotes = {
   },
   'southwest-assigned-seating': {
     displayTitle: 'Did assigned seating slow Southwest down?',
+    featured: true,
     summary: 'I compared Southwest with American, Delta and United on 324 shared routes, using 33 months of federal flight records.',
     metric: '1.5 → 7.0 min', finding: 'Southwest’s departure gap to its rivals grew from 1.5 to 7.0 minutes. About 3.6 minutes of the increase came after assigned seating began; bag fees showed no effect separable from noise.',
-    annotation: 'Same routes. Same months. One airline changed.', stages: ['Pair the planes', 'Match the routes', 'Try to break it'],
-    detailsLabel: 'Read case study',
+    annotation: 'Same routes. Same months. One airline changed.', visual: 'estimates', detailsLabel: 'Read case study',
+    estimatesLabel: 'Minutes later than its rivals',
+    estimates: [
+      { label: 'Before', sub: 'Jan 2024 to Apr 2025', value: '1.5' },
+      { label: 'After seating', sub: 'Feb to Jul 2026', value: '7.0', tone: 'down' },
+    ],
+    estimatesNote: 'Average departure gap · Same routes, same months'
   },
   'loan-default-forecasting': {
     displayTitle: 'Loan delinquency forecasting',
@@ -35,6 +41,7 @@ export const projectNotes = {
   },
   'lookback-daily-memory-journal': {
     displayTitle: 'LookBack',
+    featured: true,
     summary: 'A leather-bound Android diary: one small thing a day (words, a photo or your voice), and on the same date a year later it comes back as a letter from your past self, so you can write back.',
     metric: '120 Hz', finding: 'Frame timing showed the GPU, not JavaScript, was the bottleneck; caching still objects as GPU textures cut scroll jank in a 73-memory year from 19% to 1.8%. Pages shared between phones go direct over WebRTC with Ed25519-signed handshakes; when phones can’t meet, they wait sealed end to end, so the server only ever holds sealed bytes.',
     annotation: 'One small thing a day.', stages: ['Write today', 'Wait a year', 'Write back'],

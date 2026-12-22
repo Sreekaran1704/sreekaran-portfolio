@@ -187,31 +187,6 @@ If anyone at Nothing thinks I could add something to one of your teams, a referr
 		},
 	},
 	{
-		id: 14,
-		title: 'Did Assigned Seating Slow Southwest Down?',
-		url: 'southwest-assigned-seating',
-		githubUrl: 'https://github.com/Sreekaran1704/Southwest-Casestudy',
-		category: 'Causal Inference',
-		type: 'Case Study',
-		ProjectHeader: {
-			title: 'Did Assigned Seating Slow Southwest Down?',
-			publishDate: 'December 2026',
-			tags: 'Difference-in-Differences / Event Study / DuckDB / SQL',
-		},
-		ProjectImages: [],
-		// The write-up is its own page: pages/projects/southwest-assigned-seating.
-		ProjectInfo: {
-			ObjectivesDetails:
-				'Compare Southwest with American, Delta and United on 324 shared routes, month by month, to see whether its departures slowed after paid bags (May 2025) and assigned seating (January 2026).',
-			Technologies: [
-				{
-					title: 'Tools & Methods',
-					techs: ['SQL', 'DuckDB', 'Python', 'Difference-in-Differences', 'pyfixest', 'Event Study', 'Placebo Tests'],
-				},
-			],
-		},
-	},
-	{
 		id: 12,
 		title: 'LookBack: A Leather Diary That Writes Back a Year Later',
 		url: 'lookback-daily-memory-journal',
@@ -377,6 +352,31 @@ If anyone at Nothing thinks I could add something to one of your teams, a referr
 				},
 			],
 			SocialSharingHeading: '',
+		},
+	},
+	{
+		id: 14,
+		title: 'Did Assigned Seating Slow Southwest Down?',
+		url: 'southwest-assigned-seating',
+		githubUrl: 'https://github.com/Sreekaran1704/Southwest-Casestudy',
+		category: 'Causal Inference',
+		type: 'Case Study',
+		ProjectHeader: {
+			title: 'Did Assigned Seating Slow Southwest Down?',
+			publishDate: 'December 2026',
+			tags: 'Difference-in-Differences / Event Study / DuckDB / SQL',
+		},
+		ProjectImages: [],
+		// The write-up is its own page: pages/projects/southwest-assigned-seating.
+		ProjectInfo: {
+			ObjectivesDetails:
+				'Compare Southwest with American, Delta and United on 324 shared routes, month by month, to see whether its departures slowed after paid bags (May 2025) and assigned seating (January 2026).',
+			Technologies: [
+				{
+					title: 'Tools & Methods',
+					techs: ['SQL', 'DuckDB', 'Python', 'Difference-in-Differences', 'pyfixest', 'Event Study', 'Placebo Tests'],
+				},
+			],
 		},
 	},
 	{
