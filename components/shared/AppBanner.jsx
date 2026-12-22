@@ -56,14 +56,6 @@ const topStories = [
 		href: '/projects/fanhouse-membership-analysis',
 		cta: 'Read the case study',
 	},
-	{
-		figure: 'Live',
-		tone: 'writing',
-		kicker: 'Data engineering',
-		headline: 'Market Pulse turns daily job postings into market intelligence',
-		href: '/projects/market-pulse-job-market-intelligence',
-		cta: 'See how it works',
-	},
 ];
 
 function Ticker() {
