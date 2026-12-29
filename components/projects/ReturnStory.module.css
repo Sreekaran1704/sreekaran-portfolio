@@ -1,0 +1,79 @@
+/* Blue is only ever a patient the model found. Rust is only ever a mistake.
+   Gray is what luck would have done. */
+
+.lead { margin: 0.5rem 0 0; padding-top: 1.1rem; border-top: 3px solid var(--np-ink); }
+.lead h2 { font-size: clamp(1.5rem, 2.6vw, 2.125rem); line-height: 1.15; }
+.lead mark { background: none; color: var(--d-blue); }
+.lead figcaption p { margin: 0.5rem 0 1.75rem; max-width: 66ch; }
+
+.hundred { display: grid; grid-template-columns: repeat(20, 1fr); gap: 0.6rem; }
+/* A head and shoulders, cut from one square. */
+.hundred i, .call figcaption i { background: var(--d-quiet); clip-path: polygon(50% 0, 62% 3%, 70% 13%, 72% 25%, 68% 38%, 60% 46%, 78% 53%, 92% 66%, 100% 85%, 100% 100%, 0 100%, 0 85%, 8% 66%, 22% 53%, 40% 46%, 32% 38%, 28% 25%, 30% 13%, 38% 3%); }
+.hundred i { aspect-ratio: 1; }
+.hundred .luck, .call figcaption .luck { background: var(--d-quiet-edge); }
+.hundred .found, .call figcaption .found { background: var(--d-blue); }
+
+/* ---------- Mistakes ---------- */
+
+.wrong > div { margin-top: 0; }
+.wrong span { white-space: nowrap; }
+.picture { margin: 0; }
+.picture svg { display: block; width: 100%; height: auto; }
+.picture figcaption { margin-top: 0.75rem; }
+.paper { fill: var(--np-sheet); stroke: var(--np-ink); stroke-width: 2; stroke-linejoin: round; }
+.line, .badLine, .strike { fill: none; stroke: var(--np-ink); stroke-width: 2; }
+.badLine { stroke: var(--c-worse); }
+.bad .paper { stroke: var(--c-worse); stroke-width: 4; }
+.name, .badName, .head { font-family: var(--np-label); font-size: 17px; font-weight: 700; fill: var(--np-ink); }
+.head { font-size: 15px; }
+.badName, .bad .name { fill: var(--c-worse); }
+.tag { font-family: var(--np-label); font-size: 14px; fill: var(--np-muted); }
+.big { font-family: var(--np-headline); font-size: 104px; font-weight: 900; letter-spacing: -0.03em; fill: var(--np-ink); }
+.gap { fill: none; stroke: var(--np-paper); stroke-width: 18; }
+.strike { stroke: var(--c-worse); stroke-width: 8; }
+
+/* ---------- Who to call ---------- */
+
+.call { display: grid; grid-template-columns: 1fr 1.25fr; gap: 4rem; align-items: center; margin-bottom: 3.5rem; }
+.pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.1rem 0 1.5rem; }
+.pills button { min-height: 2.75rem; padding: 0.4rem 1rem; border: 1.5px solid var(--np-ink); font-family: var(--np-label); font-size: var(--t-small); font-weight: 700; color: var(--np-ink); cursor: pointer; }
+.pills button:hover { background: var(--np-paper-deep); }
+.pills button[aria-pressed='true'] { background: var(--np-ink); color: var(--np-paper); }
+.pills button:focus-visible { outline: 3px solid var(--c-action); outline-offset: 3px; }
+.call p { margin: 0.75rem 0 0; max-width: 40ch; }
+.call .reach { margin: 0; max-width: 26ch; font-size: 1.25rem; line-height: 1.4; color: var(--np-ink); }
+.reach strong { display: block; font-family: var(--np-headline); font-size: clamp(4rem, 8vw, 6rem); font-weight: 900; line-height: 1; color: var(--d-blue); }
+.call figure { margin: 0; }
+.call .hundred { grid-template-columns: repeat(10, 1fr); gap: 0.5rem; max-width: 30rem; }
+.call .hundred i { transition: background-color 0.3s ease; }
+.call figcaption { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; margin-top: 1.1rem; font-family: var(--np-label); font-size: var(--t-small); font-weight: 600; color: var(--np-ink); }
+.call figcaption span { display: inline-flex; align-items: center; gap: 0.5rem; }
+.call figcaption i { width: 1.1rem; height: 1.1rem; }
+
+/* ---------- What it looks at, and age ---------- */
+
+.looks { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0 2rem; margin: 1.25rem 0 3.5rem; padding: 0; list-style: none; }
+.looks li { padding-top: 0.9rem; border-top: 3px solid var(--np-ink); font-family: var(--np-headline); font-size: 1.25rem; font-weight: 900; line-height: 1.25; color: var(--np-ink); text-wrap: balance; }
+.age { margin: 0 0 3.5rem; }
+.age dl { margin: 1.25rem 0 0; }
+.age dl > div { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; align-items: center; }
+.age dl > div + div { margin-top: 0.6rem; }
+.age dt { font-family: var(--np-label); font-weight: 700; color: var(--np-ink); }
+.age dd { display: flex; align-items: center; gap: 0.7rem; margin: 0; padding-right: 3.5rem; border-left: 3px solid var(--np-ink); }
+.age dd i { flex: none; height: 2.5rem; background: var(--d-blue); }
+.age dd span { margin-right: -3.5rem; font-family: var(--np-headline); font-size: 1.75rem; font-weight: 900; line-height: 1; color: var(--np-ink); }
+.age figcaption { margin-top: 1rem; font-family: var(--np-label); font-size: var(--t-small); color: var(--np-muted); }
+.list { display: grid; gap: 0.6rem; max-width: 68ch; margin: 0; padding: 0; list-style: none; }
+
+@media (min-width: 720px) and (max-width: 1019px) { .wrong > div { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 1019px) { .call { gap: 2.25rem; } .looks { column-gap: 1.25rem; } .looks li { font-size: 1.0625rem; } }
+@media (max-width: 719px) {
+	.hundred { grid-template-columns: repeat(10, 1fr); gap: 0.45rem; }
+	.call { grid-template-columns: minmax(0, 1fr); margin-bottom: 2.5rem; }
+	.looks { grid-template-columns: 1fr; margin-bottom: 2.5rem; }
+	.looks li { padding: 0.8rem 0; border-top: 1px solid var(--np-hairline); font-size: 1.25rem; }
+	.age { margin-bottom: 2.5rem; }
+	.age dl > div { grid-template-columns: 1fr; gap: 0.25rem; }
+	.age dd i { height: 2rem; }
+}
+@media (prefers-reduced-motion: reduce) { .call .hundred i { transition: none; } }

@@ -1,9 +1,8 @@
 import { useRef, useState } from 'react';
-import ProjectSingle from './ProjectSingle';
-import PhoneShowAll from '../shared/PhoneShowAll';
+import ProjectSingle, { BriefRow } from './ProjectSingle';
 import SectionHead from '../shared/SectionHead';
-import { projectsData } from '../../data/projectsData';
-import { projectNotes } from '../../data/projectNotes';
+import { projectCards } from '../../data/projectCards';
+import s from './ProjectCards.module.css';
 
 const FILTERS = [
 	{ value: 'All', label: 'All' },
@@ -16,50 +15,35 @@ const FILTERS = [
 const matches = (project, value) =>
 	value === 'All' || (value === 'UI' ? project.ui === true : project.type === value);
 
-// How many cards a phone shows first; mobile.css hides the rest until expanded.
-const PHONE_PREVIEW = 4;
+// How many picture stories a phone shows under the two leads before it asks.
+const PHONE_STORIES = 2;
 
-const isFeatured = (project) => Boolean(projectNotes[project.url]?.featured);
+const ORDER = Object.keys(projectCards);
+const ofSize = (projects, size) =>
+	projects
+		.filter((project) => projectCards[project.url]?.size === size)
+		.sort((a, b) => ORDER.indexOf(a.url) - ORDER.indexOf(b.url));
 
-// Write-ups lead the section; the rest follow in data order. Numbers are fixed
-// to this order, so a story keeps its number whichever filter is on.
-const ordered = [
-	...projectsData.filter(isFeatured),
-	...projectsData.filter((project) => !isFeatured(project)),
-].map((project, index) => ({ ...project, number: String(index + 1).padStart(2, '0') }));
-
-const countFor = (value) => ordered.filter((p) => matches(p, value)).length;
-
-// Where each card sits in the wide layout: write-ups run two to a row, the
-// rest four to a row, all in one grid. A row of briefs is told it starts a
-// row, so it never tucks in beside a lone write-up. When four to a row would
-// strand one brief on the last row, they run three to a row instead. A lone
-// write-up takes the full row, with its evidence beside the text.
-function layoutFor(projects) {
-	let featured = 0;
-	let brief = 0;
-	const briefs = projects.filter((project) => !isFeatured(project)).length;
-	const lone = projects.length - briefs === 1;
-	const perRow = briefs % 4 === 1 && briefs % 3 !== 1 ? 3 : 4;
-
-	return projects.map((project) => {
-		if (isFeatured(project)) {
-			const col = featured % 2;
-			featured += 1;
-			return { project, col, rowStart: col === 0, lone };
-		}
-		const col = brief % perRow;
-		brief += 1;
-		return { project, col, rowStart: col === 0, third: perRow === 3 };
-	});
-}
-
-function ProjectsGrid() {
+function ProjectsGrid({ projects }) {
 	const [activeFilter, setActiveFilter] = useState('All');
 	const [expanded, setExpanded] = useState(false);
-	const gridRef = useRef(null);
+	const storiesRef = useRef(null);
 
-	const visible = ordered.filter((project) => matches(project, activeFilter));
+	const countFor = (value) => projects.filter((p) => matches(p, value)).length;
+	const visible = projects.filter((project) => matches(project, activeFilter));
+	// Three sizes, so the page has a front, a middle and an index.
+	const leads = ofSize(visible, 'lead');
+	const stories = ofSize(visible, 'story');
+	const briefs = ofSize(visible, 'brief');
+	const hidden = Math.max(0, stories.length - PHONE_STORIES) + briefs.length;
+
+	// On a phone, hand focus to the first story the button reveals.
+	const showAll = () => {
+		setExpanded(true);
+		requestAnimationFrame(() => {
+			storiesRef.current?.children[PHONE_STORIES]?.querySelector('h3 a')?.focus({ preventScroll: true });
+		});
+	};
 
 	return (
 		<div className="np-wrap np-section">
@@ -67,12 +51,12 @@ function ProjectsGrid() {
 				section="Section B · Investigations"
 				page="Page B1"
 				title="Projects & Case Studies"
-				dek="Questions I explored, things I built, and what the evidence taught me."
+				dek="Here for the projects? These are fourteen things I got curious about. Short on time? The first two are a good place to start."
 			/>
 
 			<div className="np-projects-bar">
 				<p className="np-projects-count" role="status" aria-live="polite" aria-atomic="true">
-					Showing {visible.length} of {ordered.length}
+					Showing {visible.length} of {projects.length}
 				</p>
 
 				<div className="np-filter" role="group" aria-label="Filter projects">
@@ -91,27 +75,31 @@ function ProjectsGrid() {
 				</div>
 			</div>
 
-			<div ref={gridRef} className={`np-story-grid ${expanded ? '' : 'is-phone-collapsed'}`}>
-				{layoutFor(visible).map(({ project, col, rowStart, third, lone }) => (
-					<ProjectSingle
-						key={project.id}
-						index={col}
-						rowStart={rowStart}
-						third={third}
-						lone={lone}
-						{...project}
-					/>
-				))}
+			<div className={expanded ? undefined : s.collapsed}>
+				{leads.length > 0 && (
+					<div className={s.leads} data-count={leads.length}>
+						{leads.map((project) => <ProjectSingle key={project.id} card={projectCards[project.url]} {...project} />)}
+					</div>
+				)}
+				{stories.length > 0 && (
+					<div ref={storiesRef} className={s.stories} data-count={stories.length}>
+						{stories.map((project) => <ProjectSingle key={project.id} card={projectCards[project.url]} {...project} />)}
+					</div>
+				)}
+				{briefs.length > 0 && (
+					<section className={s.briefs} aria-labelledby="in-brief">
+						<h3 id="in-brief">In brief</h3>
+						<ul>
+							{briefs.map((project) => <BriefRow key={project.id} card={projectCards[project.url]} url={project.url} />)}
+						</ul>
+					</section>
+				)}
 			</div>
 
-			{!expanded && (
-				<PhoneShowAll
-					total={visible.length}
-					preview={PHONE_PREVIEW}
-					label={`Show all ${visible.length} projects`}
-					listRef={gridRef}
-					onExpand={() => setExpanded(true)}
-				/>
+			{!expanded && hidden > 0 && (
+				<button type="button" className={`np-show-all ${s.more}`} onClick={showAll}>
+					Show {hidden} more <span aria-hidden="true">↓</span>
+				</button>
 			)}
 		</div>
 	);

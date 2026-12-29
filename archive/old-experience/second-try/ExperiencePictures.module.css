@@ -1,0 +1,38 @@
+/* The Experience pictures: blue is the subject, quiet gray is the comparison. */
+.draw { display: block; width: 100%; height: auto; overflow: visible; }
+.draw text { font-family: var(--np-label); }
+.note { font-size: 17px; fill: var(--np-muted); }
+.strong { font-size: 17px; font-weight: 700; fill: var(--np-ink); }
+.strongMain { font-size: 17px; font-weight: 700; fill: var(--d-blue); }
+.draw .big { font-family: var(--np-headline); font-size: 40px; font-weight: 900; fill: var(--d-blue); }
+.main { fill: var(--d-blue); }
+.quiet { fill: var(--d-quiet); stroke: var(--d-quiet-edge); stroke-width: 1; }
+.ticks { stroke: var(--np-ink); stroke-width: 1.5; }
+.ticksOn { stroke: #fff; stroke-width: 1.5; }
+.hook { stroke: var(--np-ink); stroke-width: 5; }
+.case { fill: var(--np-ink); }
+.draw [data-m] { transform-box: fill-box; transform-origin: center; }
+.wheel { fill: none; stroke: var(--np-paper); stroke-width: 3; }
+.draw .ask, .draw .askOn { font-family: var(--np-headline); font-size: 21px; font-weight: 900; }
+.ask { fill: var(--np-ink); }
+.askOn { fill: #fff; }
+.lineMain, .lineQuiet { fill: none; stroke: var(--d-blue); stroke-width: 6; stroke-linecap: round; }
+.lineQuiet { stroke: var(--d-quiet-edge); stroke-width: 4; stroke-dasharray: 2 10; }
+.meet { fill: var(--np-paper); stroke: var(--np-ink); stroke-width: 3; }
+.base { stroke: var(--np-ink); stroke-width: 1.5; }
+.real { fill: var(--d-blue); }
+.made { fill: none; stroke: var(--d-quiet-edge); stroke-width: 2; stroke-dasharray: 5 4; }
+.lines { stroke: var(--d-quiet-edge); stroke-width: 2; }
+.linesOn { stroke: #fff; stroke-width: 2; }
+.item { fill: var(--np-sheet); stroke: var(--np-ink); stroke-width: 2.5; stroke-linejoin: round; }
+.arrow { fill: none; stroke: var(--np-ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.busOn { fill: var(--d-blue); stroke: var(--np-ink); stroke-width: 2.5; }
+.window { fill: var(--np-paper); stroke: var(--np-ink); stroke-width: 2; }
+.paper { fill: var(--np-paper); }
+.tyre { fill: var(--np-ink); stroke: var(--np-paper); stroke-width: 4; }
+
+.models { width: 100%; margin: 0; padding: 0; list-style: none; }
+.models li { padding: 1.1rem 0; border-top: 1px solid var(--np-hairline); }
+.models li:first-child { border-top: 0; }
+.models strong { display: block; font-family: var(--np-headline); font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 900; line-height: 1.15; color: var(--np-ink); }
+.models span { display: block; margin-top: 0.3rem; font-family: var(--np-label); font-size: var(--t-body); color: var(--np-muted); }

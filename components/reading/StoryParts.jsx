@@ -5,9 +5,9 @@
 
 const TONES = {
 	ARIMA: 'blue',
-	Xander: 'red',
-	Gigi: 'purple',
-	Surya: 'green',
+	Xander: 'ochre',
+	Gigi: 'plum',
+	Surya: 'ink',
 };
 
 // Simple drawn portraits, one per character. Shapes are coloured in CSS

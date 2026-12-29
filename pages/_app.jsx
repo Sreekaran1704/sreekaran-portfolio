@@ -9,20 +9,24 @@ import '../styles/report.css';
 import '../styles/rain.css';
 import '../styles/smog.css';
 import '../styles/southwest.css';
-import { AnimatePresence } from 'framer-motion';
+import '../styles/story.css';
+import '../styles/colour.css';
+import '../styles/type.css';
+import '../styles/states.css';
+import '../styles/tabbar.css';
+import '../styles/edition.css';
+import '../lib/fonts';
 import DefaultLayout from '../components/layout/DefaultLayout';
 import UseScrollToTop from '../hooks/useScrollToTop';
 
 function MyApp({ Component, pageProps }) {
 	return (
-		<AnimatePresence>
-			<div className="app-paper-bg transition duration-300">
-				<DefaultLayout>
-					<Component {...pageProps} />
-				</DefaultLayout>
-				<UseScrollToTop />
-			</div>
-		</AnimatePresence>
+		<div className="app-paper-bg">
+			<DefaultLayout>
+				<Component {...pageProps} />
+			</DefaultLayout>
+			<UseScrollToTop />
+		</div>
 	);
 }
 

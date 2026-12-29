@@ -1,0 +1,105 @@
+/* The PhotoCull pictures. Rust is only ever a wrong match, green is only ever
+   the photo to keep. The photos stay gray so neither has to compete. */
+
+.lead { margin: 0.5rem 0 0; padding-top: 1.1rem; border-top: 3px solid var(--np-ink); }
+.lead h2 { font-size: clamp(1.5rem, 2.6vw, 2.125rem); line-height: 1.15; }
+.lead mark { background: none; color: var(--c-worse); }
+.lead figcaption p { margin: 0.4rem 0 1.5rem; max-width: 62ch; }
+.sheets { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+.count { display: flex; align-items: baseline; gap: 0.6rem; margin: 0 0 0.6rem; font-family: var(--np-label); font-weight: 700; color: var(--np-ink); }
+.count strong { font-family: var(--np-headline); font-size: clamp(3rem, 6vw, 4.5rem); font-weight: 900; line-height: 0.9; }
+.bad strong { color: var(--c-worse); }
+.sheet { display: grid; grid-template-columns: repeat(10, 1fr); gap: 0.4rem; padding: 0.8rem; background: #1b1917; }
+.sheet span, .mistakes span { position: relative; aspect-ratio: 3 / 2; }
+.sheet span { background: linear-gradient(168deg, #77726b 58%, #4a4641 59%); }
+.sheet .wrong { background: var(--c-worse); outline: 2px solid #f4efe6; }
+:global(html[data-edition='bw']) .sheet .wrong { background: #fff; }
+:global(html[data-edition='bw']) .sheet .cross path { stroke: #0d0d0d; }
+.cross { position: absolute; inset: 0; margin: auto; height: 86%; }
+.cross path { fill: none; stroke: #f4efe6; stroke-width: 1.8; stroke-linecap: round; }
+.note { margin: 1rem 0 0; max-width: 66ch; font-family: var(--np-label); font-size: var(--t-small); line-height: 1.5; color: var(--np-muted); }
+
+/* ---------- Three kinds of look-alike ---------- */
+
+.kinds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; }
+.kinds h3 { margin-top: 1.25rem; }
+.kinds p { margin: 0.35rem 0 0; text-wrap: pretty; }
+.prints { position: relative; height: 11.5rem; }
+.prints svg { position: absolute; width: 11rem; border: 5px solid #fff; box-shadow: 0 1px 5px rgb(20 18 16 / 0.35); }
+.prints svg:nth-child(1) { left: 0; top: 0; transform: rotate(-3deg); }
+.prints svg:nth-child(2) { left: 5.5rem; top: 2.6rem; transform: rotate(2deg); }
+.smaller svg:nth-child(2) { left: 8.5rem; top: 4.6rem; width: 7rem; }
+.burst svg { width: 8.5rem; }
+.burst svg:nth-child(2) { left: 4.4rem; top: 2.2rem; }
+.burst svg:nth-child(3) { left: 8.6rem; top: 4.6rem; transform: rotate(-1deg); }
+
+/* ---------- The pair that fooled it ---------- */
+
+.fooled { display: grid; grid-template-columns: 1.5fr 1fr; gap: 3rem; align-items: center; margin: 0 0 3.5rem; }
+.fooled > div { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.fooled svg { display: block; width: 100%; border: 7px solid #fff; box-shadow: 0 1px 5px rgb(20 18 16 / 0.35); }
+.fooled strong { display: block; margin-bottom: 0.5rem; font-family: var(--np-headline); font-size: clamp(3rem, 6vw, 4.5rem); font-weight: 900; line-height: 1; color: var(--c-worse); }
+.fooled span { display: block; }
+.fooled small { display: block; margin-top: 0.6rem; font-family: var(--np-label); font-size: var(--t-small); color: var(--np-muted); }
+
+/* ---------- Setting the rule ---------- */
+
+.round { font-family: var(--np-label); color: var(--np-ink); }
+.test { margin: 0 0 1.25rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--np-hairline); font-size: var(--t-small); color: var(--np-muted); }
+.label { margin: 0 0 0.4rem; font-weight: 700; }
+.found, .mistakes { display: grid; grid-template-columns: 1fr 7.5rem; gap: 1rem; align-items: center; }
+.found { margin-bottom: 1.75rem; }
+.found > div { height: 3rem; border: 1px solid var(--d-quiet-edge); border-left: 3px solid var(--np-ink); }
+.found i { display: block; height: 100%; border-right: 4px solid var(--d-quiet-edge); background: var(--d-quiet); transition: width 0.4s ease; }
+.round b { font-family: var(--np-headline); font-size: 2.5rem; font-weight: 900; line-height: 1; white-space: nowrap; }
+.round small { font-family: var(--np-label); font-size: var(--t-small); font-weight: 400; }
+.mistakes > div { display: grid; grid-template-columns: repeat(8, 1fr); gap: 0.4rem; }
+.mistakes span { border: 1px dashed var(--d-quiet-edge); }
+.mistakes .wrong { border: 0; background: var(--c-worse); }
+.hot { color: var(--c-worse); }
+
+/* ---------- The pick ---------- */
+
+.pick { display: grid; grid-template-columns: 1.35fr 1fr; gap: 4rem; align-items: center; margin-bottom: 3.5rem; }
+.strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.7rem; padding: 1.5rem 0.9rem; background: #1b1917; }
+.strip > div { position: relative; overflow: hidden; }
+.strip svg { display: block; width: 100%; height: auto; }
+.soft > svg { filter: blur(2.5px); }
+.strip .kept { overflow: visible; }
+.strip .ring { position: absolute; inset: -9% -5%; width: 110%; height: 118%; }
+.ring path { fill: none; stroke: #7fd0a9; stroke-width: 5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+:global(html[data-edition='bw']) .ring path { stroke: #fff; }
+.weights { display: flex; gap: 3px; margin-top: 1rem; font-family: var(--np-label); font-size: var(--t-small); color: var(--np-ink); }
+.weights > div { flex-basis: 0; min-width: 0; }
+.weights i { display: block; height: 3rem; border-bottom: 4px solid var(--d-quiet-edge); background: var(--d-quiet); }
+.weights b { display: block; margin-top: 0.5rem; font-family: var(--np-headline); font-size: 1.5rem; font-weight: 900; line-height: 1.1; }
+
+.nap { margin: 0.75rem 0 0; max-width: 46ch; font-family: var(--np-label); font-size: var(--t-small); line-height: 1.5; color: var(--np-muted); }
+
+.list { display: grid; gap: 0.6rem; max-width: 68ch; margin: 0; padding: 0; list-style: none; }
+
+@media (max-width: 1019px) {
+	.sheets, .kinds, .fooled, .pick { gap: 2rem; }
+	.prints { height: 9.5rem; }
+	.prints svg { width: 8rem; }
+	.prints svg:nth-child(2) { left: 4rem; }
+	.smaller svg:nth-child(2) { left: 6.2rem; top: 4rem; width: 5.4rem; }
+	.burst svg { width: 6.6rem; }
+	.burst svg:nth-child(2) { left: 3.2rem; top: 1.8rem; }
+	.burst svg:nth-child(3) { left: 6.2rem; top: 3.7rem; }
+	.found, .mistakes { grid-template-columns: 1fr 6.2rem; }
+	.weights { font-size: var(--t-label); }
+	.weights b { font-size: 1.25rem; }
+	.round b { font-size: 2rem; }
+}
+@media (max-width: 719px) {
+	.sheets, .kinds, .fooled, .pick { grid-template-columns: minmax(0, 1fr); }
+	.sheet { gap: 0.28rem; padding: 0.55rem; }
+	.sheet .wrong { outline-width: 1px; }
+	.fooled, .pick { margin-bottom: 2.5rem; }
+	.fooled > div { gap: 0.6rem; }
+	.fooled svg { border-width: 4px; }
+	.round { margin-bottom: 1.5rem; }
+	.strip { gap: 0.45rem; padding: 1.1rem 0.6rem; }
+}
+@media (prefers-reduced-motion: reduce) { .found i { transition: none; } }

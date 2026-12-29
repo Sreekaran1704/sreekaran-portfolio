@@ -34,7 +34,7 @@
 	.np-hero-copy .np-promise {
 		min-height: 0;
 		font-family: var(--np-display);
-		font-weight: 500;
+		font-weight: 400;
 		line-height: 1.35;
 	}
 
@@ -96,76 +96,14 @@
 
 	/* Tools and findings live on each project's page; the write-ups keep their
 	   evidence, and only they get a solid button. */
-	.np-card .np-card-tools,
-	.np-card-brief .np-card-metric,
-	.np-card-brief .np-card-finding,
-	.np-card-brief .np-card-links a:not(.np-card-primary),
 	.np-filter-count {
 		display: none;
 	}
 
-	.np-card-cat {
-		color: var(--tone);
-	}
-
-	.np-card-featured .np-card-links a.np-card-primary,
-	.np-card-featured .np-card-links a.np-card-primary:hover {
-		padding: 0.6rem 1rem;
-		background: var(--tone);
-		border-color: var(--tone);
-		color: #fff;
-	}
-
-	.np-card-brief .np-card-links a.np-card-primary,
-	.np-card-brief .np-card-links a.np-card-primary:hover {
-		padding: 0;
-		background: none;
-		border: 0;
-		box-shadow: none;
-		color: var(--tone);
-		text-decoration: underline;
-		text-underline-offset: 4px;
-	}
-
-	.np-card-brief {
-		transition: background-color 0.18s ease, box-shadow 0.18s ease;
-	}
-
-	.np-card-brief:hover {
-		background: var(--np-sheet);
-	}
-
 	/* Write-ups lead; the rest run under a brief head, placed with order so the
 	   cards keep their place in the markup. */
-	.np-card-featured {
-		order: 0;
-	}
-
-	.np-card-brief {
-		order: 2;
-	}
-
-	.np-story-grid::before {
-		content: 'In brief';
-		order: 1;
-		grid-column: 1 / -1;
-		margin-bottom: 0.75rem;
-		font-family: var(--np-display);
-		font-size: 1.625rem;
-		font-style: italic;
-		font-weight: 700;
-		line-height: 1.2;
-		color: var(--np-ink);
-	}
 
 	/* With no write-up showing there is nothing to be brief beside. */
-	.np-story-grid:not(:has(.np-card-featured))::before {
-		display: none;
-	}
-
-	.np-story-grid:not(:has(.np-card-brief))::before {
-		display: none;
-	}
 
 	/* ---------- About ---------- */
 
@@ -187,7 +125,7 @@
 	}
 
 	.np-ab-stats .np-ab-stat dt {
-		font-size: 0.875rem;
+		font-size: var(--t-small);
 		line-height: 1.4;
 		color: #fff;
 	}
@@ -199,7 +137,7 @@
 	/* A story opens with its first line in small capitals, after the drop cap. */
 	.np-ab-chapter > p::first-line {
 		font-variant-caps: small-caps;
-		letter-spacing: 0.03em;
+		letter-spacing: 0;
 	}
 
 	/* ---------- Writing ---------- */
@@ -217,7 +155,7 @@
 	.np-byline {
 		margin: 0 0 0.45rem;
 		font-family: var(--np-label);
-		font-size: 0.8125rem;
+		font-size: var(--t-small);
 		font-weight: 600;
 		color: var(--np-ink-soft);
 	}
@@ -233,13 +171,13 @@
 	/* The dateline every front page carries by its nameplate. */
 	.np-dateline {
 		font-family: var(--np-body);
-		font-size: 0.9375rem;
+		font-size: var(--t-body);
 		font-style: italic;
 		color: var(--np-ink-soft);
 	}
 
 	.np-jump {
-		font-weight: 500;
+		font-weight: 600;
 		letter-spacing: 0;
 		text-transform: none;
 	}
@@ -304,7 +242,7 @@
 
 	.np-hero-copy .np-promise {
 		margin: 0 0 1.5rem;
-		font-size: 1.625rem;
+		font-size: var(--t-h3);
 	}
 
 	.np-hero-page .np-ask {
@@ -321,30 +259,8 @@
 
 	/* Rows sit directly under each other: in this grid a row gap would also
 	   open between the tracks a card spans, even those of hidden details. */
-	.np-story-grid {
-		row-gap: 0;
-	}
 
 	/* Plain columns, so a short headline leaves no hole beneath it. */
-	.np-card-featured,
-	.np-card-brief {
-		display: flex;
-		flex-direction: column;
-		align-items: stretch;
-		grid-row: span 1;
-		padding-bottom: 1.75rem;
-	}
-
-	.np-card .np-card-title {
-		align-self: stretch;
-		justify-self: stretch;
-		text-align: left;
-	}
-
-	.np-card > .np-card-links {
-		margin-top: auto;
-		border-top: 0;
-	}
 
 	/* Highlights in a reading column, the numbers in a small rail beside them. */
 	.np-rec-story {
@@ -378,7 +294,7 @@
 	}
 
 	.np-rec-numbers dt {
-		font-size: 0.875rem;
+		font-size: var(--t-small);
 		line-height: 1.35;
 	}
 
@@ -390,7 +306,7 @@
 	.np-classified .np-classified-list {
 		display: block;
 		font-family: var(--np-label);
-		font-size: 0.875rem;
+		font-size: var(--t-small);
 		line-height: 1.55;
 		color: var(--np-ink-soft);
 	}
@@ -410,23 +326,17 @@
 		content: ' · ';
 	}
 
-	.np-card-summary,
 	.np-essay-sub,
-	.np-rec-points li,
-	.np-ab-chapter > p,
-	.np-ab-rest p {
-		font-size: 1.125rem;
+.np-rec-points li,
+.np-ab-chapter > p,
+.np-ab-rest p {
+		font-size: var(--t-body);
 		line-height: 1.6;
 	}
 
 	.np-letter .np-story-summary {
-		font-size: 1.125rem;
+		font-size: var(--t-body);
 		line-height: 1.6;
-	}
-
-	.np-card-finding p {
-		font-size: 1.0625rem;
-		line-height: 1.5;
 	}
 }
 
@@ -439,7 +349,7 @@
 	.np-sections li a {
 		margin: 0.3rem 0;
 		padding: 0.35rem 0.4rem;
-		font-size: 0.72rem;
+		font-size: var(--t-label);
 		letter-spacing: 0.04em;
 	}
 }
@@ -499,68 +409,13 @@
 /* Full rows, so no story is left alone beside a blank column: the briefs run
    four across and the first essay leads across the page above the other six. */
 @media screen and (min-width: 1080px) {
-	.np-story-grid {
-		grid-template-columns: repeat(12, minmax(0, 1fr));
-	}
-
-	.np-card-featured {
-		grid-column: span 6;
-	}
 
 	/* A write-up on its own fills the row: text left, evidence right. */
-	.np-card-featured.is-lone {
-		display: grid;
-		grid-column: 1 / -1;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		grid-template-rows: repeat(4, auto) 1fr;
-		column-gap: 3rem;
-		padding-right: 0;
-	}
-
-	.np-card-featured.is-lone > * {
-		grid-column: 1;
-	}
-
-	.np-card-featured.is-lone > .np-card-head {
-		grid-column: 1 / -1;
-	}
-
-	.np-card-featured.is-lone > .np-card-evidence {
-		grid-column: 2;
-		grid-row: 2 / -1;
-		align-self: start;
-		margin-top: 1.2rem;
-	}
-
-	.np-card-brief,
-	.np-card-brief.is-row-start {
-		grid-column: span 3;
-	}
-
-	.np-card-brief.is-third {
-		grid-column: span 4;
-	}
-
-	.np-card-brief,
-	.np-card-brief:nth-child(3n + 2) {
-		padding-right: 1.25rem;
-	}
-
-	.np-card-brief:not(.is-row-start) {
-		padding-left: 1.25rem;
-	}
-
-	.np-card-brief:not(.is-row-start)::before {
-		left: 1.25rem;
-	}
 
 	/* The first card in a row has no left padding so its text lines up with
 	   the section edge. On hover, a solid shadow carries the fill 1.25rem
 	   past that edge, so every card's highlight leaves the same margin
 	   around its text. */
-	.np-card-brief.is-row-start:hover {
-		box-shadow: -1.25rem 0 0 var(--np-sheet);
-	}
 
 	.np-essays .np-essay,
 	.np-essays .np-essay:hover {
@@ -573,7 +428,7 @@
 	}
 
 	.np-essay:first-child .np-story-headline {
-		font-size: 2.25rem;
+		font-size: var(--t-h2);
 	}
 
 	.np-essay:nth-child(3n + 1),
@@ -631,7 +486,7 @@
 		justify-content: flex-end;
 		gap: 0.25rem;
 		font-family: var(--np-label);
-		font-size: 0.8125rem;
+		font-size: var(--t-small);
 		font-weight: 600;
 		white-space: nowrap;
 		color: var(--np-ink);
@@ -671,7 +526,7 @@
 		order: 3;
 		min-height: 1.25rem;
 		margin-top: 0.35rem;
-		font-size: 0.85rem;
+		font-size: var(--t-small);
 		text-align: center;
 	}
 
@@ -685,7 +540,7 @@
 
 	.np-hero-copy .np-promise {
 		margin-bottom: 0.8rem;
-		font-size: min(4.9vw, 1.5rem);
+		font-size: var(--t-lead);
 	}
 
 	.np-hero-copy .np-hero-actions {
@@ -743,19 +598,9 @@
 		border-top: 1px solid var(--np-hairline);
 	}
 
-	.np-story-grid::before {
-		margin-top: 1.75rem;
-	}
-
-	.np-card .np-card-evidence {
-		background: none;
-		padding-left: 0;
-		padding-right: 0;
-	}
-
 	.np-rec-period {
 		font-family: var(--np-display);
-		font-size: 1.125rem;
+		font-size: var(--t-body);
 		font-weight: 800;
 		color: var(--np-ink);
 	}
@@ -773,7 +618,7 @@
 	.np-ab-chapter > p::first-letter {
 		float: left;
 		margin: 0.08em 0.1em 0 0;
-		font-family: var(--np-dropcap);
+		font-family: var(--np-display);
 		font-size: 3.1em;
 		font-weight: 700;
 		line-height: 0.8;
@@ -786,12 +631,12 @@
 
 	.np-essay-sub {
 		display: block;
-		font-size: 1rem;
+		font-size: var(--t-body);
 		line-height: 1.5;
 	}
 
 	.np-essay:first-child .np-story-headline {
-		font-size: 1.625rem;
+		font-size: var(--t-h3);
 	}
 
 	.np-classified-end {
@@ -802,12 +647,12 @@
 		color: var(--box, var(--np-ink));
 		text-transform: uppercase;
 		letter-spacing: 0.07em;
-		font-size: 0.78rem;
+		font-size: var(--t-label);
 	}
 
 	#skills .np-classified-list li {
 		font-family: var(--np-label);
-		font-size: 0.875rem;
+		font-size: var(--t-small);
 	}
 
 	.np-letter .np-story-summary {

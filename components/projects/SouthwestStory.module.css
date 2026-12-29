@@ -1,0 +1,134 @@
+/* Only what the Southwest story draws; the rest is CaseStory.module.css.
+   One strong color, rust, means "after seats were assigned". Everything it is
+   compared with stays gray. */
+
+.answer { margin: 0 0 0.9rem; font-family: var(--np-headline); font-size: 1.5rem; font-weight: 900; line-height: 1.25; color: var(--np-ink); text-wrap: balance; }
+
+/* ---------- The answer: three bars from one starting line ---------- */
+
+.gap { margin: 0.5rem 0 0; padding-top: 1.1rem; border-top: 3px solid var(--np-ink); }
+.gap figcaption h2 { font-size: clamp(1.5rem, 2.6vw, 2.125rem); line-height: 1.15; }
+/* The words about the strong bar wear its color, so no key is needed. */
+.gap mark { background: none; color: var(--c-worse); }
+.gap figcaption p { margin: 0.4rem 0 0; }
+.rows { position: relative; margin-top: 1.75rem; }
+/* The line everything is measured from. */
+.rows::before { content: ''; position: absolute; left: 0; top: 1.9rem; bottom: 0; width: 3px; background: var(--np-ink); }
+.start { margin: 0; height: 1.9rem; font-family: var(--np-label); font-size: var(--t-small); font-weight: 700; color: var(--np-ink); }
+.period { padding: 0.6rem 0 1.1rem; }
+.period > p { margin: 0 0 0.45rem 1rem; line-height: 1.35; }
+.period > p strong { font-family: var(--np-label); }
+.period > p span { font-family: var(--np-label); font-size: var(--t-small); color: var(--np-muted); white-space: nowrap; }
+.late { display: flex; align-items: center; gap: 0.9rem; }
+.late i { flex: none; display: flex; justify-content: flex-end; width: calc(var(--share) * 74%); height: 4rem; border-right: 4px solid var(--d-quiet-edge); background: var(--d-quiet); font-style: normal; }
+.late i:has(b) { border-right: 0; }
+.late i b { display: grid; place-items: center; border-left: 3px solid var(--np-paper); background: var(--c-worse); font-family: var(--np-label); font-size: var(--t-body); font-weight: 700; color: var(--np-paper); white-space: nowrap; }
+.late i em { font-style: normal; }
+.late > span { font-family: var(--np-label); font-weight: 600; color: var(--np-ink); white-space: nowrap; }
+.late > span strong { font-family: var(--np-headline); font-size: clamp(2.25rem, 5vw, 3.75rem); font-weight: 900; line-height: 1; letter-spacing: -0.02em; }
+.period:not(:has(b)) .late > span { color: var(--np-muted); }
+/* Its red tail would compete with the one strong bar. */
+.plane { filter: saturate(0.3); position: absolute; right: 0; top: 0.5rem; width: 34%; height: auto; pointer-events: none; }
+.read { margin: 0.9rem 0 0; font-family: var(--np-label); font-size: var(--t-small); line-height: 1.5; color: var(--np-muted); }
+
+:global(html[data-edition='bw']) .plane { filter: grayscale(1); }
+
+/* ---------- The tag and the pass ---------- */
+
+.changes { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+.change { display: grid; grid-template-columns: auto 1fr; gap: 1.75rem; align-items: center; }
+.change svg { display: block; height: 15rem; width: auto; }
+.change p { margin: 0.4rem 0 0; max-width: 30ch; }
+.change time { font-family: var(--np-label); font-size: var(--t-small); font-weight: 700; color: var(--np-muted); }
+.slip { fill: var(--np-sheet); stroke: var(--np-ink); stroke-width: 2; }
+.ink { fill: var(--np-ink); }
+.line { fill: none; stroke: var(--np-ink); stroke-width: 2; }
+.type { font-family: var(--np-label); font-size: 13px; font-weight: 700; fill: var(--np-ink); }
+.loud { font-family: var(--np-headline); font-size: 27px; font-weight: 900; fill: var(--np-ink); }
+
+.stops { margin-top: 4rem; display: grid; grid-template-columns: 1fr 1.6fr; gap: 4rem; align-items: center; }
+.bars { margin: 0; }
+.bars div { display: grid; grid-template-columns: 5.5rem 1fr; align-items: center; gap: 0.9rem; }
+.bars div + div { margin-top: 0.6rem; }
+.bars dt { font-family: var(--np-label); font-size: var(--t-small); font-weight: 700; color: var(--np-ink); }
+.bars dd { display: flex; align-items: center; gap: 0.7rem; margin: 0; font-family: var(--np-headline); font-size: 1.25rem; font-weight: 900; color: var(--np-ink); white-space: nowrap; }
+.bars i { flex: none; width: calc(var(--share) * 62%); height: 1.75rem; border-right: 4px solid var(--d-quiet-edge); background: var(--d-quiet); }
+.bars .her i { border-color: var(--np-ink); background: var(--np-ink); }
+
+/* ---------- Choices, each with its reason ---------- */
+
+.choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; margin: 0; padding: 0; list-style: none; }
+.choices p { margin: 0.6rem 0 0; text-wrap: pretty; }
+.choices strong { display: block; font-family: var(--np-label); font-size: var(--t-small); }
+
+/* ---------- One plane at one gate ---------- */
+
+.gate { margin: 0 0 3rem; --early: 27.5%; --late: 2.9%; }
+.track { position: relative; height: 3.25rem; }
+.planned, .real { position: absolute; top: 0; bottom: 0; display: grid; align-content: center; padding-inline: 0.8rem; font-family: var(--np-label); font-size: var(--t-small); font-weight: 700; line-height: 1.3; }
+.planned { left: var(--early); right: var(--late); border: 2px dashed var(--np-ink); color: var(--np-ink); }
+.real { left: 0; right: 0; background: var(--np-ink); color: var(--np-paper); }
+.track + .track { margin-top: 0.5rem; }
+.ends { display: flex; justify-content: space-between; gap: 1rem; margin-top: 0.6rem; font-family: var(--np-headline); font-size: 1.375rem; font-weight: 900; line-height: 1.2; color: var(--np-ink); }
+.ends span:last-child { text-align: right; }
+.gate figcaption { margin-top: 0.7rem; font-family: var(--np-label); font-size: var(--t-small); color: var(--np-muted); }
+.plane2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+
+/* ---------- Trying to break it ---------- */
+
+.tests { display: grid; }
+.tests > div { grid-area: 1 / 1; align-self: center; visibility: hidden; }
+.tests > .show { visibility: visible; }
+.row { display: grid; grid-template-columns: 11.5rem 1fr 3.4rem; align-items: center; gap: 0.75rem; min-height: 2.75rem; font-family: var(--np-label); font-size: var(--t-small); line-height: 1.3; color: var(--np-muted); }
+.row.later i { visibility: hidden; }
+.row.now { font-weight: 700; color: var(--np-ink); }
+.rail { position: relative; height: 100%; min-height: 2.75rem; background: linear-gradient(var(--np-hairline), var(--np-hairline)) center / 100% 1px no-repeat; }
+.rail::before { content: ''; position: absolute; left: 16.667%; top: 0; bottom: 0; width: 1.5px; background: var(--np-ink); }
+.rail i { position: absolute; top: 50%; width: 1.05rem; height: 1.05rem; border: 2px solid var(--c-worse); border-radius: 50%; background: var(--c-worse); transform: translate(-50%, -50%); }
+.row.fake .rail i { background: var(--np-paper); border-color: var(--np-ink); }
+.row b { font-family: var(--np-headline); font-size: 1.25rem; font-weight: 900; color: var(--np-ink); text-align: right; }
+.key { display: grid; grid-template-columns: 11.5rem 1fr 3.4rem; gap: 0.75rem; margin: 0.6rem 0 0; font-family: var(--np-label); font-size: var(--t-small); color: var(--np-muted); }
+.key span { padding-left: 16.667%; }
+.key span::before { content: '0'; display: inline-block; width: 0; margin-right: 0.9rem; transform: translateX(-50%); }
+.bag .rail i { background: var(--d-compare); border-color: var(--np-ink); }
+
+/* ---------- What it can't say ---------- */
+
+.verdict { display: grid; grid-template-columns: 1fr 1.1fr; gap: 4rem; }
+.big { margin: 0 0 1.25rem; font-family: var(--np-headline); font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 900; line-height: 1.15; color: var(--np-ink); text-wrap: balance; }
+.big em { font-weight: 400; background: var(--np-marker); }
+.cant { margin: 0; padding: 0; list-style: none; }
+.cant li { padding: 0.9rem 0; border-top: 1px solid var(--np-hairline); text-wrap: pretty; }
+.cant li:first-child { padding-top: 0; border-top: 0; }
+.cant strong { display: block; }
+
+@media (max-width: 1019px) {
+	.changes, .stops, .choices, .plane2, .verdict { gap: 2.25rem; }
+	.change { grid-template-columns: 1fr; gap: 1rem; }
+	.row, .key { grid-template-columns: 8.5rem 1fr 3.2rem; }
+}
+@media (max-width: 719px) {
+	.answer { font-size: 1.375rem; }
+	.period > p span { display: block; }
+	.late { gap: 0.6rem; }
+	.late i { width: calc(var(--share) * 60%); height: 3.25rem; }
+	.late i b { font-size: var(--t-small); }
+	.late i em { display: none; }
+	.plane { top: 1.25rem; width: 42%; }
+	.changes, .stops, .choices, .plane2, .verdict { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+	.change { grid-template-columns: auto 1fr; gap: 1.1rem; }
+	.change svg { height: 11.5rem; }
+	.stops { margin-top: 2.75rem; }
+	.bars div + div { margin-top: 1rem; }
+	.bars dd { flex-direction: column; align-items: flex-start; gap: 0.2rem; }
+	.bars i { width: calc(var(--share) * 100%); }
+	.gate { margin-bottom: 2rem; }
+	.ends { font-size: 1.125rem; }
+	.row, .key { grid-template-columns: 7.6rem 1fr 2.9rem; gap: 0.5rem; }
+	.key { grid-template-columns: 7.6rem 1fr; }
+	.tests { margin-bottom: 1.25rem; }
+}
+@media (max-width: 359px) {
+	.late i { width: calc(var(--share) * 54%); }
+	.plane { top: 0; width: 34%; }
+}

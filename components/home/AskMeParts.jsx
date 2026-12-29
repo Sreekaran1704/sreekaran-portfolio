@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import { FiArrowRight, FiSearch } from 'react-icons/fi';
 
 export function AskBar({
@@ -77,10 +76,7 @@ function ThreadMessage({ message }) {
 	const isUser = message.role === 'user';
 
 	return (
-		<motion.div
-			initial={{ opacity: 0, y: 10 }}
-			animate={{ opacity: 1, y: 0 }}
-			transition={{ duration: 0.35, ease: 'easeOut' }}
+		<div
 			className={`askme-row ${isUser ? 'askme-row-user' : 'askme-row-bot'}`}
 		>
 			<span className="askme-speaker">{isUser ? 'You asked' : 'Sreekaran'}</span>
@@ -92,16 +88,13 @@ function ThreadMessage({ message }) {
 						<p key={i}>{line}</p>
 					))}
 			</div>
-		</motion.div>
+		</div>
 	);
 }
 
 function TypingIndicator() {
 	return (
-		<motion.div
-			initial={{ opacity: 0, y: 10 }}
-			animate={{ opacity: 1, y: 0 }}
-			transition={{ duration: 0.3, ease: 'easeOut' }}
+		<div
 			className="askme-row askme-row-bot"
 		>
 			<span className="askme-speaker">Sreekaran</span>
@@ -111,7 +104,7 @@ function TypingIndicator() {
 				<span className="askme-dot" />
 				<span className="askme-typing-label">looking it up</span>
 			</div>
-		</motion.div>
+		</div>
 	);
 }
 

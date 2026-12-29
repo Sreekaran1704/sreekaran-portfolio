@@ -1,0 +1,70 @@
+/* The Connect Head pictures. Solid ink is a link that works, rust is one that broke. */
+
+/* The two apps stand on the paper, side by side, without their old frames. */
+.apps { margin: 0.5rem 0 0; padding-top: 1.1rem; border-top: 3px solid var(--np-ink); }
+.apps h2 { font-size: clamp(1.5rem, 2.6vw, 2.125rem); line-height: 1.15; }
+.apps :global(.chd-wrap) { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; margin: 1.75rem 0 0; }
+.apps :global(.chd-stage), .apps :global(.chd-stage):hover { top: 0; min-width: 0; margin: 0; padding: 0; border: 0; box-shadow: none; background: none; }
+.apps :global(.chd-stage-tag) { position: static; display: block; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; font-family: var(--np-headline); font-size: 1.5rem; font-weight: 900; line-height: 1.15; letter-spacing: 0; text-transform: none; color: var(--np-ink); }
+/* Name on the left, paper on the right, then the app. */
+.apps :global(.chd-stage) { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+.apps :global(.chd-stage > .pj-proto) { grid-column: 1 / -1; min-width: 0; }
+.apps :global(.reader .pj-window:not(.is-pip) .pj-proto-download),
+.apps :global(.chd-stage-pulse), .apps :global(.chd-bar-note) { display: none; }
+.apps :global(.chd-bar) { justify-content: flex-start; margin: 0 0 0.5rem; padding: 0; }
+.apps :global(.chd-theme) button { min-height: 2.75rem; letter-spacing: 0; text-transform: none; font-size: var(--t-small); }
+.apps :global(.reader) { width: auto; max-width: none; margin: 0; padding: 0; }
+.apps :global(.pj-proto) { margin: 0; }
+/* Docked, each app stands on the page itself; popped out, it keeps its window. */
+.apps :global(.pj-window:not(.is-pip):not(:fullscreen)) { border: 0; box-shadow: none; background: none; }
+.apps :global(.pj-window:not(.is-pip):not(:fullscreen) .pj-proto-inner) { padding: 0.75rem 6px 8px 0; background: none; }
+.apps :global(.pj-window:not(.is-pip):not(:fullscreen) .chd) { width: 100%; }
+.apps :global(.pj-window:not(.is-pip):not(:fullscreen) .chd.is-mac) { height: 760px; }
+.apps :global(.reader .pc-demo-bar) { flex-wrap: wrap; justify-content: flex-start; padding: 0; border: 0; background: none; }
+.apps :global(.reader .pc-demo-bar-label) { display: none; }
+.apps :global(.reader .pc-demo-bar-actions) :is(a, button) { min-height: 2.75rem; padding-inline: 0.7rem; font-size: var(--t-small); letter-spacing: 0; text-transform: none; }
+.apps :global(.chd-caption) { grid-column: 1 / -1; max-width: none; margin: 0; font-family: var(--np-label); font-style: normal; color: var(--np-muted); text-align: left; }
+
+.seat > div { margin-top: 0; }
+.seat span { white-space: nowrap; }
+.picture { display: block; width: 100%; height: auto; }
+.body { fill: var(--np-sheet); stroke: var(--np-ink); stroke-width: 2.5; stroke-linejoin: round; }
+.screen { fill: var(--np-paper); stroke: var(--np-ink); stroke-width: 1.5; }
+.gone { opacity: 0.35; }
+.name { font-family: var(--np-headline); font-size: 19px; font-weight: 900; fill: var(--np-ink); }
+.say, .bad { font-family: var(--np-label); font-size: 15px; font-weight: 700; fill: var(--np-ink); }
+.bad { fill: var(--c-worse); }
+.link, .cut, .wait, .cross { fill: none; stroke: var(--np-ink); stroke-width: 4; stroke-linecap: round; }
+.cut { stroke: var(--c-worse); stroke-dasharray: 3 11; }
+.wait { stroke-dasharray: 3 11; }
+.cross { stroke: var(--c-worse); stroke-width: 5; }
+.dot { fill: var(--np-ink); offset-distance: 100%; animation: send 1.5s ease-in-out 2 both; }
+@keyframes send { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+
+.icon { display: grid; grid-template-columns: 1fr 1.4fr; gap: 4rem; align-items: center; }
+.icon > img { display: block; width: 100%; max-width: 24rem; height: auto; margin-inline: auto; }
+.reasons { margin: 0; padding: 0; list-style: none; }
+.reasons li + li { margin-top: 1.75rem; }
+.reasons p { margin: 0.4rem 0 0; max-width: 54ch; text-wrap: pretty; }
+.reasons strong { display: block; font-family: var(--np-label); font-size: var(--t-small); }
+.listen { display: grid; grid-template-columns: 1.4fr 1fr; gap: 4rem; align-items: center; }
+.listen figure { margin: 0; }
+.listen img { display: block; width: 100%; height: auto; }
+.listen figcaption, .note { margin: 0.75rem 0 0; font-family: var(--np-label); font-size: var(--t-small); line-height: 1.5; color: var(--np-muted); }
+.list { display: grid; gap: 0.6rem; max-width: 68ch; margin: 0; padding: 0; list-style: none; }
+
+:global(html[data-edition='bw']) :is(.icon img, .listen img, .picture image) { filter: grayscale(1); }
+
+@media (max-width: 1019px) {
+	.icon, .listen { gap: 2.25rem; }
+	.apps :global(.chd-wrap) { grid-template-columns: minmax(0, 1fr); }
+	.apps :global(.chd-stage-android) { width: 100%; max-width: 25rem; }
+}
+@media (min-width: 720px) and (max-width: 1019px) { .seat > div { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 719px) {
+	/* The Mac window needs more width than a phone has. */
+	.apps :global(.chd-stage-mac) { display: none; }
+	.icon, .listen { grid-template-columns: minmax(0, 1fr); }
+	.icon > img { max-width: 13rem; margin-inline: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .dot { animation: none; } }

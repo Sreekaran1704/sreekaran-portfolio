@@ -1,0 +1,60 @@
+/* My journey as the paper's comic strip: one picture and a few words each. */
+.strip { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2.75rem 1.5rem; margin: 4rem 0 0; padding: 0; list-style: none; }
+.strip li { min-width: 0; }
+.wide { grid-column: span 7; }
+.narrow { grid-column: span 5; }
+.third { grid-column: span 4; }
+.art { height: 270px; border: 3px solid var(--np-ink); overflow: hidden; }
+.art svg { display: block; width: 100%; height: 100%; }
+.open { border-style: dashed; }
+.when { margin: 0.9rem 0 0; font-family: var(--np-label); font-size: var(--t-small); font-weight: 700; line-height: 1.4; color: var(--np-muted); }
+.strip h4, .next h4 { margin: 0.15rem 0 0.4rem; font-family: var(--np-headline); font-size: 1.625rem; font-weight: 900; line-height: 1.12; color: var(--np-ink); text-wrap: balance; }
+.text { margin: 0; max-width: 56ch; font-family: var(--np-body); font-size: var(--t-body); line-height: 1.6; color: var(--np-ink-soft); text-wrap: pretty; }
+.link { margin: 0.5rem 0 0; font-family: var(--np-label); font-size: var(--t-small); font-weight: 700; }
+.link a { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.35rem 0; color: var(--c-action); text-decoration: underline; text-underline-offset: 0.2em; }
+.next { display: grid; grid-template-columns: 7fr 5fr; align-items: center; gap: 1.5rem 2.5rem; margin-top: 3.25rem; }
+.next .when { margin-top: 0; }
+.next h4 { font-size: clamp(1.875rem, 3.4vw, 2.5rem); line-height: 1.06; }
+.next h4 em { font-weight: 400; font-style: italic; background: var(--np-marker); }
+.roles { display: grid; gap: 0.35rem; margin: 1rem 0 0; font-family: var(--np-label); font-size: var(--t-small); line-height: 1.5; }
+.roles div { display: grid; grid-template-columns: 6.25rem 1fr; }
+.roles dt { font-weight: 700; color: var(--np-ink); }
+.roles dd { margin: 0; color: var(--np-ink-soft); }
+.buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.3rem 0 0; }
+
+.ink { stroke: #1d1916; stroke-width: 2; }
+.chalk { fill: none; stroke: #f4f1e8; stroke-width: 2; stroke-linejoin: round; }
+.rec { fill: #f0c24a; }
+.route { fill: none; stroke: #1d1916; stroke-width: 2.5; stroke-dasharray: 3 9; stroke-linecap: round; }
+.band { fill: none; stroke: #1d1916; stroke-width: 8; stroke-linecap: round; }
+.dash { fill: none; stroke: var(--np-ink); stroke-width: 2.2; stroke-dasharray: 7 7; }
+:global(html[data-edition='bw']) .art svg { filter: grayscale(1) contrast(1.05); }
+
+@media (prefers-reduced-motion: no-preference) {
+	[data-play] :is(.zzz, .pop, .hop, .sag, .notes, .glide) { transform-box: fill-box; }
+	[data-play] .zzz { animation: drift 2.6s ease-in-out both; }
+	[data-play] .pop { animation: appear 0.01s 1.1s both; }
+	[data-play] .hop { transform-origin: 50% 100%; animation: hop 0.5s 0.4s ease-out 3; }
+	[data-play] .later { animation-delay: 0.62s; }
+	[data-play] .sag { transform-origin: 50% 100%; animation: sag 2.4s 0.5s cubic-bezier(0.5, 0, 0.3, 1) both; }
+	[data-play] .notes { animation: hop 0.6s 0.3s ease-in-out 4; }
+	[data-play] .glide { animation: glide 1.8s 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+}
+@keyframes drift { from { opacity: 0; transform: translate(-14px, 22px); } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes hop { 50% { transform: translateY(-7px); } }
+@keyframes sag { from { transform: translateY(-8px) scale(1.16) rotate(-3deg); } 45% { transform: scale(1.08) rotate(4deg); } }
+@keyframes glide { from { opacity: 0; transform: translate(120px, -20px) rotate(24deg); } }
+
+@media (max-width: 1019px) {
+	.wide, .narrow, .third { grid-column: span 6; }
+	.strip li:last-child { grid-column: 1 / -1; }
+	.next { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+}
+@media (max-width: 719px) {
+	.strip { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; margin-top: 3rem; }
+	.wide, .narrow, .third, .strip li:last-child { grid-column: auto; }
+	.art { height: 250px; }
+	.next { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 359px) { .art { height: 224px; } }

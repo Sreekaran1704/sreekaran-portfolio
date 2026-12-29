@@ -1,0 +1,115 @@
+<!doctype html>
+<!-- The drawing behind public/nameplate/*.svg. Open in a browser, save each file, and copy its
+     width and height into components/shared/Nameplate.jsx. The icon-s files make public/icon-*.png:
+     centre the S there halfway between the middle of its edges and the middle of its weight. In the text, 1 is the o of Portfolio
+     and 4 is its joined tf. -->
+<meta charset=utf-8><title>Nameplate drawing</title><body style="background:#e6dfd6;margin:20px"><script>
+(()=>{const NS='http://www.w3.org/2000/svg';let n=0;
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.append(e);return e};
+// THE PEN. Up-right strokes are hairlines, down strokes are full, and weight settles toward the foot of the letter.
+const PHI=-28*Math.PI/180;
+// Boxy: longer curve handles make each bowl fuller at its corners, with straighter sides.
+const square=(d,q)=>{const v=d.match(/-?\d+(\.\d+)?/g).map(Number);let x=v[0],y=v[1],o=`M ${x},${y}`;
+ for(let i=2;i<v.length;i+=6){let [a,b,c,e,X,Y]=v.slice(i,i+6);const turn=Math.abs(Math.atan2((a-x)*(Y-e)-(b-y)*(X-c),(a-x)*(X-c)+(b-y)*(Y-e)));const k=1+(q-1)*Math.min(1,turn/1.4);
+  o+=` C ${x+(a-x)*k},${y+(b-y)*k} ${X+(c-X)*k},${Y+(e-Y)*k} ${X},${Y}`;x=X;y=Y}return o};
+let Q=1,FLAT=0;
+function pen(s0,W=39,H=5){if(s0.raw)return s0.raw;const s=Q>1&&!s0.keep?{...s0,d:square(s0.d,Math.min(Q,s0.qm||9))}:s0;const p=el('path',{d:s.d}),L=p.getTotalLength(),N=Math.max(60,Math.round(L/2));let P=[];
+ for(let i=0;i<=N;i++){const l=L*i/N,q=p.getPointAtLength(l),r=p.getPointAtLength(Math.min(L,l+.6)),b=p.getPointAtLength(Math.max(0,l-.6));const dx=r.x-b.x,dy=r.y-b.y,m=Math.hypot(dx,dy)||1;
+  const f=Math.pow(Math.abs(Math.sin(Math.atan2(dy,dx)-PHI)),1.55),low=1+.16*Math.max(-1,Math.min(1,(q.y+50)/60));
+  P.push({x:q.x,y:q.y,nx:-dy/m,ny:dx/m,l,w:(H+(W*(s.k||1)-H)*f*low)})}
+ const S=(a)=>a*a*(3-2*a);
+ // even out the weight so it swells and thins like ink, never in steps
+ for(let k=0;k<16;k++){const w=P.map(o=>o.w);P.forEach((o,i)=>{const a=w.slice(Math.max(0,i-4),i+5);o.w=a.reduce((x,y)=>x+y)/a.length})}
+ const end=(kind,at)=>{const [k,v]=kind.split(':'),val=+v;for(const o of P){const d=at?L-o.l:o.l;
+   if(k==='thin'){const R=val||34;if(d<R)o.w=3+(o.w-3)*S(d/R)}
+   if(k==='drop'){const r=val||15,R=r*6.2,neck=10,u=d/R;if(d<R){const body=neck+(o.w-neck)*S(Math.max(0,(u-.3)/.7)),bead=2*r*S(Math.max(0,1-u/.62));o.w=Math.pow(Math.pow(body,3)+Math.pow(bead,3),1/3)}}}};
+
+ if(s.prof)for(const o of P){const t=o.l/L,f=s.prof;let i=0;while(i<f.length-2&&t>f[i+1][0])i++;const u=S(Math.min(1,Math.max(0,(t-f[i][0])/(f[i+1][0]-f[i][0]))));o.w=f[i][1]+(f[i+1][1]-f[i][1])*u}
+ else{end(s.a||'round',0);end(s.b||'round',1)}
+ if(window.INK)window.INK(P);
+ const keep=P.filter((_,i)=>i%8===0||i===P.length-1);const A=keep.map(o=>[o.x+o.nx*o.w/2,o.y+o.ny*o.w/2]),B=keep.map(o=>[o.x-o.nx*o.w/2,o.y-o.ny*o.w/2]).reverse();
+ const f=c=>c.map(v=>v.toFixed(1)).join(' '),a=P[0],z=P[P.length-1];
+ const run=p=>{let o=f(p[0]);for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],d=p[i+2]||c;o+=`C${f([b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6])} ${f([c[0]-(d[0]-b[0])/6,c[1]-(d[1]-b[1])/6])} ${f(c)}`}return o};
+ const cap=(o,L1,R1,sg,flat)=>{if(!flat)return `A${o.w/2} ${o.w/2} 0 0 0 ${f(R1)}`;const tx=o.ny*sg,ty=-o.nx*sg,e=o.w*.36,r=o.w*.17,ux=(R1[0]-L1[0])/o.w,uy=(R1[1]-L1[1])/o.w,p=(P0,t,u)=>f([P0[0]+tx*t+ux*u,P0[1]+ty*t+uy*u]);
+  return `L${p(L1,e-r,0)}Q${p(L1,e,0)} ${p(L1,e,r)}L${p(R1,e,-r)}Q${p(R1,e,0)} ${p(R1,e-r,0)}L${f(R1)}`};
+ const big=o=>FLAT&&o.w>20,isR=k=>!k||k==='round';
+ return `M${run(A)}${cap(z,A[A.length-1],B[0],1,big(z)&&isR(s.b)&&!s.prof)}L${run(B)}${cap(a,B[B.length-1],A[0],-1,big(a)&&isR(s.a))}Z`}
+const stem='M 2,-90 C 10,-101 25,-100 25,-78 C 24,-52 22,-28 25,-6';
+const G={
+S:{w:108,s:[{d:'M 188,-164 C 168,-140 134,-154 100,-165 C 52,-180 8,-160 8,-124 C 8,-96 34,-87 56,-77 C 84,-65 102,-54 102,-31 C 102,-4 78,12 46,10 C 14,8 -10,-14 -2,-46',a:'drop:12',b:'drop:13',k:1.14}]},
+r:{w:72,s:[{d:stem},{d:'M 24,-50 C 30,-82 48,-108 72,-92',a:'thin',b:'drop:12'}]},
+e:{w:92,s:[{d:'M 14,-40 C 46,-44 86,-58 84,-80 C 82,-96 66,-101 51,-100 C 22,-98 8,-74 8,-48 C 8,-18 28,1 53,1 C 74,1 90,-12 100,-34',a:'thin:8',b:'thin:60'}]},
+k:{w:96,s:[{d:'M -4,-146 C 2,-168 26,-170 26,-142 C 24,-96 22,-46 25,-6'},{d:'M 84,-80 C 84,-104 56,-104 42,-84 C 36,-74 30,-62 24,-52',a:'drop:12',b:'thin:20'},{d:'M 24,-50 C 46,-66 62,-52 70,-30 C 80,0 94,10 116,-8',a:'thin:18',b:'thin:50'}]},
+a:{w:98,s:[{d:'M 16,-72 C 16,-94 36,-102 54,-102 C 78,-102 85,-86 84,-62 C 83,-44 80,-28 85,-14 C 90,2 104,-2 114,-20',a:'drop:11.5',b:'thin:44'},{d:'M 84,-62 C 58,-62 8,-58 8,-26 C 8,-6 22,2 38,1 C 60,0 80,-20 83,-46',a:'thin:30',b:'thin:30'}]},
+n:{w:100,s:[{d:stem},{d:'M 24,-50 C 32,-82 50,-102 70,-101 C 90,-99 97,-80 97,-54 C 97,-24 92,8 58,30',a:'thin',b:'thin:64'}]},
+'é':{w:92,s:[{d:'M 14,-40 C 46,-44 86,-58 84,-80 C 82,-96 66,-101 51,-100 C 22,-98 8,-74 8,-48 C 8,-18 28,1 53,1 C 74,1 90,-12 100,-34',a:'thin:8',b:'thin:60'},{raw:'M 38,-122 Q 56,-134 66,-160 Q 80,-158 90,-148 Q 70,-126 38,-122 Z'}]},
+R:{w:122,s:[{d:'M 36,-152 C 32,-100 32,-50 36,-4',k:1.1},{qm:1.12,d:'M 4,-104 C -34,-126 -8,-168 54,-169 C 94,-170 112,-150 112,-125 C 112,-98 86,-82 46,-82',a:'drop:13',b:'thin:30',k:1.1},{d:'M 46,-84 C 84,-84 88,-40 103,-14 C 116,9 136,10 152,-10',a:'thin:48',b:'thin:56',k:1.1}]},
+d:{w:106,s:[{d:'M 104,-76 C 92,-88 70,-93 50,-92 C 22,-90 7,-68 7,-44 C 7,-16 26,1 52,1 C 84,1 101,-24 100,-58 C 98,-108 64,-150 14,-132',a:'thin:44',b:'drop:12'}]},
+y:{w:96,s:[{d:'M 0,-90 C 10,-102 26,-96 26,-74 C 25,-36 30,-2 56,0 C 78,1 90,-22 94,-52',b:'thin:36'},{qm:1.12,d:'M 94,-94 C 96,-56 108,-8 82,28 C 50,72 -30,100 -92,92 C -140,86 -166,58 -160,26',prof:[[0,37],[.2,40],[.36,24],[.62,27],[.84,12],[.92,11],[1,25]]}]},
+P:{pre:16,w:112,s:[{d:'M 36,-152 C 32,-100 32,-50 36,-4',k:1.1},{qm:1.12,d:'M 4,-104 C -34,-126 -8,-168 54,-169 C 96,-170 116,-148 116,-118 C 116,-84 90,-64 42,-68',a:'drop:13',b:'thin:30',k:1.1}]},
+o:{w:98,s:[{d:'M 52,-100 C 26,-100 8,-78 8,-48 C 8,-18 26,1 50,1 C 78,1 92,-22 92,-52 C 92,-80 78,-100 52,-100 C 26,-100 8,-78 8,-48'}]},
+t:{w:78,s:[{d:'M 28,-134 C 25,-100 22,-60 25,-26 C 27,2 50,8 76,-16',b:'thin:46'},{d:'M -10,-84 C 8,-100 34,-92 68,-98',prof:[[0,12],[.35,19],[.75,15],[1,8]]}]},
+f:{w:62,s:[{d:'M 88,-138 C 78,-172 28,-172 26,-126 C 24,-84 23,-46 26,-6',a:'drop:12'},{d:'M -10,-84 C 8,-100 34,-92 64,-98',prof:[[0,12],[.35,19],[.75,15],[1,8]]}]},
+l:{w:46,s:[{d:'M -4,-146 C 2,-168 26,-170 26,-142 C 24,-96 20,-50 25,-20 C 28,4 44,4 56,-14',b:'thin:44'}]},
+i:{w:42,s:[{d:'M 2,-90 C 10,-101 25,-100 25,-78 C 24,-52 20,-38 25,-18 C 29,4 44,2 54,-14',b:'thin:40'},{raw:'M 20,-157 Q 32,-146 48,-143 Q 42,-131 39,-114 Q 27,-124 10,-128 Q 17,-141 20,-157 Z'}]},
+s:{w:78,s:[{d:'M 74,-82 C 66,-99 50,-102 38,-101 C 18,-99 8,-88 8,-74 C 8,-56 28,-52 44,-46 C 62,-40 72,-32 72,-20 C 72,-4 56,3 38,2 C 14,1 0,-10 2,-30',a:'drop:11',b:'drop:11.5'}]},
+u:{w:98,s:[{d:'M 0,-90 C 10,-102 26,-96 26,-74 C 25,-36 28,-2 52,0 C 74,1 86,-22 88,-52',b:'thin:36'},{d:'M 88,-96 C 86,-60 84,-36 87,-18 C 90,4 104,2 114,-14',b:'thin:40'}]},
+m:{w:160,s:[{d:stem},{d:'M 24,-50 C 32,-82 48,-102 64,-101 C 82,-99 88,-80 88,-56 C 88,-36 88,-20 89,-6',a:'thin'},{d:'M 88,-50 C 96,-82 112,-102 130,-101 C 150,-99 156,-80 156,-54 C 156,-24 151,8 118,30',a:'thin',b:'thin:64'}]},
+// "Portfolio" as one drawing. 1 = o, 2 = the joined tf with its shared bar and small cup, 3 = the closing o.
+'1':{w:98,s:[{qm:1.2,d:'M 54,-101 C 26,-101 8,-76 7,-46 C 6,-16 26,1 50,1 C 78,1 93,-24 93,-54 C 93,-82 78,-101 54,-101 C 26,-101 8,-76 7,-46'}]},
+'4':{pre:26,w:134,s:[{d:'M 32,-136 C 26,-100 22,-60 25,-26 C 27,2 50,8 76,-16',b:'thin:46'},
+ {qm:1.12,d:'M 180,-140 C 176,-166 122,-172 120,-128 C 118,-88 118,-40 118,0 C 117,30 104,48 72,58',a:'drop',prof:[[0,23],[.09,15],[.2,24],[.33,38],[.74,38],[.88,24],[1,4]]},
+ {keep:1,d:'M -14,-82 C 10,-100 50,-88 90,-91 C 116,-93 134,-98 154,-90',prof:[[0,18],[.13,13],[.4,18],[.72,16],[1,5]]}]},
+};
+// EVERY LETTER FROM A TELUGU ONE, by sound: S శ, r ర, e ఎ, k క, a అ, n న, R ర, d డ, y య, P ప, t ట, f ఫ, l ల.
+// i wears the vowel sign ి in place of a dot, and o is the ring of the sunna (ం). These are the ones redrawn for it.
+Object.assign(G,{
+r:{w:78,s:[{keep:1,d:'M 25,-82 C 24,-56 22,-30 25,-6'},{keep:1,d:'M -4,-112 C 6,-102 14,-92 25,-78',prof:[[0,21],[1,27]]},{keep:1,d:'M 25,-76 C 38,-96 56,-108 82,-114',prof:[[0,22],[.5,22],[1,28]]}]},
+e:{w:98,s:[{d:'M 14,-40 C 46,-44 84,-60 83,-81 C 82,-97 66,-101 51,-100 C 22,-98 8,-74 8,-48 C 8,-18 28,1 52,1 C 74,1 90,-12 94,-42',a:'thin:8',b:'drop:7.5'}]},
+k:{w:98,s:[{d:'M -4,-146 C 2,-168 26,-170 26,-142 C 24,-96 22,-46 25,-6'},{keep:1,d:'M 98,-116 C 72,-102 46,-82 24,-50',prof:[[0,28],[.5,22],[1,10]]},{d:'M 24,-50 C 46,-66 62,-52 70,-30 C 80,0 94,10 116,-8',a:'thin:18',b:'thin:50'}]},
+a:{w:98,s:[{d:'M 38,-74 C 24,-70 12,-80 18,-92 C 24,-102 42,-103 56,-102 C 78,-102 85,-86 84,-62 C 83,-44 80,-28 85,-14 C 90,2 104,-2 114,-20',a:'drop:9.5',b:'thin:44'},{d:'M 84,-62 C 58,-62 8,-58 8,-26 C 8,-6 22,2 38,1 C 60,0 80,-20 83,-46',a:'thin:30',b:'thin:30'}]},
+P:{pre:16,w:112,s:[{d:'M 36,-152 C 32,-100 32,-50 36,-4',k:1.1},{qm:1.12,d:'M 4,-104 C -34,-126 -8,-168 54,-169 C 96,-170 116,-148 116,-118 C 116,-86 96,-66 72,-68 C 54,-70 52,-92 70,-96',a:'drop:13',b:'drop:8.5',k:1.1}]},
+'4':{pre:26,w:134,s:[{d:'M 32,-136 C 26,-100 22,-60 25,-26 C 27,4 60,10 74,-12 C 80,-22 80,-34 76,-46',b:'drop:7.5'},
+ {qm:1.12,d:'M 180,-140 C 176,-166 122,-172 120,-128 C 118,-88 118,-40 118,-4 C 118,18 117,34 116,54',a:'drop',prof:[[0,23],[.09,15],[.2,24],[.33,38],[.66,38],[.78,24],[.85,8],[.89,9],[.96,27],[1,25]]},
+ {keep:1,d:'M -14,-82 C 10,-100 50,-88 90,-91 C 116,-93 134,-98 154,-90',prof:[[0,18],[.13,13],[.4,18],[.72,16],[1,5]]}]},
+l:{w:70,s:[{d:'M -4,-146 C 2,-168 26,-170 26,-142 C 24,-96 20,-50 25,-22 C 28,6 56,8 64,-16 C 68,-28 66,-40 62,-50',b:'drop:7.5'}]},
+i:{w:46,s:[{d:'M 2,-90 C 10,-101 25,-100 25,-78 C 24,-52 20,-38 25,-18 C 29,4 44,2 54,-14',b:'thin:40'},{keep:1,d:'M 0,-122 C 26,-116 52,-126 52,-146 C 52,-164 24,-166 23,-148 C 23,-136 38,-132 58,-140',prof:[[0,5],[.25,13],[.55,15],[.8,11],[1,4]]}]},
+});
+G['é'].s[0]=G.e.s[0];G['é'].w=G.e.w;
+// $ is the S for icons only: the masthead's S with its flick cut short, because alone in a square the full flick pulls it off balance.
+G.$={w:108,s:[{d:'M 128,-166 C 120,-151 106,-156 90,-164 C 52,-180 8,-160 8,-124 C 8,-96 34,-87 56,-77 C 84,-65 102,-54 102,-31 C 102,-4 78,12 46,10 C 14,8 -10,-14 -2,-46',a:'drop:12',b:'drop:13',k:1.14}]};
+window.line=(text,o={})=>{Q=o.q||1;FLAT=o.flat||0;let x=0,out='';for(const c of text){if(c===' '){x+=56;continue}const l=G[c];x+=l.pre||0;out+=`<path transform="translate(${x} 0)" d="${l.s.map(k=>pen(k,o.W,k.H||o.H).replace(/ -/g,'-')).join('')}"/>`;x+=l.w+22}return {out,w:x-22}};
+window.own=(host,text,o={})=>{Q=o.q||1;FLAT=o.flat||0;const id='o'+n++,s=el('svg',{style:'display:block;width:100%'},host),D=el('defs',{},s),g=el('g',{id},D);let x=24;const at=[];
+ for(const c of text){if(c===' '){x+=o.space||56;continue}const l=G[c];x+=l.pre||0;const q=el('g',{transform:`translate(${x} 0)`},g);l.s.forEach(k=>el('path',{d:pen(k,o.W,k.H||o.H)},q));at.push([c,x]);x+=l.w+(o.gap??22)}
+ (o.extra||[]).forEach(e=>{const base=at.filter(a=>a[0]===e.c)[e.i||0][1];el('path',{d:pen(e,o.W,o.H),transform:`translate(${base} 0)`},g)});
+ s.setAttribute('viewBox',`0 ${o.top||-190} ${x+14} ${o.h||270}`);
+ const I='currentColor',P='var(--np-paper,#e6dfd6)',u=a=>el('use',{href:'#'+id,...a},s);
+ if(o.hair){u({x:8,y:8,fill:I});u({x:5.6,y:5.6,fill:P,stroke:P,'stroke-width':1})}u({fill:I});return s};
+})();
+
+// ENGRAVING. Each capital carries one fine line, down its main stroke only, and the cup under Reddy carries one along its sweep.
+{const f=v=>v.map(x=>x.toFixed(1)).join(' '),curve=p=>{let o='';for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],d=p[i+2]||c;o+=`C${f([b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6])} ${f([c[0]-(d[0]-b[0])/6,c[1]-(d[1]-b[1])/6])} ${f(c)}`}return o};
+const engrave=(P,{min=26,w=6.5,pad=13,least=30,taper=34})=>{const L=P[P.length-1].l;let out='',run=[];const flush=()=>{if(run.length>2){const a=run[0].l,z=run[run.length-1].l;if(z-a>least){const T=Math.min(taper,(z-a)/2),S=u=>Math.sin(Math.max(0,Math.min(1,u))*Math.PI/2);
+  const q=run.filter((_,i)=>i%3===0||i===run.length-1).map(o=>({...o,t:Math.max(.25,w/2*Math.min(S((o.l-a)/T),S((z-o.l)/T)))}));const A=q.map(o=>[o.x+o.nx*o.t,o.y+o.ny*o.t]),B=q.map(o=>[o.x-o.nx*o.t,o.y-o.ny*o.t]).reverse();out+=`M${f(A[0])}${curve(A)}L${f(B[0])}${curve(B)}Z`}}run=[]};
+ for(const o of P){if(o.w>=min&&o.l>pad&&L-o.l>pad)run.push(o);else flush()}flush();return out};
+// k makes the line bolder, for drawings that will be seen small.
+window.cuts=(text,o,k=1)=>{const at=[...line(text,o).out.matchAll(/translate\(([-\d.]+) 0\)/g)].map(m=>m[1]);const out=[...text].filter(c=>c!==' ').map((c,i)=>{if(!'SRPy$'.includes(c))return '';let r='',n=0;
+  window.INK=P=>{n++;if(c!=='y'){if(n===1)r+=engrave(P,{w:(c==='S'?6.5:6)*k,taper:60/k})}else if(n===2){const A=P[P.length-1].l,Q=P.filter(p=>p.l>A*.4&&p.l<A*.86),b=Q[0].l;r+=engrave(Q.map(p=>({...p,w:40,l:p.l-b})),{w:5*k,pad:0,taper:110/k})}};
+  line(c,o);window.INK=null;return `<path transform="translate(${at[i]} 0)" d="${r}"/>`}).join('');return out};}
+</script><script>
+const INK='#161412',o={q:1.35,flat:1};
+const box=(m)=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.innerHTML=m;document.body.append(s);const b=s.getBBox();s.remove();return b};
+// hair is the shadow line: [how far it falls, where the gap before it ends].
+const make=(m,hair,cut)=>{const b=box(m),p=2,x=Math.floor(b.x-p),y=Math.floor(b.y-p),w=Math.ceil(b.width+2*p+(hair?hair[0]:0)),h=Math.ceil(b.height+2*p+(hair?hair[0]:0));
+ const head=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${x} ${y} ${w} ${h}" fill="${INK}">`;
+ const area=`x="${x}" y="${y}" width="${w}" height="${h}"`,paper=`<rect ${area} fill="#fff"/>`;
+ if(!hair)return `${head}<defs><mask id="e" maskUnits="userSpaceOnUse" ${area}>${paper}<g fill="#000">${cut}</g></mask></defs><g mask="url(#e)">${m}</g></svg>`;
+ return `${head}<defs><g id="n">${m}</g><mask id="m" maskUnits="userSpaceOnUse" ${area}>${paper}<use href="#n" x="${hair[1]}" y="${hair[1]}" fill="#000" stroke="#000"/></mask><mask id="e" maskUnits="userSpaceOnUse" ${area}>${paper}<g fill="#000">${cut}</g></mask></defs><g mask="url(#e)"><g mask="url(#m)"><use href="#n" x="${hair[0]}" y="${hair[0]}"/></g><use href="#n"/></g></svg>`};
+const full=line('Sreekaran Reddy Por41li1',o).out,name=line('Sreekaran Reddy',o).out,res=line('Sreekaran Résumé',o).out;
+// Small sizes get their own drawing: no shadow line, and the engraved line cut bolder so it
+// still shows on a phone, in the footer and in the bar that follows the reader.
+const T='Sreekaran Reddy Por41li1',R='Sreekaran Résumé',S=line('$',o).out,big=[8,5.6];
+const files={'portfolio.svg':make(full,big,cuts(T,o)),'portfolio-small.svg':make(full,0,cuts(T,o,1.65)),'name-small.svg':make(name,0,cuts('Sreekaran Reddy',o,1.75)),
+ 'resume.svg':make(res,big,cuts(R,o)),'resume-small.svg':make(res,0,cuts(R,o,1.3)),'icon-s.svg':make(S,0,cuts('$',o,1.4)),'icon-s-tab.svg':make(S,0,cuts('$',o,2))};
+(async()=>{for(const k in files){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([files[k]],{type:'image/svg+xml'}));a.download=k;a.textContent='Save '+k;document.body.append(a);const i=new Image();i.src='data:image/svg+xml,'+encodeURIComponent(files[k]);i.style.cssText='display:block;width:'+(/small|icon/.test(k)?300:1100)+'px;margin-bottom:12px';document.body.append(i)}document.title='done'})();
+</script>

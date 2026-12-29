@@ -129,7 +129,7 @@ const darkColors = {
 
 const GILT = "'Cormorant Garamond', Georgia, serif";
 const PRINT = "'IM Fell English', Georgia, serif";
-const HAND = "'Caveat', 'Comic Neue', cursive";
+const HAND = "'Caveat', cursive";
 const serif = (size, line, family, italic = false, weight = 600, letterSpacing = 0) => ({
 	fontFamily: family,
 	fontSize: size,

@@ -1,31 +1,24 @@
 import { useEffect, useRef } from 'react';
 import Image from 'next/image';
+import Nameplate from '../shared/Nameplate';
 import { playDeliveryIntro } from './deliveryIntroScene';
 
-// Set by the script in _document before first paint, so a first-time reader
-// sees the paper street, never a flash of the page underneath. That script
-// only sets it on the home page, without a #section, on a first visit, and
-// not for readers who prefer reduced motion.
-export const INTRO_KEY = 'np-intro-seen';
+// The paperboy delivers the front page. It used to play before a first visit;
+// now it plays only when a reader asks (see AppFooter), so nothing stands
+// between a visitor and the work.
 const INTRO_ATTR = 'data-intro';
 
 // React's strict mode mounts twice in development; only a real unmount ends it.
 let mounted = 0;
 
-function DeliveryIntro() {
+function DeliveryIntro({ onEnd }) {
 	const rootRef = useRef(null);
 	const dateRef = useRef(null);
 
 	useEffect(() => {
 		const html = document.documentElement;
-		if (html.getAttribute(INTRO_ATTR) !== 'play') return undefined;
-
+		html.setAttribute(INTRO_ATTR, 'play');
 		mounted += 1;
-		try {
-			window.localStorage.setItem(INTRO_KEY, '1');
-		} catch (err) {
-			// Storage can be blocked; it then plays on each visit.
-		}
 		// Today's date, filled in on the reader's machine (never server-rendered).
 		dateRef.current.textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
 		window.scrollTo(0, 0);
@@ -35,7 +28,10 @@ function DeliveryIntro() {
 			html.removeAttribute(INTRO_ATTR);
 			html.style.overflow = '';
 		};
-		const stop = playDeliveryIntro(rootRef.current, end);
+		const stop = playDeliveryIntro(rootRef.current, () => {
+			end();
+			onEnd();
+		});
 
 		return () => {
 			mounted -= 1;
@@ -44,7 +40,7 @@ function DeliveryIntro() {
 				if (mounted === 0) end();
 			}, 0);
 		};
-	}, []);
+	}, [onEnd]);
 
 	return (
 		<div ref={rootRef} className="np-intro">
@@ -58,7 +54,7 @@ function DeliveryIntro() {
 							<span><b>Late Edition</b><span className="np-intro-vol"> · Vol. I, No. 1</span></span>
 							<span ref={dateRef} />
 						</div>
-						<div className="np-intro-plate">The Sreekaran Reddy Portfolio</div>
+						<div className="np-intro-plate"><Nameplate alt="" /></div>
 						<div className="np-intro-fade">
 							<div className="np-intro-rainbow" />
 							<div className="np-intro-dateline">
@@ -81,7 +77,7 @@ function DeliveryIntro() {
 											height={2503}
 											sizes="(max-width: 700px) 90vw, 420px"
 										/>
-										<figcaption>Every dataset has a story it isn&rsquo;t telling yet.</figcaption>
+										<figcaption>When a number looks too good, I get curious.</figcaption>
 									</figure>
 								</div>
 								<div className="np-intro-col" />

@@ -1,0 +1,84 @@
+/* Two jobs lead, each with one result and one picture; the third is a short
+   row. Size does the ranking and thick rules do the parting, so nothing needs
+   a box. Small gaps inside a thought, wide ones between thoughts. */
+
+.jobs { margin: 0; padding: 0; list-style: none; }
+.job, .brief { padding-top: 1.75rem; border-top: 3px solid var(--np-ink); }
+.job + li { margin-top: 5rem; }
+
+.top { display: grid; grid-template-columns: 1.1fr 1fr; column-gap: 5rem; align-items: center; }
+.job h3, .brief h3 { margin: 0; font-family: var(--np-headline); font-size: 1.5rem; font-weight: 900; line-height: 1.15; color: var(--np-ink); text-wrap: balance; }
+.job h3 span, .brief h3 span { white-space: nowrap; }
+.when { margin: 0.45rem 0 0; font-family: var(--np-label); font-size: var(--t-small); line-height: 1.5; color: var(--np-muted); }
+.when strong { font-weight: 700; color: var(--np-ink); }
+.top .when strong { margin-right: 0.6em; }
+.finding { margin: 1.75rem 0 0; font-family: var(--np-headline); font-size: clamp(2rem, 3.7vw, 3.125rem); font-weight: 900; line-height: 1.07; letter-spacing: -0.015em; color: var(--np-ink); text-wrap: balance; }
+.finding em { font-weight: 400; font-style: italic; background: var(--np-marker); white-space: nowrap; }
+.line { margin: 1.1rem 0 0; max-width: 56ch; font-family: var(--np-body); font-size: 1.0625rem; line-height: 1.6; color: var(--np-ink-soft); text-wrap: pretty; }
+.top figure { margin: 0; }
+.top figcaption { margin-bottom: 1.25rem; font-family: var(--np-headline); font-size: 1.25rem; font-weight: 900; line-height: 1.2; color: var(--np-ink); }
+
+.proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 3.25rem; margin: 3rem 0 0; }
+.proof div { position: relative; display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.proof div + div::before { content: ''; position: absolute; inset: 0 auto 0 -1.625rem; border-left: 1px solid var(--np-hairline); }
+.proof dd { margin: 0; font-family: var(--np-headline); font-size: 2.25rem; font-weight: 900; line-height: 1.1; color: var(--np-ink); white-space: nowrap; }
+.proof dt { margin-top: 0.4rem; max-width: 32ch; font-family: var(--np-body); font-size: var(--t-body); line-height: 1.5; color: var(--np-ink-soft); text-wrap: pretty; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; }
+
+/* ---------- Opened: one case, a step at a time ---------- */
+
+.case { display: grid; grid-template-columns: 1fr 1fr; column-gap: 5rem; align-items: center; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--np-ink); animation: open 0.35s ease-out; }
+.case h4 { grid-column: 1 / -1; margin: 0 0 1.75rem; font-family: var(--np-headline); font-size: 1.5rem; font-weight: 900; line-height: 1.15; color: var(--np-ink); }
+.shots, .steps { display: grid; }
+.shots > div { grid-area: 1 / 1; display: grid; align-items: center; justify-items: center; min-width: 0; visibility: hidden; opacity: 0; }
+.steps > div { grid-area: 1 / 1; visibility: hidden; }
+.shots > .up, .steps > .up { visibility: visible; opacity: 1; }
+.shots :global(.cs-panel) { max-width: 18.5rem; transform: none; }
+.shots :global(.cs-panel svg) { box-shadow: none; }
+.shots :global(.cs-caption) { display: none; }
+.steps h5 { margin: 0; font-family: var(--np-headline); font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 900; line-height: 1.12; color: var(--np-ink); text-wrap: balance; }
+.steps p { margin: 0.8rem 0 0; max-width: 46ch; font-family: var(--np-body); font-size: 1.0625rem; line-height: 1.6; color: var(--np-ink-soft); text-wrap: pretty; }
+.turn { display: flex; align-items: center; gap: 1rem; margin-top: 1.5rem; }
+.turn span { min-width: 3.5em; font-family: var(--np-label); font-size: var(--t-small); font-variant-numeric: tabular-nums; text-align: center; color: var(--np-ink); }
+.note { margin: 1.25rem 0 0; max-width: 52ch; font-family: var(--np-label); font-size: var(--t-small); line-height: 1.5; color: var(--np-muted); }
+
+.more { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem 5rem; margin: 2.5rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--np-ink); animation: open 0.35s ease-out; }
+.more dt { font-family: var(--np-headline); font-size: 1.25rem; font-weight: 900; line-height: 1.2; color: var(--np-ink); }
+.more dd { margin: 0.3rem 0 0; max-width: 52ch; font-family: var(--np-body); font-size: var(--t-body); line-height: 1.6; color: var(--np-ink-soft); text-wrap: pretty; }
+@keyframes open { from { opacity: 0; transform: translateY(-6px); } }
+
+.brief { display: grid; grid-template-columns: 1.1fr 1fr; column-gap: 5rem; }
+.brief .when { margin-top: 0; }
+.brief .line { margin-top: 0.5rem; font-size: var(--t-body); }
+
+:global(html[data-edition='bw']) .shots :global(.cs-panel) { filter: grayscale(1); }
+
+@media (max-width: 1019px) {
+	.top, .case, .brief { column-gap: 2.5rem; }
+	.more { column-gap: 2.5rem; }
+	.proof { column-gap: 2.25rem; }
+	.proof div + div::before { left: -1.125rem; }
+}
+
+@media (max-width: 719px) {
+	.job + li { margin-top: 3.25rem; }
+	.job, .brief { padding-top: 1.25rem; }
+	.top, .brief, .case, .more { grid-template-columns: minmax(0, 1fr); }
+	.job h3 span, .brief h3 span { white-space: normal; }
+	.top .when strong { display: block; }
+	.finding { margin-top: 1.25rem; }
+	.line, .steps p { font-size: var(--t-body); }
+	.top figure { margin-top: 2rem; }
+	/* On a phone each result is a line: figure on the left, words on the right. */
+	.proof { grid-template-columns: minmax(0, 1fr); margin-top: 2rem; }
+	.proof div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); align-items: baseline; padding: 0.9rem 0; border-top: 1px solid var(--np-hairline); }
+	.proof div + div::before { display: none; }
+	.proof dd { grid-area: 1 / 1; font-size: 1.75rem; }
+	.proof dt { grid-area: 1 / 2; margin: 0; }
+	.actions { margin-top: 1rem; }
+	.telling { margin-top: 1.5rem; }
+	.shots :global(.cs-panel) { max-width: 15rem; }
+	.turn { justify-content: space-between; }
+	.brief .when { margin-top: 0.45rem; }
+}
+@media (prefers-reduced-motion: reduce) { .case, .more { animation: none; } }

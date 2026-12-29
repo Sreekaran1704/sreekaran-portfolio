@@ -3,14 +3,14 @@ import { useRouter } from 'next/router';
 
 // Link previews (LinkedIn, WhatsApp, iMessage, X…) need absolute URLs.
 const SITE_URL = 'https://sreekaran-portfolio.vercel.app';
-const SITE_NAME = 'The Sreekaran Reddy Portfolio';
+const SITE_NAME = 'Sreekaran Reddy Portfolio';
 
 const DEFAULTS = {
 	title: 'Sreekaran Reddy',
 	keywords: 'data analyst, data scientist, SQL, Python, Tableau, causal inference, forecasting, machine learning, portfolio',
-	description: 'Sreekaran Reddy, Data Analyst and Data Scientist. Explore SQL, Python, and Tableau work, plus case studies in causal inference, forecasting, and machine learning.',
+	description: 'I’m Sreekaran Reddy, a data analyst and data scientist who also designs. See the app I built to write to your future self, and what 33 months of flights say about Southwest’s assigned seats.',
 	image: '/og-image.png',
-	imageAlt: 'The Sreekaran Reddy Portfolio: Data Analyst & Data Scientist, set as a newspaper front page.',
+	imageAlt: 'Sreekaran Reddy Portfolio: Data Analyst & Data Scientist, set as a newspaper front page.',
 };
 
 // The layout renders this with the defaults and each page renders it again
@@ -52,8 +52,8 @@ function PagesMetaHead({
 			<meta key="twitter:image" name="twitter:image" content={imageUrl} />
 			<meta key="twitter:image:alt" name="twitter:image:alt" content={imageAlt} />
 
-			<link key="icon" rel="icon" href="/icon-32.png" type="image/png" sizes="32x32" />
-			<link key="apple-touch-icon" rel="apple-touch-icon" href="/apple-touch-icon.png" />
+			<link key="icon" rel="icon" href="/icon-32.png?v=8" type="image/png" sizes="32x32" />
+			<link key="apple-touch-icon" rel="apple-touch-icon" href="/apple-touch-icon.png?v=8" />
 			<link key="manifest" rel="manifest" href="/site.webmanifest" />
 			<meta key="theme-color" name="theme-color" content="#e6dfd6" />
 		</Head>

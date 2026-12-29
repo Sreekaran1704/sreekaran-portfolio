@@ -111,8 +111,8 @@ export default function SouthwestChart() {
 						</g>
 					))}
 
-					{PERIODS.map((period) => (
-						<line key={period.label} className="sw-average" x1={x(period.from)} x2={x(period.to)} y1={y(average(period))} y2={y(average(period))} />
+					{PERIODS.map((period, i) => (
+						<line key={period.label} className={`sw-average is-${i}`} x1={x(period.from)} x2={x(period.to)} y1={y(average(period))} y2={y(average(period))} />
 					))}
 
 					<polyline className="sw-line" points={months.map((item, index) => `${x(index)},${y(item[metric])}`).join(' ')} />

@@ -12,9 +12,11 @@
 .sw-zero { stroke: var(--np-ink); stroke-opacity: 0.55; }
 .sw-event { stroke: var(--np-ink); stroke-dasharray: 4 4; }
 .sw-cursor { stroke: var(--np-ink); stroke-opacity: 0.4; }
-.sw-line { fill: none; stroke: var(--c-front); stroke-opacity: 0.6; stroke-width: 2; stroke-linejoin: round; }
-.sw-average { stroke: var(--c-front); stroke-width: 5; stroke-linecap: round; }
-.sw-dot { fill: var(--c-front); stroke: var(--np-sheet); stroke-width: 2; }
+.sw-line { fill: none; stroke: var(--np-ink-soft); stroke-opacity: 0.6; stroke-width: 2; stroke-linejoin: round; }
+.sw-average { stroke: var(--d-compare); stroke-width: 5; stroke-linecap: round; }
+/* Gray to compare with, one strong color for assigned seats. */
+.sw-average.is-2 { stroke: var(--c-worse); }
+.sw-dot { fill: var(--np-ink); stroke: var(--np-sheet); stroke-width: 2; }
 .sw-data { margin-top: 0.8rem; }
 .sw-data summary { cursor: pointer; font-weight: 700; }
 

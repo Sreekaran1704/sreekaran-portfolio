@@ -20,10 +20,13 @@ function LoanForecastingTechnical() {
 				</Link>
 
 				<nav className="fh-version-switch mt-6" aria-label="Versions of this write-up">
-					<span className="fh-version-switch-label">Two ways to read this</span>
+					<span className="fh-version-switch-label">Three ways to read this</span>
 					<span className="fh-version-switch-options">
 						<Link href="/projects/loan-default-forecasting" className="fh-version-pill">
 							The story
+						</Link>
+						<Link href="/projects/loan-default-forecasting/desk-story" className="fh-version-pill">
+							The bank desk
 						</Link>
 						<span className="fh-version-pill fh-version-pill-current" aria-current="page">
 							Technical
@@ -318,42 +321,42 @@ function LoanForecastingTechnical() {
 							<rect x="320" y="22" width="12" height="12" className="fh-bar-treatment" />
 							<text x="338" y="32" className="fh-chart-group-label">LightGBM</text>
 							<rect x="82.0" y="298.2" width="24" height="41.8" className="fh-bar-good" />
-							<text x="94.0" y="292.2" className="fh-chart-value" textAnchor="middle">0.269</text>
+							<text x="94.0" y="292.2" className="fh-chart-value" textAnchor="middle">0.27</text>
 							<rect x="112.0" y="246.5" width="24" height="93.5" className="fh-bar-control" />
-							<text x="124.0" y="240.5" className="fh-chart-value" textAnchor="middle">0.601</text>
+							<text x="124.0" y="240.5" className="fh-chart-value" textAnchor="middle">0.60</text>
 							<rect x="142.0" y="260.7" width="24" height="79.3" className="fh-bar-treatment" />
-							<text x="154.0" y="254.7" className="fh-chart-value" textAnchor="middle">0.510</text>
+							<text x="154.0" y="254.7" className="fh-chart-value" textAnchor="middle">0.51</text>
 							<text x="124.0" y="362" className="fh-chart-tick" textAnchor="middle">All Loans</text>
 							<rect x="210.0" y="289.4" width="24" height="50.6" className="fh-bar-good" />
-							<text x="222.0" y="283.4" className="fh-chart-value" textAnchor="middle">0.325</text>
+							<text x="222.0" y="283.4" className="fh-chart-value" textAnchor="middle">0.33</text>
 							<rect x="240.0" y="220.2" width="24" height="119.8" className="fh-bar-control" />
-							<text x="252.0" y="214.2" className="fh-chart-value" textAnchor="middle">0.770</text>
+							<text x="252.0" y="214.2" className="fh-chart-value" textAnchor="middle">0.77</text>
 							<rect x="270.0" y="210.4" width="24" height="129.6" className="fh-bar-treatment" />
-							<text x="282.0" y="204.4" className="fh-chart-value" textAnchor="middle">0.833</text>
+							<text x="282.0" y="204.4" className="fh-chart-value" textAnchor="middle">0.83</text>
 							<text x="252.0" y="362" className="fh-chart-tick" textAnchor="middle">Credit Card</text>
 							<rect x="338.0" y="303.3" width="24" height="36.7" className="fh-bar-good" />
-							<text x="350.0" y="297.3" className="fh-chart-value" textAnchor="middle">0.236</text>
+							<text x="350.0" y="297.3" className="fh-chart-value" textAnchor="middle">0.24</text>
 							<rect x="368.0" y="237.3" width="24" height="102.7" className="fh-bar-control" />
-							<text x="380.0" y="231.3" className="fh-chart-value" textAnchor="middle">0.660</text>
+							<text x="380.0" y="231.3" className="fh-chart-value" textAnchor="middle">0.66</text>
 							<rect x="398.0" y="240.0" width="24" height="100.0" className="fh-bar-treatment" />
-							<text x="410.0" y="234.0" className="fh-chart-value" textAnchor="middle">0.643</text>
+							<text x="410.0" y="234.0" className="fh-chart-value" textAnchor="middle">0.64</text>
 							<text x="380.0" y="362" className="fh-chart-tick" textAnchor="middle">Business</text>
 							<rect x="466.0" y="285.9" width="24" height="54.1" className="fh-bar-good" />
-							<text x="478.0" y="279.9" className="fh-chart-value" textAnchor="middle">0.348</text>
+							<text x="478.0" y="279.9" className="fh-chart-value" textAnchor="middle">0.35</text>
 							<rect x="496.0" y="81.3" width="24" height="258.7" className="fh-bar-control" />
-							<text x="508.0" y="75.3" className="fh-chart-value" textAnchor="middle">1.663</text>
+							<text x="508.0" y="75.3" className="fh-chart-value" textAnchor="middle">1.66</text>
 							<rect x="526.0" y="108.2" width="24" height="231.8" className="fh-bar-treatment" />
-							<text x="538.0" y="102.2" className="fh-chart-value" textAnchor="middle">1.490</text>
+							<text x="538.0" y="102.2" className="fh-chart-value" textAnchor="middle">1.49</text>
 							<text x="508.0" y="362" className="fh-chart-tick" textAnchor="middle">Mortgage</text>
 							<rect x="594.0" y="319.0" width="24" height="21.0" className="fh-bar-good" />
-							<text x="606.0" y="313.0" className="fh-chart-value" textAnchor="middle">0.135</text>
+							<text x="606.0" y="313.0" className="fh-chart-value" textAnchor="middle">0.14</text>
 							<rect x="624.0" y="256.5" width="24" height="83.5" className="fh-bar-control" />
-							<text x="636.0" y="250.5" className="fh-chart-value" textAnchor="middle">0.537</text>
+							<text x="636.0" y="250.5" className="fh-chart-value" textAnchor="middle">0.54</text>
 							<rect x="654.0" y="259.9" width="24" height="80.1" className="fh-bar-treatment" />
-							<text x="666.0" y="253.9" className="fh-chart-value" textAnchor="middle">0.515</text>
+							<text x="666.0" y="253.9" className="fh-chart-value" textAnchor="middle">0.52</text>
 							<text x="636.0" y="362" className="fh-chart-tick" textAnchor="middle">CRE</text>
 						</svg>
-						<figcaption>MASE vs. seasonal-naive (lower is better). ARIMA (olive) is lowest on every account.</figcaption>
+						<figcaption>MASE vs. seasonal-naive (lower is better). ARIMA (the first bar) is lowest on every account.</figcaption>
 					</figure>
 
 					<p>
@@ -612,7 +615,7 @@ function LoanForecastingTechnical() {
 					the linked repository, including the golden-snapshot regression
 					suite, the leakage-guard regression test, and every script used to
 					produce the numbers above.{' '}
-					<a href="https://github.com/Sreekaran1704/Loan-Default" target="_blank" rel="noopener noreferrer" style={{ color: '#312e81' }}>
+					<a href="https://github.com/Sreekaran1704/Loan-Default" target="_blank" rel="noopener noreferrer">
 						View on GitHub
 					</a>
 					.

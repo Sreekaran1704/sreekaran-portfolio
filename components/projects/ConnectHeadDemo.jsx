@@ -1041,7 +1041,7 @@ function Stage({ device, tag, note, children }) {
 export default function ConnectHeadDemo() {
 	return (
 		<div className="chd-wrap" id="live-prototype">
-			<Stage device="mac" tag="Live prototype · Mac app" note="Every control works, including the ⌃⌥N shortcut. Sample data; no headphones needed.">
+			<Stage device="mac" tag="On the Mac" note="Press anything.">
 				{(theme) => (
 					<PrototypeWindow
 						className="chd-mac-window"
@@ -1050,6 +1050,7 @@ export default function ConnectHeadDemo() {
 						storageKey="chd-pip-mac"
 						download={{ label: 'Download', href: DOWNLOADS.mac }}
 						inset="calc(2rem + 223px)"
+						autoPopOut={false}
 						size={{ width: 880, height: 640 }}
 						scale={0.5}
 					>
@@ -1058,7 +1059,7 @@ export default function ConnectHeadDemo() {
 				)}
 			</Stage>
 
-			<Stage device="android" tag="Live prototype · Android app" note="Every control works; More opens Devices and Settings. Sample data; no headphones needed.">
+			<Stage device="android" tag="On the phone" note="Press anything.">
 				{(theme) => (
 					<PrototypeWindow
 						className="chd-android-window"
@@ -1066,6 +1067,7 @@ export default function ConnectHeadDemo() {
 						title="Android app"
 						storageKey="chd-pip-android"
 						download={{ label: 'Download', href: DOWNLOADS.android }}
+						autoPopOut={false}
 						size={{ width: 380, height: 760 }}
 						scale={0.58}
 					>
@@ -1074,9 +1076,7 @@ export default function ConnectHeadDemo() {
 				)}
 			</Stage>
 
-			<p className="chd-caption">
-				Working copies of the apps, rebuilt for the web from their own layouts. On a wide screen, pop either one out to keep it on screen while you read. Preset curves, devices and listening history are sample data.
-			</p>
+			<p className="chd-caption">Working copies, made for the web from the real apps. No headphones needed. The music, devices and history are samples.</p>
 		</div>
 	);
 }

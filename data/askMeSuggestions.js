@@ -12,7 +12,8 @@ export const suggestionCategories = [
 			'Who are you and what do you do?',
 			'What kind of role are you looking for?',
 			'What got you into data analysis?',
-			'What are you studying right now?',
+			'What do you like about designing?',
+			'What did you study, and what stuck?',
 		],
 	},
 	{
@@ -31,7 +32,7 @@ export const suggestionCategories = [
 		questions: [
 			'Did assigned seating slow Southwest down?',
 			'Tell me about the FanHouse case study.',
-			'What is LookBack, and how do its pages travel phone to phone?',
+			'What is Lettersplus, and how do its letters travel phone to phone?',
 			'Why did you redesign the Nothing X app?',
 			'What is Connect Head and why did you build it?',
 			'What is DialHack and how did you build it?',
@@ -101,7 +102,7 @@ const followUpTopics = [
 		match: /medpredict|readmission|hospital|clinical|patient|smote|qwen|risk tier/i,
 		questions: [
 			'How did you decide on the risk tiers?',
-			'Why XGBoost over the other models?',
+			'What was wrong with the first version?',
 			'How does the RAG explanation layer work?',
 		],
 	},

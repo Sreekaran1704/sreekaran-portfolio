@@ -1,6 +1,9 @@
+// `topic` and `line` are what the front page shows; the rest is each article's own record.
 export const articlesData = [
 	{
 		id: 6,
+		topic: 'Cause and effect',
+		line: 'A bank’s data said higher credit limits “cause” fewer missed payments. It isn’t that simple, and an old, plain method shows why.',
 		title: 'The Unreasonable Effectiveness of Linear Regression',
 		subtitle: 'What Chapter 4 of Causal Inference in Python taught me about an old friend.',
 		description:
@@ -15,6 +18,8 @@ export const articlesData = [
 	},
 	{
 		id: 7,
+		topic: 'Cause and effect',
+		line: 'Some managers skipped the training. Others sneaked in. So how do you tell if it worked?',
 		title: 'Propensity Score',
 		subtitle: 'Finding the hidden coin flip inside messy, non-random data.',
 		description:
@@ -29,6 +34,8 @@ export const articlesData = [
 	},
 	{
 		id: 1,
+		topic: 'How AI works',
+		line: 'One question bothered me: how does a model even see your text? I followed it, step by step, until ChatGPT made sense.',
 		title: 'How I Slowly Understood What’s Really Happening Inside LLMs like ChatGPT',
 		subtitle: 'A personal journey into tokenization, probability, and next-token prediction.',
 		description:
@@ -43,6 +50,8 @@ export const articlesData = [
 	},
 	{
 		id: 2,
+		topic: 'How AI works',
+		line: 'A machine can’t read words, only numbers. I explain how it gets from one to the other, as a bedtime story.',
 		title: 'Bedtime Story: How Text Became Magic',
 		subtitle: 'A story-style introduction to how neural networks read text.',
 		description:
@@ -57,6 +66,8 @@ export const articlesData = [
 	},
 	{
 		id: 3,
+		topic: 'How AI works',
+		line: 'What does a model do with a word it has never seen? It cuts it into pieces it has.',
 		title: 'Chapter 6: When Words Became Pieces',
 		subtitle: 'The story of Byte Pair Encoding.',
 		description:
@@ -71,6 +82,8 @@ export const articlesData = [
 	},
 	{
 		id: 4,
+		topic: 'How AI works',
+		line: 'It starts with a misunderstanding between Arjun and Meera. One word, two meanings. So how would a machine know which one you meant?',
 		title: 'The Space Between Words',
 		subtitle: 'How embeddings and position help models understand context.',
 		description:
@@ -85,6 +98,8 @@ export const articlesData = [
 	},
 	{
 		id: 5,
+		topic: 'How AI works',
+		line: 'A father tells his little girl how machines learned to remember, and which word to look back at.',
 		title: 'The Night Before Attention Was Born',
 		subtitle: 'A bedtime story about how machines learned to remember.',
 		description:

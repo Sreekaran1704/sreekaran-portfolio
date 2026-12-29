@@ -16,17 +16,39 @@
 	--np-accent: #8f1d1d;
 	--np-wrap: 1240px;
 
-	--np-plate: 'UnifrakturMaguntia', 'Old English Text MT', Georgia, serif;
-	/* Type after The Hindu's system: Merriweather for headlines and reading,
-	   Merriweather Sans for labels, kickers and bylines, Playfair Display for
-	   section titles, Faustina for drop caps. */
+	/* Two typefaces, drawn as a pair. Merriweather says it: headlines, reading and
+	   drop caps. Merriweather Sans points at it: labels, buttons, captions and
+	   figures in charts. Size and weight do the rest; never add a third.
+	   Weights: 400 reading, 600 links and small titles, 700 labels, 800 headlines.
+	   Spacing: capitals 0.07em (0.04em where space is tight), big headlines -0.02em,
+	   small ones -0.01em, everything else 0. The only
+	   other type on the site sits inside the working app demos (see lib/fonts.js),
+	   which show each app in its own. */
 	--np-display: 'Merriweather', Georgia, 'Times New Roman', serif;
 	--np-body: 'Merriweather', Georgia, 'Times New Roman', serif;
 	--np-label: 'Merriweather Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
-	--np-section: 'Playfair Display', Georgia, 'Times New Roman', serif;
-	--np-dropcap: 'Faustina', Georgia, 'Times New Roman', serif;
 
 	--np-sticky-h: 46px;
+
+	/* The only text sizes. Each step is plainly different from the next; a new
+	   size is a layout question, not a new number. Exempt: the name on the
+	   front page, drop caps, print, drawings, and the working app demos. */
+	--t-label: 0.75rem; /* kickers, dates, tags: never smaller */
+	--t-small: 0.875rem; /* links, captions, notes */
+	--t-body: 1rem; /* reading */
+	--t-lead: 1.25rem; /* the first thing said under a title */
+	--t-h3: 1.5rem;
+	--t-h2: clamp(1.75rem, 3vw, 2.25rem);
+	--t-h1: clamp(2.125rem, 4.6vw, 3.25rem);
+}
+
+/* A wider page is read from further away. */
+@media (min-width: 720px) {
+	:root {
+		--t-body: 1.0625rem;
+		--t-lead: 1.3125rem;
+		--t-h3: 1.625rem;
+	}
 }
 
 /* ---------- Paper ---------- */
@@ -75,7 +97,7 @@ section[id] {
 .np-kicker {
 	margin: 0 0 0.45rem;
 	font-family: var(--np-label);
-	font-size: 0.78rem;
+	font-size: var(--t-label);
 	font-weight: 600;
 	letter-spacing: 0.07em;
 	text-transform: uppercase;
@@ -85,10 +107,10 @@ section[id] {
 .np-story-headline {
 	margin: 0 0 0.55rem;
 	font-family: var(--np-display);
-	font-size: 1.45rem;
+	font-size: var(--t-h3);
 	font-weight: 700;
 	line-height: 1.12;
-	letter-spacing: -0.005em;
+	letter-spacing: -0.01em;
 	color: var(--np-ink);
 }
 
@@ -108,7 +130,7 @@ section[id] {
 .np-filed {
 	margin: 0.8rem 0 0;
 	font-family: var(--np-label);
-	font-size: 0.78rem;
+	font-size: var(--t-label);
 	letter-spacing: 0.07em;
 	text-transform: uppercase;
 	line-height: 1.6;
@@ -129,7 +151,7 @@ section[id] {
 	background: none;
 	border: 0;
 	font-family: var(--np-label);
-	font-size: 0.78rem;
+	font-size: var(--t-label);
 	letter-spacing: 0.07em;
 	text-transform: uppercase;
 	color: var(--np-muted);
@@ -180,7 +202,7 @@ input:focus-visible {
 	box-shadow: none;
 	transform: none;
 	font-family: var(--np-label);
-	font-size: 0.78rem;
+	font-size: var(--t-label);
 	font-weight: 600;
 	letter-spacing: 0.07em;
 	text-transform: uppercase;
@@ -227,7 +249,7 @@ input:focus-visible {
 	padding: 0.4rem 0.6rem;
 	border: 1px solid var(--np-ink);
 	font-family: var(--np-label);
-	font-size: 0.78rem;
+	font-size: var(--t-label);
 	letter-spacing: 0.07em;
 	text-transform: uppercase;
 	line-height: 1.35;
@@ -236,8 +258,8 @@ input:focus-visible {
 
 .np-ear strong {
 	font-weight: 600;
-	font-size: 0.74rem;
-	letter-spacing: 0.14em;
+	font-size: var(--t-label);
+	letter-spacing: 0.07em;
 	color: var(--np-ink);
 }
 
@@ -247,13 +269,24 @@ input:focus-visible {
 
 .np-nameplate {
 	display: block;
-	margin: 0.35rem 0 0.55rem;
-	font-family: var(--np-plate);
-	font-size: clamp(2.2rem, 7.2vw, 5.6rem);
-	font-weight: 400;
-	line-height: 1;
-	text-align: center;
-	color: var(--np-ink);
+	margin: 0.6rem 0 0.7rem;
+}
+
+/* The drawn nameplate: always as wide as the place it sits in allows. */
+.np-plate {
+	display: block;
+	width: 100%;
+	height: auto;
+	margin: 0 auto;
+}
+
+.np-nameplate .np-plate {
+	max-width: 73.5rem;
+}
+
+/* A shorter line, so its letters come out the size of the front page's. */
+.np-nameplate .np-plate-resume {
+	max-width: 51rem;
 }
 
 .np-mast-rule {
@@ -298,9 +331,6 @@ input:focus-visible {
 	overflow: hidden;
 	white-space: nowrap;
 	opacity: 0;
-	font-family: var(--np-plate);
-	font-size: 1.35rem;
-	line-height: 1;
 	transition: max-width 0.3s ease, opacity 0.3s ease, margin 0.3s ease;
 }
 
@@ -308,6 +338,10 @@ input:focus-visible {
 	max-width: 14rem;
 	margin-right: 1.25rem;
 	opacity: 1;
+}
+
+.np-sections-mark .np-plate {
+	width: 12.5rem;
 }
 
 .np-sections ul {
@@ -333,7 +367,7 @@ input:focus-visible {
 	display: block;
 	padding: 0.35rem 0.95rem;
 	font-family: var(--np-label);
-	font-size: 0.8rem;
+	font-size: var(--t-small);
 	font-weight: 600;
 	letter-spacing: 0.07em;
 	text-transform: uppercase;
@@ -381,7 +415,7 @@ input:focus-visible {
 
 .np-box-note {
 	margin: 0 0 0.9rem;
-	font-size: 0.98rem;
+	font-size: var(--t-body);
 	line-height: 1.55;
 	color: var(--np-muted);
 }
@@ -403,7 +437,7 @@ input:focus-visible {
 	padding: 0.7rem 1.5rem;
 	background: var(--np-ink);
 	font-family: var(--np-label);
-	font-size: 0.95rem;
+	font-size: var(--t-body);
 	font-weight: 600;
 	letter-spacing: 0.07em;
 	text-transform: uppercase;
@@ -411,21 +445,21 @@ input:focus-visible {
 }
 
 .np-ask-banner svg {
-	font-size: 1.15rem;
+	font-size: var(--t-body);
 }
 
 .np-ask-title {
 	margin: 0 0 0.5rem;
 	font-family: var(--np-display);
-	font-size: clamp(2rem, 3.2vw, 2.6rem);
-	font-weight: 900;
+	font-size: var(--t-h3);
+	font-weight: 800;
 	line-height: 1.02;
 	letter-spacing: -0.01em;
 	color: var(--np-ink);
 }
 
 .np-ask .np-box-note {
-	font-size: 0.98rem;
+	font-size: var(--t-body);
 	margin-bottom: 1.1rem;
 }
 
@@ -448,13 +482,13 @@ input:focus-visible {
 }
 
 .np-ask .askme-bar-icon {
-	font-size: 1.25rem;
+	font-size: var(--t-lead);
 }
 
 .np-ask .askme-input,
 .np-ask .askme-input::placeholder {
 	font-family: var(--np-body);
-	font-size: 1.08rem;
+	font-size: var(--t-body);
 	font-weight: 400;
 }
 
@@ -469,7 +503,7 @@ input:focus-visible {
 .np-ask .askme-send {
 	height: 46px;
 	width: 46px;
-	font-size: 1.25rem;
+	font-size: var(--t-lead);
 	background: var(--np-ink);
 	border: 0;
 	border-radius: 0;
@@ -491,7 +525,7 @@ input:focus-visible {
 .np-ask .askme-followups-label {
 	margin: 0 0 0.35rem;
 	font-family: var(--np-label);
-	font-size: 0.78rem;
+	font-size: var(--t-label);
 	font-style: normal;
 	font-weight: 600;
 	letter-spacing: 0.07em;
@@ -526,7 +560,7 @@ input:focus-visible {
 
 .np-ask .askme-suggestion-category {
 	font-family: var(--np-label);
-	font-size: 0.78rem;
+	font-size: var(--t-label);
 	font-style: normal;
 	font-weight: 600;
 	letter-spacing: 0.07em;
@@ -539,7 +573,7 @@ input:focus-visible {
 
 .np-ask .askme-suggestion-text {
 	font-family: var(--np-body);
-	font-size: 1rem;
+	font-size: var(--t-body);
 	line-height: 1.3;
 	color: var(--np-ink);
 	transition: color 0.15s ease;
@@ -560,7 +594,7 @@ input:focus-visible {
 .np-ask .askme-speaker {
 	margin-bottom: 0.2rem;
 	font-family: var(--np-label);
-	font-size: 0.78rem;
+	font-size: var(--t-label);
 	font-style: normal;
 	font-weight: 600;
 	letter-spacing: 0.07em;
@@ -577,14 +611,14 @@ input:focus-visible {
 	border-radius: 0;
 	box-shadow: none;
 	font-family: var(--np-body);
-	font-size: 1.04rem;
+	font-size: var(--t-body);
 	line-height: 1.65;
 	color: var(--np-ink-soft);
 }
 
 .np-ask .askme-bubble-user {
 	font-family: var(--np-display);
-	font-size: 1rem;
+	font-size: var(--t-body);
 	font-weight: 700;
 	color: var(--np-ink);
 }
@@ -613,7 +647,7 @@ input:focus-visible {
 	border: 1px solid var(--np-hairline);
 	border-radius: 0;
 	font-family: var(--np-body);
-	font-size: 0.82rem;
+	font-size: var(--t-small);
 	font-style: italic;
 	font-weight: 400;
 	text-align: left;
@@ -658,7 +692,7 @@ input:focus-visible {
 	border-top: 4px solid var(--np-rule);
 	border-bottom: 1px solid var(--np-rule);
 	font-family: var(--np-label);
-	font-size: 0.78rem;
+	font-size: var(--t-label);
 	letter-spacing: 0.07em;
 	text-transform: uppercase;
 	color: var(--np-ink-soft);
@@ -666,11 +700,11 @@ input:focus-visible {
 
 .np-section-title {
 	margin: 1.1rem 0 0.4rem;
-	font-family: var(--np-section);
-	font-size: clamp(2.2rem, 5vw, 3.6rem);
-	font-weight: 900;
+	font-family: var(--np-display);
+	font-size: var(--t-h1);
+	font-weight: 800;
 	line-height: 1;
-	letter-spacing: -0.015em;
+	letter-spacing: -0.02em;
 	color: var(--np-ink);
 }
 
@@ -680,7 +714,7 @@ input:focus-visible {
 	padding-bottom: 1.1rem;
 	border-bottom: 1px solid var(--np-hairline);
 	font-family: var(--np-body);
-	font-size: 1.2rem;
+	font-size: var(--t-body);
 	line-height: 1.5;
 	color: var(--np-muted);
 }
@@ -690,7 +724,7 @@ input:focus-visible {
 /* Shared with the Writing section. */
 .np-story-summary {
 	margin: 0 0 0.9rem;
-	font-size: 1.04rem;
+	font-size: var(--t-body);
 	line-height: 1.65;
 	color: var(--np-ink-soft);
 }
@@ -705,7 +739,7 @@ input:focus-visible {
 
 .np-story-links a {
 	font-family: var(--np-label);
-	font-size: 0.78rem;
+	font-size: var(--t-label);
 	font-weight: 600;
 	letter-spacing: 0.07em;
 	text-transform: uppercase;
@@ -734,7 +768,7 @@ input:focus-visible {
 .np-projects-count {
 	margin: 0;
 	font-family: var(--np-display);
-	font-size: 1rem;
+	font-size: var(--t-body);
 	font-style: italic;
 	color: var(--np-muted);
 }
@@ -753,7 +787,7 @@ input:focus-visible {
 	background: none;
 	border: 0;
 	font-family: var(--np-label);
-	font-size: 0.78rem;
+	font-size: var(--t-label);
 	font-weight: 600;
 	letter-spacing: 0.07em;
 	text-transform: uppercase;
@@ -784,8 +818,8 @@ input:focus-visible {
 		justify-content: center;
 		gap: 0.35rem;
 		padding: 0.5rem 0.4rem;
-		font-size: 0.7rem;
-		letter-spacing: 0.08em;
+		font-size: var(--t-label);
+		letter-spacing: 0.07em;
 		white-space: nowrap;
 	}
 }
@@ -794,7 +828,7 @@ input:focus-visible {
 	min-width: 1.35rem;
 	padding: 0.05rem 0.3rem;
 	border: 1px solid currentColor;
-	font-size: 0.66rem;
+	font-size: var(--t-label);
 	letter-spacing: 0;
 	line-height: 1.3;
 	text-align: center;
@@ -803,41 +837,6 @@ input:focus-visible {
 
 /* Project cards, in the same language as the front page's top stories: a
    colour header, a solid offset shadow, and rows lined up across the grid. */
-.np-story-grid {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr);
-	gap: 2.2rem;
-	padding: 0.4rem 0.6rem 0.6rem 0;
-}
-
-@media (min-width: 720px) {
-	.np-story-grid {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-
-	.np-card-featured {
-		grid-column: 1 / -1;
-	}
-}
-
-@media (min-width: 1080px) {
-	.np-story-grid {
-		grid-template-columns: repeat(6, minmax(0, 1fr));
-		column-gap: 2rem;
-	}
-
-	.np-card-featured {
-		grid-column: span 3;
-	}
-
-	.np-card-brief {
-		grid-column: span 2;
-	}
-
-	.np-card-brief.is-row-start {
-		grid-column: 1 / span 2;
-	}
-}
 
 .np-tone-projects { --tone: var(--c-projects); }
 .np-tone-about { --tone: var(--c-about); }
@@ -847,433 +846,24 @@ input:focus-visible {
 .np-tone-skills { --tone: var(--c-skills); }
 .np-tone-contact { --tone: var(--c-contact); }
 
-.np-card {
-	display: flex;
-	flex-direction: column;
-	background: var(--np-sheet);
-	border: 2px solid var(--np-ink);
-	box-shadow: 7px 7px 0 var(--tone);
-	transition: transform 0.18s ease, box-shadow 0.18s ease;
-}
-
-@supports (grid-template-rows: subgrid) {
-	.np-card {
-		display: grid;
-		grid-template-rows: subgrid;
-		row-gap: 0;
-	}
-
-	.np-card-featured {
-		grid-row: span 7;
-	}
-
-	.np-card-brief {
-		grid-row: span 6;
-	}
-}
-
-.np-card > * {
-	margin-left: 1.4rem;
-	margin-right: 1.4rem;
-}
-
 /* Header band */
-.np-card > .np-card-head {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 0.8rem;
-	margin: 0;
-	padding: 0.75rem 1.4rem;
-	background: var(--tone);
-	border-bottom: 2px solid var(--np-ink);
-	color: #fff;
-}
-
-.np-card-label {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: baseline;
-	gap: 0.2rem 0.7rem;
-	font-family: var(--np-label);
-	font-size: 0.78rem;
-	font-weight: 700;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
-}
-
-.np-card-no {
-	opacity: 0.8;
-}
-
-.np-card-metric {
-	flex-shrink: 0;
-	max-width: 55%;
-	padding: 0.25rem 0.65rem;
-	background: var(--np-sheet);
-	border: 2px solid var(--np-ink);
-	border-radius: 999px;
-	font-family: var(--np-label);
-	font-size: 0.8rem;
-	font-weight: 800;
-	line-height: 1.2;
-	text-align: center;
-	color: var(--np-ink);
-}
 
 /* Title and summary */
-.np-card-title {
-	margin-top: 1.2rem;
-	margin-bottom: 0.55rem;
-	font-family: var(--np-display);
-	font-size: 1.5rem;
-	font-weight: 800;
-	line-height: 1.12;
-	letter-spacing: -0.01em;
-	color: var(--np-ink);
-}
 
 /* When a neighbour's title wraps, keep this one sitting on its summary and
    let the spare space fall under the header band instead. */
-.np-card-title {
-	align-self: end;
-}
-
-.np-card-featured .np-card-title {
-	font-size: clamp(1.7rem, 2.5vw, 2.15rem);
-}
-
-.np-card-title a {
-	background-image: linear-gradient(var(--tone), var(--tone));
-	background-size: 0 3px;
-	background-position: 0 100%;
-	background-repeat: no-repeat;
-	transition: background-size 0.25s ease;
-}
-
-.np-card:hover .np-card-title a,
-.np-card-title a:focus-visible {
-	background-size: 100% 3px;
-}
-
-.np-card-summary {
-	margin-top: 0;
-	margin-bottom: 1.1rem;
-	font-size: 1.04rem;
-	line-height: 1.6;
-	color: var(--np-ink-soft);
-}
 
 /* Evidence panel for the write-ups */
-.np-card-evidence {
-	margin-bottom: 1.1rem;
-}
-
-.np-card .projects-preview {
-	height: 100%;
-	min-height: 0;
-	margin: 0;
-	padding: 1rem 0.8rem;
-	background: var(--np-paper);
-	border: 1px solid var(--np-hairline);
-}
-
-.np-story .preview-mini-label,
-.np-story .preview-verdict,
-.np-story .preview-flow > div,
-.np-story .preview-story-genres span {
-	font-family: var(--np-display);
-	font-style: italic;
-	font-weight: 500;
-	color: var(--np-ink);
-}
-
-.np-story .preview-mini-label {
-	font-size: 1rem;
-}
-
-.np-story .preview-verdict {
-	font-weight: 700;
-}
-
-.np-story .preview-bars span,
-.np-story .preview-bars strong,
-.np-story .preview-bars small,
-.np-story .preview-estimate small,
-.np-story .preview-estimate em,
-.np-story .preview-estimates-note,
-.np-story .preview-forecast-categories small,
-.np-story .preview-flow-number {
-	font-family: var(--np-label);
-	letter-spacing: 0.07em;
-	text-transform: uppercase;
-	color: var(--np-muted);
-}
-
-.np-story .preview-forecast-categories {
-	margin: 0.9rem 0;
-}
-
-.np-story .preview-forecast-categories > div {
-	padding: 0.35rem 0;
-	border-left: 1px solid var(--np-hairline);
-}
-
-.np-story .preview-forecast-categories > div:first-child {
-	border-left: 0;
-}
-
-.np-story .preview-bars i {
-	height: 9px;
-	border-radius: 0;
-	background: var(--np-ink);
-}
-
-.np-story .preview-bars > div:nth-child(2) i {
-	background: repeating-linear-gradient(45deg, var(--np-ink) 0 2px, transparent 2px 4px);
-	border: 1px solid var(--np-ink);
-}
-
-.np-story .preview-estimates-pair {
-	gap: 0;
-	margin: 0.8rem 0 0.6rem;
-}
-
-.np-story .preview-estimate {
-	padding: 0.35rem 0.6rem;
-	background: none;
-	border: 0;
-	border-radius: 0;
-}
-
-.np-story .preview-estimate + .preview-estimate {
-	border-left: 1px solid var(--np-hairline);
-}
-
-.np-story .preview-estimate strong,
-.np-story .preview-check {
-	font-family: var(--np-display);
-	font-style: normal;
-	font-weight: 800;
-	color: var(--np-ink);
-}
-
-.np-story .preview-estimate strong {
-	font-size: 2rem;
-	letter-spacing: -0.02em;
-}
-
-.np-story .preview-estimate-down strong {
-	color: var(--np-accent);
-}
-
-.np-story .preview-story-genres span {
-	background: none;
-	border: 1px solid var(--np-hairline);
-	border-radius: 0;
-}
-
-.np-story .preview-story svg {
-	stroke: var(--np-ink-soft);
-}
 
 /* LookBack: the letter that comes back, on a ruled diary page. */
-.np-story .preview-letter {
-	width: 100%;
-}
-
-.np-story .preview-letter-page {
-	margin: 0.8rem 0;
-	padding: 0 0.9rem;
-	border-left: 3px double var(--np-ink);
-}
 
 /* Each line of the letter sits on its own rule, like a diary page. */
-.np-story .preview-letter-page > * {
-	display: block;
-	padding: 0.3rem 0;
-	border-bottom: 1px solid var(--np-hairline);
-}
-
-.np-story .preview-letter-page small,
-.np-story .preview-letter-facts small {
-	display: block;
-	font-family: var(--np-label);
-	font-size: 0.68rem;
-	letter-spacing: 0.07em;
-	text-transform: uppercase;
-	color: var(--np-muted);
-}
-
-.np-story .preview-letter-page p {
-	margin: 0;
-	font-family: var(--np-display);
-	font-size: 1.15rem;
-	font-style: italic;
-	line-height: 1.5;
-	color: var(--np-ink);
-}
-
-.np-story .preview-letter-page em {
-	font-family: var(--np-display);
-	font-size: 0.9rem;
-	color: var(--np-accent);
-}
-
-.np-story .preview-letter-facts {
-	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-	text-align: center;
-}
-
-.np-story .preview-letter-facts > div {
-	padding: 0.2rem 0.4rem;
-}
-
-.np-story .preview-letter-facts > div + div {
-	border-left: 1px solid var(--np-hairline);
-}
-
-.np-story .preview-letter-facts strong {
-	display: block;
-	font-family: var(--np-display);
-	font-size: 1.6rem;
-	font-weight: 800;
-	letter-spacing: -0.02em;
-	color: var(--np-ink);
-}
 
 /* Key finding: a tinted box in the card's colour. */
-.np-card-finding {
-	align-self: start;
-	margin-bottom: 1rem;
-	padding: 0.75rem 0.9rem;
-	background: color-mix(in srgb, var(--tone) 9%, var(--np-sheet));
-	border-left: 4px solid var(--tone);
-}
-
-.np-card-finding:empty {
-	padding: 0;
-	margin-bottom: 0;
-	border: 0;
-}
-
-.np-card-finding-label {
-	display: block;
-	margin-bottom: 0.2rem;
-	font-family: var(--np-label);
-	font-size: 0.72rem;
-	font-weight: 700;
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
-	color: var(--tone);
-}
-
-.np-card-finding p {
-	margin: 0;
-	font-family: var(--np-body);
-	font-size: 1rem;
-	font-weight: 600;
-	line-height: 1.5;
-	color: var(--np-ink);
-}
 
 /* Tools as chips */
-.np-card-tools {
-	display: flex;
-	flex-wrap: wrap;
-	align-content: flex-start;
-	align-self: start;
-	gap: 0.4rem;
-	margin-bottom: 1.1rem;
-	padding: 0;
-	list-style: none;
-}
-
-.np-card-tools li {
-	padding: 0.22rem 0.65rem;
-	background: var(--np-paper);
-	border: 1px solid rgba(22, 20, 18, 0.25);
-	border-radius: 999px;
-	font-family: var(--np-label);
-	font-size: 0.78rem;
-	font-weight: 500;
-	color: var(--np-ink-soft);
-}
 
 /* Footer links */
-.np-card > .np-card-links {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 0.6rem 1.1rem;
-	margin: 0;
-	padding: 0.95rem 1.4rem 1.15rem;
-	border-top: 2px solid var(--np-ink);
-}
-
-.np-card-links a {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.3rem;
-	font-family: var(--np-label);
-	font-size: 0.8rem;
-	font-weight: 700;
-	letter-spacing: 0.06em;
-	text-transform: uppercase;
-	color: var(--np-ink);
-}
-
-.np-card-links a:not(.np-card-primary):hover {
-	color: var(--tone);
-}
-
-.np-card-links .np-card-primary {
-	padding: 0.55rem 0.9rem;
-	background: var(--tone);
-	border: 2px solid var(--np-ink);
-	box-shadow: 3px 3px 0 var(--np-ink);
-	color: #fff;
-	transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-.np-card-links svg {
-	transition: transform 0.15s ease;
-}
-
-.np-card-links a:hover svg {
-	transform: translateX(2px);
-}
-
-@media (max-width: 640px) {
-	.np-card > * {
-		margin-left: 1.1rem;
-		margin-right: 1.1rem;
-	}
-
-	.np-card > .np-card-head,
-	.np-card > .np-card-links {
-		padding-left: 1.1rem;
-		padding-right: 1.1rem;
-	}
-
-	.np-card-head {
-		flex-wrap: wrap;
-	}
-
-	.np-card-metric {
-		max-width: none;
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.np-card,
-	.np-card-title a,
-	.np-card-links .np-card-primary,
-	.np-card-links svg {
-		transition: none;
-	}
-}
 
 /* ---------- Writing ---------- */
 
@@ -1332,7 +922,7 @@ input:focus-visible {
 .np-essay-sub {
 	margin: 0 0 0.8rem;
 	font-family: var(--np-body);
-	font-size: 1.1rem;
+	font-size: var(--t-body);
 	font-weight: 600;
 	line-height: 1.45;
 	color: var(--np-ink-soft);
@@ -1377,7 +967,7 @@ input:focus-visible {
 	padding: 0.4rem 0.95rem;
 	background: var(--np-ink);
 	font-family: var(--np-label);
-	font-size: 0.86rem;
+	font-size: var(--t-small);
 	font-weight: 600;
 	letter-spacing: 0.07em;
 	line-height: 1.3;
@@ -1388,14 +978,14 @@ input:focus-visible {
 .np-classified-lede {
 	margin: 0 0 0.3rem;
 	font-family: var(--np-display);
-	font-size: 1.1rem;
+	font-size: var(--t-body);
 	font-weight: 700;
 	line-height: 1.25;
 }
 
 .np-classified-desc {
 	margin: 0 0 0.8rem;
-	font-size: 0.95rem;
+	font-size: var(--t-body);
 	line-height: 1.55;
 	color: var(--np-muted);
 }
@@ -1405,7 +995,7 @@ input:focus-visible {
 	padding: 0.6rem 0 0;
 	list-style: none;
 	border-top: 1px dashed var(--np-hairline);
-	font-size: 0.98rem;
+	font-size: var(--t-body);
 	line-height: 1.75;
 	color: var(--np-ink-soft);
 }
@@ -1423,7 +1013,7 @@ input:focus-visible {
 	display: block;
 	text-align: center;
 	font-family: var(--np-display);
-	font-size: 1.3rem;
+	font-size: var(--t-lead);
 	font-style: italic;
 	font-weight: 600;
 	border-style: double;
@@ -1444,16 +1034,14 @@ input:focus-visible {
 }
 
 .np-footer-plate {
-	margin: 0 0 0.35rem;
-	font-family: var(--np-plate);
-	font-size: 1.7rem;
-	line-height: 1.1;
+	width: min(20rem, 100%);
+	margin: 0 auto 0.6rem;
 }
 
 .np-footer-text {
 	margin: 0;
 	font-family: var(--np-label);
-	font-size: 0.78rem;
+	font-size: var(--t-label);
 	letter-spacing: 0.07em;
 	text-transform: uppercase;
 	color: var(--np-muted);
@@ -1717,7 +1305,7 @@ input:focus-visible {
 .fh-interactive button {
 	font-family: var(--np-label);
 	font-style: normal;
-	letter-spacing: 0.06em;
+	letter-spacing: 0.07em;
 	background: var(--np-paper);
 	border-color: var(--np-ink);
 	border-radius: 0;
@@ -1780,32 +1368,52 @@ input:focus-visible {
    and headlines. */
 .np-story-headline,
 .np-section-title,
-.np-story .preview-estimate strong,
 .fh-hero-stat-value {
 	font-variant-numeric: lining-nums;
 }
 
 /* ==========================================================================
    Colour edition
-   Every section is colour-coded, the way colour dailies flag their desks.
-   Setting --np-accent per section re-colours its kickers, rules, findings
-   and controls in one go. All section colours pass WCAG AA on the paper and
-   with white text on top.
+   60 paper, 30 ink and deeper paper, 10 at most for everything below.
+   Every colour has one job, and never does it alone: a word, a sign, a shape
+   or a pattern always says the same thing.
+     --c-action     press here, in teal. The best next step is marigold (see states.css)
+     --c-highlight  the marker pen: the words worth remembering
+     --c-status     good: kept, live, passed. With a tick or its word
+     --c-worse      got worse: later, less. Burnt orange, the only warm warning
+     --np-band      deeper paper: the parts about me, not the work
+     --d-*          charts: blue is the subject, gray what it is compared with,
+                    amber a period in between
+     --p-*          people in a story, always beside a face and a name
+   Section names (--c-front and so on) are ink, so no section owns a hue.
    ========================================================================== */
 
 :root {
 	--np-paper: #e6dfd6; /* newsprint: ISO 12647-3 paper hue (a* 1, b* 5), lifted to L* 89 for a lit screen */
-	--np-muted: #5b544a;
+	--np-muted: #4f545b; /* a cool gray on warm paper: it sits back, so the words that matter come forward */
 	--np-paper-deep: #dad3cb; /* the spec value itself, L* 85 */
 
-	--c-front: #1a5aa6;
-	--c-about: #0a6878;
-	--c-projects: #b7232a;
-	--c-writing: #6a3fa0;
-	--c-experience: #256f45;
-	--c-skills: #9c4800;
-	--c-contact: #a8326e;
+	--c-front: #161412;
+	--c-about: #161412;
+	--c-projects: #161412;
+	--c-writing: #161412;
+	--c-experience: #161412;
+	--c-skills: #161412;
+	--c-contact: #161412;
 	--c-highlight: #f2b705;
+	--c-action: #0e4a57;
+	--c-status: #1c5f4a;
+	--c-worse: #a33d05;
+	--np-band: rgba(22, 20, 18, 0.055);
+
+	--d-blue: #1a5aa6;
+	--d-amber: #d98a00;
+	--d-compare: #757575; /* true gray: a warm one turns brown beside the blue */
+	--d-compare-2: #a9a8a6;
+	--d-quiet: #bfb5a9; /* bars to compare with: a gray mixed from the paper, so the one strong bar wins */
+	--d-quiet-edge: #7d746a; /* where a quiet bar ends, 3:1 on the paper */
+	--p-ochre: #7d4a00;
+	--p-plum: #87407d;
 
 	--np-accent: var(--c-front);
 }
@@ -1950,31 +1558,6 @@ input:focus-visible {
 	background: var(--np-accent);
 }
 
-.np-story .preview-check {
-	color: var(--c-experience);
-}
-
-.np-story .preview-estimate-up strong {
-	color: var(--c-experience);
-}
-
-.np-story .preview-estimate-down strong {
-	color: var(--c-projects);
-}
-
-.np-story .preview-bars i {
-	background: var(--c-front);
-}
-
-.np-story .preview-bars > div:nth-child(2) i {
-	background: var(--c-highlight);
-	border-color: var(--c-highlight);
-}
-
-.np-story .preview-story-genres span:nth-child(1) { border-color: var(--c-writing); color: var(--c-writing); }
-.np-story .preview-story-genres span:nth-child(2) { border-color: var(--c-contact); color: var(--c-contact); }
-.np-story .preview-story-genres span:nth-child(3) { border-color: var(--c-front); color: var(--c-front); }
-
 /* Writing */
 .np-essays {
 	border-top: 4px solid var(--np-accent);
@@ -2057,10 +1640,6 @@ input:focus-visible {
 }
 
 /* Keep signed money figures on one line in narrow two-up cards. */
-.np-story .preview-estimate strong {
-	font-size: clamp(1.4rem, 2.6vw, 2rem);
-	white-space: nowrap;
-}
 
 /* ==========================================================================
    Front page splash
@@ -2093,7 +1672,7 @@ input:focus-visible {
 	background: var(--np-ink);
 	color: #fff;
 	font-family: var(--np-label);
-	font-size: 0.9rem;
+	font-size: var(--t-small);
 }
 
 .np-ticker-label {
@@ -2106,7 +1685,7 @@ input:focus-visible {
 	padding: 0.65rem 1.1rem;
 	background: var(--c-projects);
 	font-weight: 700;
-	letter-spacing: 0.08em;
+	letter-spacing: 0.07em;
 	text-transform: uppercase;
 }
 
@@ -2187,7 +1766,7 @@ input:focus-visible {
 	margin: 0 0 0.9rem;
 	font-family: var(--np-display);
 	font-size: clamp(3.3rem, 8.6vw, 7.2rem);
-	font-weight: 900;
+	font-weight: 800;
 	line-height: 0.9;
 	letter-spacing: -0.03em;
 	color: var(--np-ink);
@@ -2202,9 +1781,9 @@ input:focus-visible {
 .np-hero-role {
 	margin: 0 0 1.4rem;
 	font-family: var(--np-label);
-	font-size: clamp(1rem, 1.7vw, 1.3rem);
+	font-size: var(--t-small);
 	font-weight: 700;
-	letter-spacing: 0.1em;
+	letter-spacing: 0.07em;
 	text-transform: uppercase;
 	color: var(--np-ink-soft);
 }
@@ -2216,7 +1795,7 @@ input:focus-visible {
 .np-promise {
 	margin: 0 0 1.5rem;
 	font-family: var(--np-display);
-	font-size: clamp(1.9rem, 3.7vw, 3rem);
+	font-size: var(--t-h1);
 	font-weight: 800;
 	line-height: 1.15;
 	color: var(--np-ink);
@@ -2243,7 +1822,7 @@ input:focus-visible {
 	display: block;
 	margin-top: 0.45rem;
 	font-family: var(--np-body);
-	font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+	font-size: var(--t-body);
 	font-style: italic;
 	font-weight: 400;
 	color: var(--np-muted);
@@ -2277,7 +1856,7 @@ input:focus-visible {
 	border: 2px solid var(--np-ink);
 	border-radius: 999px;
 	font-family: var(--np-label);
-	font-size: 0.88rem;
+	font-size: var(--t-small);
 	font-weight: 600;
 	color: var(--np-ink);
 }
@@ -2302,9 +1881,9 @@ input:focus-visible {
 	border: 2px solid var(--np-ink);
 	box-shadow: 4px 4px 0 var(--np-ink);
 	font-family: var(--np-label);
-	font-size: 0.92rem;
+	font-size: var(--t-small);
 	font-weight: 700;
-	letter-spacing: 0.06em;
+	letter-spacing: 0.07em;
 	text-transform: uppercase;
 	color: var(--np-ink);
 	transition: transform 0.15s ease, box-shadow 0.15s ease;
@@ -2347,7 +1926,7 @@ input:focus-visible {
 	height: 3rem;
 	border: 2px solid var(--np-ink);
 	border-radius: 50%;
-	font-size: 1.2rem;
+	font-size: var(--t-body);
 	color: var(--np-ink);
 	transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
 }
@@ -2385,9 +1964,9 @@ input:focus-visible {
 .np-hero-photo-frame figcaption {
 	padding: 0.85rem 0.35rem 1rem;
 	font-family: var(--np-body);
-	font-size: 1rem;
+	font-size: var(--t-body);
 	font-style: italic;
-	font-weight: 500;
+	font-weight: 400;
 	line-height: 1.35;
 	color: var(--np-ink);
 }
@@ -2408,9 +1987,9 @@ input:focus-visible {
 	bottom: 5.5rem;
 	left: -2rem;
 	padding: 0.55rem 0.95rem;
-	background: var(--c-experience);
-	font-size: 0.9rem;
-	letter-spacing: 0.08em;
+	background: var(--c-status);
+	font-size: var(--t-small);
+	letter-spacing: 0.07em;
 }
 
 /* ---------- Question box beside the top stories ---------- */
@@ -2446,9 +2025,9 @@ input:focus-visible {
 	padding-bottom: 0.5rem;
 	border-bottom: 4px solid var(--np-ink);
 	font-family: var(--np-label);
-	font-size: 1rem;
+	font-size: var(--t-body);
 	font-weight: 800;
-	letter-spacing: 0.12em;
+	letter-spacing: 0.07em;
 	text-transform: uppercase;
 	color: var(--np-ink);
 }
@@ -2465,6 +2044,7 @@ input:focus-visible {
 
 .np-teaser-projects { --tone: var(--c-projects); }
 .np-teaser-about { --tone: var(--c-about); }
+.np-teaser-contact { --tone: var(--c-contact); }
 .np-teaser-writing { --tone: var(--c-writing); }
 .np-teaser-experience { --tone: var(--c-experience); }
 
@@ -2480,8 +2060,8 @@ input:focus-visible {
 	background: var(--tone);
 	border-right: 2px solid var(--np-ink);
 	font-family: var(--np-display);
-	font-size: clamp(1.6rem, 2.4vw, 2rem);
-	font-weight: 900;
+	font-size: var(--t-h3);
+	font-weight: 800;
 	letter-spacing: -0.02em;
 	font-variant-numeric: lining-nums;
 	color: #fff;
@@ -2496,16 +2076,16 @@ input:focus-visible {
 
 .np-teaser-kicker {
 	font-family: var(--np-label);
-	font-size: 0.78rem;
+	font-size: var(--t-label);
 	font-weight: 700;
-	letter-spacing: 0.08em;
+	letter-spacing: 0.07em;
 	text-transform: uppercase;
 	color: var(--tone);
 }
 
 .np-teaser-headline {
 	font-family: var(--np-display);
-	font-size: 1.28rem;
+	font-size: var(--t-lead);
 	font-weight: 700;
 	line-height: 1.2;
 	color: var(--np-ink);
@@ -2517,9 +2097,9 @@ input:focus-visible {
 	gap: 0.35rem;
 	margin-top: 0.3rem;
 	font-family: var(--np-label);
-	font-size: 0.8rem;
+	font-size: var(--t-small);
 	font-weight: 700;
-	letter-spacing: 0.06em;
+	letter-spacing: 0.07em;
 	text-transform: uppercase;
 	color: var(--np-ink);
 }
@@ -2539,9 +2119,9 @@ input:focus-visible {
 	gap: 0.4rem;
 	margin-top: 0.3rem;
 	font-family: var(--np-label);
-	font-size: 0.9rem;
+	font-size: var(--t-small);
 	font-weight: 700;
-	letter-spacing: 0.06em;
+	letter-spacing: 0.07em;
 	text-transform: uppercase;
 	color: var(--c-front);
 	border-bottom: 2px solid currentColor;
@@ -2639,8 +2219,8 @@ input:focus-visible {
 .np-ab-stat dd {
 	margin: 0;
 	font-family: var(--np-display);
-	font-size: clamp(2.4rem, 4.2vw, 3.4rem);
-	font-weight: 900;
+	font-size: var(--t-h2);
+	font-weight: 800;
 	line-height: 1;
 	letter-spacing: -0.02em;
 	font-variant-numeric: lining-nums;
@@ -2648,8 +2228,8 @@ input:focus-visible {
 
 .np-ab-stat dt {
 	font-family: var(--np-label);
-	font-size: 0.92rem;
-	font-weight: 500;
+	font-size: var(--t-small);
+	font-weight: 400;
 	line-height: 1.4;
 	color: rgba(255, 255, 255, 0.92);
 }
@@ -2658,8 +2238,8 @@ input:focus-visible {
 	max-width: 52rem;
 	margin: 0 0 1.8rem;
 	font-family: var(--np-display);
-	font-size: clamp(2rem, 4vw, 3.1rem);
-	font-weight: 900;
+	font-size: var(--t-h2);
+	font-weight: 800;
 	line-height: 1.05;
 	letter-spacing: -0.02em;
 	color: var(--np-ink);
@@ -2732,8 +2312,8 @@ input:focus-visible {
 	border: 2px solid var(--np-ink);
 	border-radius: 50%;
 	font-family: var(--np-display);
-	font-size: 1.1rem;
-	font-weight: 900;
+	font-size: var(--t-body);
+	font-weight: 800;
 	font-variant-numeric: lining-nums;
 	color: #fff;
 }
@@ -2741,7 +2321,7 @@ input:focus-visible {
 .np-ab-chapter-head h4 {
 	margin: 0;
 	font-family: var(--np-display);
-	font-size: 1.45rem;
+	font-size: var(--t-h3);
 	font-weight: 800;
 	line-height: 1.15;
 	color: var(--np-ink);
@@ -2750,7 +2330,7 @@ input:focus-visible {
 .np-ab-chapter > p {
 	margin: 0;
 	padding: 1.2rem 1.4rem 1.4rem;
-	font-size: 1.1rem;
+	font-size: var(--t-body);
 	line-height: 1.75;
 	color: var(--np-ink-soft);
 }
@@ -2771,7 +2351,7 @@ input:focus-visible {
 	left: 1.1rem;
 	font-family: var(--np-display);
 	font-size: 5.5rem;
-	font-weight: 900;
+	font-weight: 800;
 	line-height: 1;
 	color: var(--np-ink);
 }
@@ -2779,7 +2359,7 @@ input:focus-visible {
 .np-ab-quote p {
 	margin: 0;
 	font-family: var(--np-display);
-	font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+	font-size: var(--t-h3);
 	font-style: italic;
 	font-weight: 700;
 	line-height: 1.3;
@@ -2798,9 +2378,9 @@ input:focus-visible {
 	background: var(--tone);
 	border-bottom: 2px solid var(--np-ink);
 	font-family: var(--np-label);
-	font-size: 0.85rem;
+	font-size: var(--t-small);
 	font-weight: 700;
-	letter-spacing: 0.1em;
+	letter-spacing: 0.07em;
 	text-transform: uppercase;
 	color: #fff;
 }
@@ -2820,9 +2400,9 @@ input:focus-visible {
 
 .np-ab-glance dt {
 	font-family: var(--np-label);
-	font-size: 0.75rem;
+	font-size: var(--t-label);
 	font-weight: 700;
-	letter-spacing: 0.08em;
+	letter-spacing: 0.07em;
 	text-transform: uppercase;
 	color: var(--tone);
 }
@@ -2830,7 +2410,7 @@ input:focus-visible {
 .np-ab-glance dd {
 	margin: 0.15rem 0 0;
 	font-family: var(--np-body);
-	font-size: 1.05rem;
+	font-size: var(--t-body);
 	font-weight: 600;
 	line-height: 1.35;
 	overflow-wrap: anywhere;
@@ -2912,14 +2492,14 @@ input:focus-visible {
 	border-top: 1px solid var(--np-ink);
 	border-bottom: 1px solid var(--np-hairline);
 	color: var(--np-ink-soft);
-	font-size: 0.86rem;
+	font-size: var(--t-small);
 }
 
 .np-ticker-label {
 	padding: 0.55rem 1rem 0.55rem 1.25rem;
 	background: transparent;
 	color: var(--c-projects);
-	font-size: 0.78rem;
+	font-size: var(--t-label);
 }
 
 .np-ticker-label i {
@@ -2980,9 +2560,9 @@ input:focus-visible {
 	border: 1.5px solid var(--np-ink);
 	border-radius: 0;
 	font-family: var(--np-label);
-	font-size: 0.74rem;
+	font-size: var(--t-label);
 	font-weight: 700;
-	letter-spacing: 0.1em;
+	letter-spacing: 0.07em;
 	text-transform: uppercase;
 	color: var(--np-ink);
 }
@@ -3042,9 +2622,9 @@ input:focus-visible {
 .np-sticker-open {
 	padding: 0.4rem 0.8rem;
 	background: var(--np-sheet);
-	border: 1.5px solid var(--c-experience);
-	color: var(--c-experience);
-	font-size: 0.78rem;
+	border: 1.5px solid var(--c-status);
+	color: var(--c-status);
+	font-size: var(--t-label);
 }
 
 /* ---------- Ask Me ---------- */
@@ -3060,7 +2640,7 @@ input:focus-visible {
 	background: transparent;
 	border-bottom: 1px solid var(--np-hairline);
 	color: var(--c-front);
-	font-size: 0.8rem;
+	font-size: var(--t-small);
 }
 
 .np-ask .askme-bar {
@@ -3176,48 +2756,6 @@ input:focus-visible {
 	border: 1px solid var(--np-hairline);
 }
 
-.np-card {
-	background: var(--np-sheet);
-	border: 1px solid var(--np-hairline);
-	border-top: 4px solid var(--tone);
-	box-shadow: none;
-}
-
-.np-card > .np-card-head {
-	background: transparent;
-	border-bottom: 1px solid var(--np-hairline);
-	color: var(--tone);
-}
-
-.np-card-metric {
-	background: transparent;
-	border: 1px solid var(--tone);
-	color: var(--tone);
-}
-
-.np-card > .np-card-links {
-	border-top: 1px solid var(--np-hairline);
-}
-
-.np-card-links .np-card-primary {
-	background: var(--np-ink);
-	border: 1.5px solid var(--np-ink);
-	box-shadow: none;
-	color: var(--np-paper);
-}
-
-.np-card-links .np-card-primary:hover {
-	background: var(--tone);
-	border-color: var(--tone);
-	transform: none;
-	box-shadow: none;
-}
-
-.np-card-finding {
-	background: transparent;
-	border-left-width: 3px;
-}
-
 /* ---------- Skills ---------- */
 
 .np-classified {
@@ -3297,7 +2835,7 @@ input:focus-visible {
 .np-rec-period {
 	margin: 0;
 	font-family: var(--np-display);
-	font-size: 1.3rem;
+	font-size: var(--t-lead);
 	font-weight: 800;
 	line-height: 1.15;
 	color: var(--np-ink);
@@ -3310,9 +2848,9 @@ input:focus-visible {
 	padding: 0.3rem 0.6rem;
 	border: 1.5px solid var(--np-ink);
 	font-family: var(--np-label);
-	font-size: 0.72rem;
+	font-size: var(--t-label);
 	font-weight: 700;
-	letter-spacing: 0.1em;
+	letter-spacing: 0.07em;
 	text-transform: uppercase;
 	color: var(--np-ink);
 }
@@ -3320,9 +2858,9 @@ input:focus-visible {
 .np-rec-kicker {
 	margin: 0 0 0.5rem;
 	font-family: var(--np-label);
-	font-size: 0.78rem;
+	font-size: var(--t-label);
 	font-weight: 800;
-	letter-spacing: 0.08em;
+	letter-spacing: 0.07em;
 	text-transform: uppercase;
 	color: var(--tone);
 }
@@ -3330,17 +2868,17 @@ input:focus-visible {
 .np-rec-role {
 	margin: 0 0 0.35rem;
 	font-family: var(--np-display);
-	font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+	font-size: var(--t-h3);
 	font-weight: 800;
 	line-height: 1.08;
-	letter-spacing: -0.015em;
+	letter-spacing: -0.02em;
 	color: var(--np-ink);
 }
 
 .np-rec-company {
 	margin: 0 0 1.3rem;
 	font-family: var(--np-body);
-	font-size: 1.2rem;
+	font-size: var(--t-body);
 	font-style: italic;
 	color: var(--np-muted);
 }
@@ -3371,8 +2909,8 @@ input:focus-visible {
 .np-rec-numbers dd {
 	margin: 0;
 	font-family: var(--np-display);
-	font-size: 2.1rem;
-	font-weight: 900;
+	font-size: var(--t-h2);
+	font-weight: 800;
 	line-height: 1;
 	letter-spacing: -0.02em;
 	color: var(--tone);
@@ -3381,8 +2919,8 @@ input:focus-visible {
 
 .np-rec-numbers dt {
 	font-family: var(--np-label);
-	font-size: 0.82rem;
-	font-weight: 500;
+	font-size: var(--t-small);
+	font-weight: 400;
 	line-height: 1.35;
 	color: var(--np-muted);
 }
@@ -3398,7 +2936,7 @@ input:focus-visible {
 	position: relative;
 	margin: 0 0 0.85rem;
 	padding-left: 1.3rem;
-	font-size: 1.08rem;
+	font-size: var(--t-body);
 	line-height: 1.7;
 	color: var(--np-ink-soft);
 }
@@ -3435,16 +2973,16 @@ input:focus-visible {
 
 .np-rec-more-label {
 	font-family: var(--np-label);
-	font-size: 0.72rem;
+	font-size: var(--t-label);
 	font-weight: 800;
-	letter-spacing: 0.08em;
+	letter-spacing: 0.07em;
 	text-transform: uppercase;
 	color: var(--tone);
 }
 
 .np-rec-more-title {
 	font-family: var(--np-display);
-	font-size: 1.15rem;
+	font-size: var(--t-body);
 	font-style: italic;
 	font-weight: 700;
 	color: var(--np-ink);
@@ -3470,7 +3008,7 @@ input:focus-visible {
 	}
 
 	.np-rec-points li {
-		font-size: 1.02rem;
+		font-size: var(--t-body);
 	}
 }
 
@@ -3490,82 +3028,10 @@ input:focus-visible {
 	}
 }
 
-.np-edition {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.35rem;
-	font-family: var(--np-label);
-}
-
-.np-edition-label {
-	margin-right: 0.35rem;
-	font-size: 0.72rem;
-	font-weight: 700;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
-	color: var(--np-muted);
-}
-
-.np-edition-btn {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.45rem;
-	padding: 0.35rem 0.75rem;
-	background: transparent;
-	border: 1.5px solid var(--np-ink);
-	border-radius: 999px;
-	font-family: var(--np-label);
-	font-size: 0.75rem;
-	font-weight: 700;
-	letter-spacing: 0.05em;
-	text-transform: uppercase;
-	color: var(--np-ink);
-	cursor: pointer;
-	transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-@media (pointer: coarse) {
-	.np-edition-btn {
-		min-height: 44px;
-	}
-}
-
-.np-edition-btn:hover {
-	background: var(--np-paper-deep);
-}
-
-.np-edition-btn.is-active {
-	background: var(--np-ink);
-	color: var(--np-paper);
-}
-
-.np-edition-swatch {
-	width: 0.85rem;
-	height: 0.85rem;
-	border: 1.5px solid currentColor;
-	border-radius: 50%;
-}
-
-/* The swatches keep their own colours in either edition, so each button
-   always previews what it switches to. */
-.np-edition-colour .np-edition-swatch {
-	background: conic-gradient(#1a5aa6 0 25%, #c0262d 0 50%, #f2b705 0 75%, #2b7a4b 0);
-}
-
-.np-edition-bw .np-edition-swatch {
-	background: linear-gradient(90deg, #111 50%, #fff 50%);
-}
-
-@media (max-width: 640px) {
-	.np-edition-label {
-		display: none;
-	}
-}
-
 /* ---------- Black & white print edition ---------- */
 
 /* Modelled on a stark broadsheet: white paper, true black ink, heavy black
-   rules, typewriter-style labels, and outlined boxes with square corners. No
+   rules and outlined boxes with square corners. No
    grey fills, no textures, no shadows — contrast comes from ink and rules. */
 html[data-edition='bw'] {
 	--np-paper: #ffffff;
@@ -3576,7 +3042,6 @@ html[data-edition='bw'] {
 	--np-muted: #555555;
 	--np-hairline: rgba(13, 13, 13, 0.3);
 	--np-accent: #0d0d0d;
-	--np-label: 'Space Mono', 'IBM Plex Mono', ui-monospace, Menlo, monospace;
 
 	--c-front: #0d0d0d;
 	--c-about: #0d0d0d;
@@ -3586,6 +3051,19 @@ html[data-edition='bw'] {
 	--c-skills: #0d0d0d;
 	--c-contact: #0d0d0d;
 	--c-highlight: #0d0d0d;
+	--c-action: #0d0d0d;
+	--c-status: #0d0d0d;
+	--c-worse: #0d0d0d;
+	--np-band: rgba(13, 13, 13, 0.04);
+
+	--d-blue: #0d0d0d;
+	--d-amber: #6b6b6b;
+	--d-compare: #858585;
+	--d-compare-2: #d0d0d0;
+	--d-quiet: #d0d0d0;
+	--d-quiet-edge: #6e6e6e;
+	--p-ochre: #0d0d0d;
+	--p-plum: #0d0d0d;
 }
 
 html[data-edition='bw'] body,
@@ -3603,8 +3081,9 @@ html[data-edition='bw'] *:not(.lbd-device *)::after {
 	box-shadow: none !important;
 }
 
-/* The LookBack phone (.lbd-device) is the app's own screen, so it keeps its shape. */
-html[data-edition='bw'] *:not(.rd-face):not(.rd-balloon):not(.np-ab-chapter-no):not(.np-edition-swatch):not(.np-ticker-label i):not(.askme-dot):not(.lbd-device):not(.lbd-device *) {
+/* The LookBack phone (.lbd-device) and the front page's (.np-app-phone) are the app's own screen,
+   so they keep their shape. */
+html[data-edition='bw'] *:not(.rd-face):not(.rd-balloon):not(.np-ab-chapter-no):not(.np-ticker-label i):not(.askme-dot):not(.lbd-device):not(.lbd-device *):not(.np-app-phone):not([data-film='phone']):not([data-film='phone2']) {
 	border-radius: 0 !important;
 }
 
@@ -3661,7 +3140,7 @@ html[data-edition='bw'] .np-hero-photo-frame {
 	border: 2px solid #0d0d0d;
 }
 
-/* Section labels print as outlined, typewriter-set tags. */
+/* Section labels print as outlined tags. */
 html[data-edition='bw'] .reader .fh-eyebrow {
 	background: #ffffff;
 	border: 1.5px solid #0d0d0d;
@@ -3701,7 +3180,6 @@ html[data-edition='bw'] .reader .rd-balloon {
 /* Photos, project images and charts print in greyscale. */
 html[data-edition='bw'] img,
 html[data-edition='bw'] .reader svg,
-html[data-edition='bw'] .projects-preview,
 html[data-edition='bw'] .fh-chart-figure,
 html[data-edition='bw'] .fh-image-figure {
 	filter: grayscale(1) contrast(1.08);
@@ -3744,12 +3222,6 @@ html[data-edition='bw'] .np-sticker-open {
 html[data-edition='bw'] .np-ask .askme-bar:focus-within {
 	box-shadow: none !important;
 	outline: 2px solid #0d0d0d;
-}
-
-html[data-edition='bw'] .np-story .preview-check,
-html[data-edition='bw'] .np-story .preview-estimate-up strong,
-html[data-edition='bw'] .np-story .preview-estimate-down strong {
-	color: #0d0d0d;
 }
 
 html[data-edition='bw'] ::selection {
@@ -3803,12 +3275,12 @@ html[data-edition='bw'] .np-rec-numbers {
 }
 
 .np-ab-stat dd {
-	font-size: clamp(2.2rem, 3.6vw, 2.9rem);
+	font-size: var(--t-h2);
 	color: var(--tone);
 }
 
 .np-ab-stat dt {
-	font-size: 0.85rem;
+	font-size: var(--t-small);
 	color: var(--np-muted);
 }
 
@@ -3869,9 +3341,9 @@ html[data-edition='bw'] .np-rec-numbers {
 	border: 0;
 	border-radius: 0;
 	font-family: var(--np-label);
-	font-size: 0.75rem;
+	font-size: var(--t-label);
 	font-weight: 800;
-	letter-spacing: 0.1em;
+	letter-spacing: 0.07em;
 	text-transform: uppercase;
 	color: var(--tone);
 }
@@ -3881,20 +3353,20 @@ html[data-edition='bw'] .np-rec-numbers {
 }
 
 .np-ab-chapter-head h4 {
-	font-size: clamp(1.45rem, 2.4vw, 1.8rem);
+	font-size: var(--t-h3);
 	font-weight: 800;
 	line-height: 1.12;
 }
 
 .np-ab-chapter > p {
 	padding: 0;
-	font-size: 1.08rem;
+	font-size: var(--t-body);
 	line-height: 1.75;
 }
 
 .np-ab-rest p {
 	margin: 0.9rem 0 0;
-	font-size: 1.08rem;
+	font-size: var(--t-body);
 	line-height: 1.75;
 	color: var(--np-ink-soft);
 }
@@ -3902,9 +3374,9 @@ html[data-edition='bw'] .np-rec-numbers {
 .np-ab-chapter > p::first-letter {
 	float: left;
 	margin: 0.08em 0.1em 0 0;
-	font-family: var(--np-dropcap);
+	font-family: var(--np-display);
 	font-size: 3.4em;
-	font-weight: 900;
+	font-weight: 800;
 	line-height: 0.8;
 	color: var(--tone);
 }
@@ -3928,8 +3400,8 @@ html[data-edition='bw'] .np-rec-numbers {
 	padding: 1rem 0 0.6rem;
 	background: transparent;
 	border-bottom: 3px solid var(--np-ink);
-	font-size: 0.78rem;
-	letter-spacing: 0.12em;
+	font-size: var(--t-label);
+	letter-spacing: 0.07em;
 	color: var(--np-ink);
 }
 
@@ -3947,132 +3419,11 @@ html[data-edition='bw'] .np-rec-numbers {
 
 /* ---------- Projects ---------- */
 
-.np-story-grid {
-	column-gap: 0;
-	row-gap: 2.6rem;
-	padding: 0;
-}
-
-.np-card {
-	position: relative;
-	padding: 1rem 0 0;
-	background: transparent;
-	border: 0;
-	border-top: 1px solid var(--np-ink);
-	box-shadow: none;
-	transform: none;
-	transition: none;
-}
-
 /* Hover only underlines the headline; nothing moves or reflows. */
-.np-card:hover {
-	box-shadow: none;
-	transform: none;
-}
-
-.np-card::before {
-	content: '';
-	position: absolute;
-	top: -3px;
-	left: 0;
-	width: 4rem;
-	height: 5px;
-	background: var(--tone);
-}
 
 /* Column rules between stories on wide screens. */
-@media (min-width: 720px) and (max-width: 1079px) {
-	.np-story-grid {
-		column-gap: 2rem;
-	}
-}
-
-@media (min-width: 1080px) {
-	.np-card {
-		padding-left: 1.6rem;
-		padding-right: 1.6rem;
-	}
-
-	.np-card::before {
-		left: 1.6rem;
-	}
-
-	.np-card.is-row-start {
-		padding-left: 0;
-	}
-
-	.np-card.is-row-start::before {
-		left: 0;
-	}
-
-	.np-card:not(.is-row-start) {
-		border-left: 1px solid var(--np-hairline);
-	}
-
-	.np-card-featured:not(.is-row-start),
-	.np-card-brief:nth-child(3n + 2) {
-		padding-right: 0;
-	}
-}
-
-.np-card > * {
-	margin-left: 0;
-	margin-right: 0;
-}
-
-.np-card > .np-card-head {
-	padding: 0 0 0.5rem;
-	background: transparent;
-	border: 0;
-	color: var(--tone);
-}
-
-.np-card-metric {
-	padding: 0.2rem 0.55rem;
-	background: transparent;
-	border: 1.5px solid var(--np-ink);
-	border-radius: 0;
-	font-family: var(--np-label);
-	font-size: 0.72rem;
-	letter-spacing: 0.04em;
-	color: var(--np-ink);
-}
-
-.np-card-title {
-	margin-top: 0.2rem;
-}
-
-.np-card .projects-preview {
-	background: transparent;
-	border: 0;
-	border-top: 1px solid var(--np-ink);
-	border-bottom: 1px solid var(--np-hairline);
-}
-
-.np-card-finding {
-	padding: 0.1rem 0 0.1rem 0.9rem;
-	background: transparent;
-	border-left: 3px solid var(--tone);
-}
-
-.np-card-tools li {
-	padding: 0.2rem 0.5rem;
-	background: transparent;
-	border: 1px solid var(--np-hairline);
-	border-radius: 0;
-}
-
-.np-card > .np-card-links {
-	padding: 0.85rem 0 0;
-	border-top: 1px dashed var(--np-hairline);
-}
-
-.np-card-links .np-card-primary {
-	border-radius: 0;
-}
 
 /* Black & white keeps the black kicker bars and heavier top rules. */
-html[data-edition='bw'] .np-card,
 html[data-edition='bw'] .np-ab-chapter {
 	border-top: 2px solid #0d0d0d;
 }
@@ -4090,7 +3441,6 @@ html[data-edition='bw'] .np-ab-stats {
 
 /* ---------- Controls: square corners everywhere ---------- */
 
-.np-edition-btn,
 .np-hero-socials a {
 	border-radius: 0;
 }
@@ -4120,7 +3470,7 @@ html[data-edition='bw'] .np-ab-stats {
 .np-hero-tags li:nth-child(n) {
 	padding: 0.25rem 0.6rem;
 	border: 1px solid var(--np-hairline);
-	font-size: 0.78rem;
+	font-size: var(--t-label);
 	font-weight: 600;
 	letter-spacing: 0.07em;
 	color: var(--np-ink-soft);
@@ -4242,14 +3592,14 @@ html[data-edition='bw'] .np-ab-stats {
 	padding: 0;
 	background: transparent;
 	border: 0;
-	font-size: 0.76rem;
+	font-size: var(--t-label);
 	font-weight: 800;
-	letter-spacing: 0.08em;
+	letter-spacing: 0.07em;
 	color: var(--box, var(--np-ink));
 }
 
 .np-classified-lede {
-	font-size: 1.3rem;
+	font-size: var(--t-lead);
 	font-weight: 800;
 	line-height: 1.15;
 	color: var(--np-ink);
@@ -4272,7 +3622,7 @@ html[data-edition='bw'] .np-ab-stats {
 	padding: 0.15rem 0.45rem;
 	border: 1px solid var(--np-hairline);
 	font-family: var(--np-label);
-	font-size: 0.78rem;
+	font-size: var(--t-label);
 	line-height: 1.5;
 }
 
@@ -4358,7 +3708,7 @@ html[data-edition='bw'] .np-ab-stats {
 
 .np-letter-icon {
 	display: inline-flex;
-	font-size: 1rem;
+	font-size: var(--t-body);
 }
 
 /* Hovering anywhere on the story underlines its headline, like the other
@@ -4384,35 +3734,13 @@ html[data-edition='bw'] .np-ab-stats {
 .np-letter-detail {
 	margin-top: 0;
 	text-transform: none;
-	letter-spacing: 0.02em;
+	letter-spacing: 0;
 	overflow-wrap: anywhere;
 }
 
 .np-letter-detail span {
 	text-transform: uppercase;
 	letter-spacing: 0.07em;
-}
-
-.np-letter-copy {
-	padding: 0;
-	background: none;
-	border: 0;
-	font-family: var(--np-label);
-	font-size: 0.78rem;
-	font-weight: 600;
-	letter-spacing: 0.07em;
-	text-transform: uppercase;
-	color: var(--np-muted);
-	text-decoration: underline;
-	text-decoration-color: var(--np-hairline);
-	text-underline-offset: 4px;
-	cursor: pointer;
-	transition: color 0.15s ease, text-decoration-color 0.15s ease;
-}
-
-.np-letter-copy:hover {
-	color: var(--np-accent);
-	text-decoration-color: currentColor;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -4443,7 +3771,7 @@ html[data-edition='bw'] .np-letter::before {
 	padding: 0;
 	list-style: none;
 	font-family: var(--np-label);
-	font-size: 0.8rem;
+	font-size: var(--t-small);
 	letter-spacing: 0.04em;
 	color: var(--np-ink-soft);
 }
@@ -4482,9 +3810,9 @@ html[data-edition='bw'] .np-letter::before {
 	padding-top: 0.9rem;
 	border-top: 1px solid var(--np-ink);
 	font-family: var(--np-label);
-	font-size: 0.8rem;
+	font-size: var(--t-small);
 	font-weight: 700;
-	letter-spacing: 0.08em;
+	letter-spacing: 0.07em;
 	text-transform: uppercase;
 	color: var(--tone);
 }
@@ -4507,7 +3835,7 @@ html[data-edition='bw'] .np-letter::before {
 	max-width: 58rem;
 	margin: 0;
 	font-family: var(--np-body);
-	font-size: clamp(1.15rem, 1.8vw, 1.35rem);
+	font-size: var(--t-h3);
 	line-height: 1.6;
 	color: var(--np-ink-soft);
 }
@@ -4515,9 +3843,9 @@ html[data-edition='bw'] .np-letter::before {
 .np-resume-lede::first-letter {
 	float: left;
 	margin: 0.08em 0.1em 0 0;
-	font-family: var(--np-dropcap);
+	font-family: var(--np-display);
 	font-size: 3.4em;
-	font-weight: 900;
+	font-weight: 800;
 	line-height: 0.8;
 	color: var(--c-front);
 }
@@ -4572,7 +3900,7 @@ html[data-edition='bw'] .np-letter::before {
 	gap: 0.2rem 1rem;
 	margin: 0 0 0.3rem;
 	font-family: var(--np-label);
-	font-size: 0.78rem;
+	font-size: var(--t-label);
 	font-weight: 600;
 	letter-spacing: 0.07em;
 	text-transform: uppercase;
@@ -4604,7 +3932,7 @@ html[data-edition='bw'] .np-letter::before {
 .np-resume-title {
 	margin: 0 0 0.7rem;
 	font-family: var(--np-display);
-	font-size: 1.35rem;
+	font-size: var(--t-h3);
 	font-weight: 700;
 	line-height: 1.2;
 	color: var(--np-ink);
@@ -4612,7 +3940,7 @@ html[data-edition='bw'] .np-letter::before {
 
 .np-resume-points li {
 	margin-bottom: 0.45rem;
-	font-size: 1rem;
+	font-size: var(--t-body);
 	line-height: 1.6;
 }
 
@@ -4623,7 +3951,7 @@ html[data-edition='bw'] .np-letter::before {
 .np-resume-period {
 	margin: -0.4rem 0 0.9rem;
 	font-family: var(--np-label);
-	font-size: 0.78rem;
+	font-size: var(--t-label);
 	letter-spacing: 0.07em;
 	text-transform: uppercase;
 	color: var(--np-muted);
@@ -4638,8 +3966,8 @@ html[data-edition='bw'] .np-letter::before {
 
 .np-resume-gpa strong {
 	font-family: var(--np-display);
-	font-size: 2.6rem;
-	font-weight: 900;
+	font-size: var(--t-h1);
+	font-weight: 800;
 	line-height: 1;
 	font-variant-numeric: lining-nums;
 	color: var(--tone);
@@ -4647,7 +3975,7 @@ html[data-edition='bw'] .np-letter::before {
 
 .np-resume-gpa span {
 	font-family: var(--np-label);
-	font-size: 0.78rem;
+	font-size: var(--t-label);
 	font-weight: 600;
 	letter-spacing: 0.07em;
 	text-transform: uppercase;
@@ -4657,9 +3985,9 @@ html[data-edition='bw'] .np-letter::before {
 .np-resume-label {
 	margin: 0.9rem 0 0.1rem;
 	font-family: var(--np-label);
-	font-size: 0.74rem;
+	font-size: var(--t-label);
 	font-weight: 700;
-	letter-spacing: 0.08em;
+	letter-spacing: 0.07em;
 	text-transform: uppercase;
 	color: var(--tone);
 }
@@ -5103,7 +4431,7 @@ html[data-edition='bw'] .np-intro-fx {
 	font-size: 12px;
 	font-weight: 700;
 	line-height: 1;
-	letter-spacing: 0.13em;
+	letter-spacing: 0.07em;
 	text-transform: uppercase;
 	color: var(--np-muted);
 }
@@ -5117,13 +4445,8 @@ html[data-edition='bw'] .np-intro-fx {
 }
 
 .np-intro-plate {
-	width: max-content;
-	margin: 6px auto 10px;
-	font-family: var(--np-plate);
-	font-size: clamp(34px, 7vw, 108px);
-	line-height: 1.1;
-	white-space: nowrap;
-	color: var(--np-ink);
+	width: min(100%, 84rem);
+	margin: 10px auto 12px;
 	transform-origin: 50% 50%;
 	will-change: transform;
 }
@@ -5151,7 +4474,7 @@ html[data-edition='bw'] .np-intro-fx {
 	margin: 0;
 	font-family: var(--np-display);
 	font-size: clamp(44px, 8vw, 120px);
-	font-weight: 900;
+	font-weight: 800;
 	line-height: 1;
 	letter-spacing: -0.01em;
 	color: var(--np-ink);
@@ -5215,7 +4538,7 @@ html[data-edition='bw'] .np-intro-fx {
 	font-size: 12px;
 	font-weight: 700;
 	line-height: 1;
-	letter-spacing: 0.14em;
+	letter-spacing: 0.07em;
 	text-transform: uppercase;
 	cursor: pointer;
 }
@@ -5227,17 +4550,6 @@ html[data-edition='bw'] .np-intro-fx {
 }
 
 @media (max-width: 700px) {
-	/* Wrap the nameplate exactly as the real masthead does on phones. */
-	.np-intro-plate {
-		width: auto;
-		max-width: 100%;
-		margin: 0.35rem 0 0.55rem;
-		font-size: clamp(2.2rem, 7.2vw, 5.6rem);
-		line-height: 1;
-		text-align: center;
-		white-space: normal;
-	}
-
 	.np-intro-ear {
 		font-size: 10px;
 	}
@@ -5275,7 +4587,7 @@ html[data-edition='bw'] .np-intro-fx {
 .pj-video figcaption {
 	margin-top: 0.6rem;
 	font-family: var(--np-body);
-	font-size: 0.88rem;
+	font-size: var(--t-small);
 	font-style: italic;
 	text-align: center;
 	color: var(--np-muted);
@@ -5323,7 +4635,7 @@ html[data-edition='bw'] .np-intro-fx {
 .pj-video-placeholder p {
 	margin: 0;
 	font-family: var(--np-label);
-	font-size: 0.95rem;
+	font-size: var(--t-body);
 	color: var(--rd-muted, var(--np-muted));
 }
 
@@ -5440,9 +4752,9 @@ html[data-edition='bw'] .np-intro-fx {
 	box-shadow: 4px 4px 0 var(--np-ink);
 	transform: translateX(-50%) rotate(-2deg);
 	font-family: var(--np-label);
-	font-size: 0.7rem;
+	font-size: var(--t-label);
 	font-weight: 800;
-	letter-spacing: 0.12em;
+	letter-spacing: 0.07em;
 	text-transform: uppercase;
 	color: var(--np-ink);
 	white-space: nowrap;
@@ -5465,7 +4777,7 @@ html[data-edition='bw'] .np-intro-fx {
 	border: 2px solid var(--np-ink);
 	border-radius: 50%;
 	color: #fff;
-	font-size: 0.75rem;
+	font-size: var(--t-label);
 }
 
 .pj-video-start-icon svg {
@@ -5491,9 +4803,9 @@ html[data-edition='bw'] .np-intro-fx {
 	width: 1.9rem;
 	height: 1.9rem;
 	background: transparent;
-	border: 1px solid var(--rd-line, var(--np-hairline));
+	border: 1px solid var(--np-muted);
 	color: var(--np-ink);
-	font-size: 0.9rem;
+	font-size: var(--t-small);
 	cursor: pointer;
 }
 
@@ -5505,9 +4817,9 @@ html[data-edition='bw'] .np-intro-fx {
 
 .pj-video-time {
 	flex-shrink: 0;
-	font-size: 0.72rem;
+	font-size: var(--t-label);
 	font-weight: 700;
-	letter-spacing: 0.06em;
+	letter-spacing: 0.07em;
 	font-variant-numeric: tabular-nums;
 }
 
@@ -5685,7 +4997,8 @@ html:not([data-edition='bw']) .np-sections {
 	left: var(--ba-split, 50%);
 	width: 3px;
 	margin-left: -1.5px;
-	background: #ff3b21;
+	background: #fff; /* white in a dark edge, so it shows on any picture */
+	box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.75);
 	pointer-events: none;
 }
 
@@ -5698,7 +5011,7 @@ html:not([data-edition='bw']) .np-sections {
 	height: 30px;
 	margin: -15px 0 0 -15px;
 	border-radius: 50%;
-	background: #ff3b21;
+	background: #fff;
 	box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.55);
 }
 
@@ -5707,8 +5020,8 @@ html:not([data-edition='bw']) .np-sections {
 	top: 10px;
 	padding: 3px 9px;
 	border-radius: 999px;
-	font: 600 0.62rem/1.4 var(--font-sans, system-ui), sans-serif;
-	letter-spacing: 0.08em;
+	font: 600 var(--t-label)/1.4 var(--np-label);
+	letter-spacing: 0.07em;
 	text-transform: uppercase;
 	pointer-events: none;
 }
@@ -5721,8 +5034,8 @@ html:not([data-edition='bw']) .np-sections {
 
 .ba-tag-after {
 	right: 10px;
-	background: #ff3b21;
-	color: #fff;
+	background: #fff;
+	color: #161412;
 }
 
 .ba-range {
@@ -5744,14 +5057,14 @@ html:not([data-edition='bw']) .np-sections {
 
 .reader .ba-figure figcaption {
 	margin-top: 0.55rem;
-	font-size: 0.82rem;
+	font-size: var(--t-small);
 	line-height: 1.45;
 	color: var(--np-muted, #5b544a);
 	text-align: center;
 }
 
 .ba-hint {
-	font-size: 0.85rem;
+	font-size: var(--t-small);
 	color: var(--np-muted, #5b544a);
 	margin: 0.4rem 0 0;
 }

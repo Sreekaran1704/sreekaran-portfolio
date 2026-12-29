@@ -1,4 +1,5 @@
 import AppBanner from '../components/shared/AppBanner';
+import Byline from '../components/home/Byline';
 import ProjectsGrid from '../components/projects/ProjectsGrid';
 import ArticlesGrid from '../components/articles/ArticlesGrid';
 import Skills from '../components/about/Skills';
@@ -6,20 +7,25 @@ import Experience from '../components/about/Experience';
 import PagesMetaHead from '../components/PagesMetaHead';
 import AboutMe from '../components/about/AboutMeBio';
 import ContactDetails from '../components/contact/ContactDetails';
-import DeliveryIntro from '../components/home/DeliveryIntro';
+import { getProjectCards } from '../lib/projectCards';
 
-export default function Home() {
+// The paper reads as a story: the strongest work, how it was made, then the
+// person. The proof is not a section: each number sits beside its own work.
+export default function Home({ projects }) {
 	return (
 		<div>
 			<PagesMetaHead title="Sreekaran Reddy" />
-			<DeliveryIntro />
 
 			<section id="home">
 				<AppBanner />
 			</section>
 
+			<section id="byline">
+				<Byline />
+			</section>
+
 			<section id="projects">
-				<ProjectsGrid />
+				<ProjectsGrid projects={projects} />
 			</section>
 
 			<section id="experience">
@@ -43,4 +49,8 @@ export default function Home() {
 			</section>
 		</div>
 	);
+}
+
+export function getStaticProps() {
+	return { props: { projects: getProjectCards() } };
 }

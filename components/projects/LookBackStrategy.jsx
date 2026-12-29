@@ -17,7 +17,7 @@ const products = [
 	['Google Photos', 'Substitute · Android', 'https://support.google.com/photos/answer/9454489?hl=en&co=GENIE.Platform%3DAndroid',
 		'Start with photos already in the library.', 'Featured memories resurface photos. People can hide particular dates.',
 		'I can already find an old picture on my phone. I wanted to hear the voice behind the camera too.'],
-	['LookBack', 'Android · 2.0', null,
+	['Lettersplus', 'Android', null,
 		'Save one editable page per day with words, a picture or a recording.', 'An anniversary letter opens onto the original page with space for a reply.',
 		'I kept one page per day. The trade-off is that two completely different memories from the same day share a page.'],
 ];
@@ -27,7 +27,7 @@ export function CompetitiveReview() {
 		<p className={s.copy}>I looked at five products through the same everyday situation. If I save something tonight, how will I come across it again, and what will I be able to do when I find it?</p>
 		<p className={s.note}>I revisited these products in December 2026. Each name links to the feature I reviewed.</p>
 		<table className={s.matrix} aria-label="Competitive analysis of memory and journaling products">
-			<thead><tr>{['Product', 'How capture starts', 'How a memory returns', 'What I chose for LookBack'].map(label => <th key={label} scope="col">{label}</th>)}</tr></thead>
+			<thead><tr>{['Product', 'How capture starts', 'How a memory returns', 'What I chose for Lettersplus'].map(label => <th key={label} scope="col">{label}</th>)}</tr></thead>
 			<tbody>{products.map(([name, kind, url, input, output, takeaway]) =>
 				<tr key={name}>
 					<th scope="row">{url ? <a href={url}>{name} ↗</a> : name}<small>{kind}</small></th>

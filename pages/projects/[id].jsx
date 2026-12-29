@@ -2,13 +2,20 @@ import { FiArrowLeft, FiArrowUpRight, FiDownload } from 'react-icons/fi';
 import PagesMetaHead from '../../components/PagesMetaHead';
 import { ReadingSection, StoryContents } from '../../components/reading/ReadingKit';
 import { projectsData } from '../../data/projectsData';
+import { caseStudies } from '../../data/caseStudies';
 import { projectNotes } from '../../data/projectNotes';
 import Link from 'next/link';
 import ProjectVideo from '../../components/projects/ProjectVideo';
-import ConnectHeadDemo from '../../components/projects/ConnectHeadDemo';
-import LookBackStudy from '../../components/projects/LookBackStudy';
-import DiaryOpening from '../../components/projects/lookback/DiaryOpening';
+import dynamic from 'next/dynamic';
+import { CaseBrief, WorkingBoard } from '../../components/projects/CaseBrief';
+import ReadingTime from '../../components/reading/ReadingTime';
 import BeforeAfterGroup from '../../components/projects/BeforeAfter';
+
+const OWN_PAGE = ['connect-head-sony-ult-wear', 'market-pulse-job-market-intelligence', 'genre-controlled-story-generation-qlora', 'medpredicts-hospital-readmission-forecasting', 'nothing-x-one-handed-redesign', 'southwest-assigned-seating', 'photocull', 'fanhouse-membership-analysis', 'loan-default-forecasting'];
+
+// Each of these belongs to one project, so only that project's page loads it.
+const LookBackStudy = dynamic(() => import('../../components/projects/LookBackStudy'));
+const DiaryOpening = dynamic(() => import('../../components/projects/lookback/DiaryOpening'));
 
 // Some data strings carry a literal "&amp;".
 const decode = (text = '') => text.replace(/&amp;/g, '&');
@@ -31,7 +38,7 @@ function DetailText({ text }) {
 		});
 }
 
-function ProjectSingle({ project }) {
+function ProjectSingle({ project, study }) {
 	const info = project.ProjectInfo;
 	const tech = info.Technologies[0];
 	const note = projectNotes[project.url];
@@ -68,7 +75,7 @@ function ProjectSingle({ project }) {
 	);
 
 	if (media?.demo === 'lookback') {
-		return <LookBackStudy project={project} links={projectLinks} />;
+		return <LookBackStudy project={project} study={study} links={projectLinks} />;
 	}
 
 	return (
@@ -88,7 +95,7 @@ function ProjectSingle({ project }) {
 					<span className="fh-eyebrow">{project.category}</span>
 					<h1 className="fh-hero-title">{decode(project.ProjectHeader.title)}</h1>
 					<p className="fh-hero-byline">
-						{project.ProjectHeader.publishDate} · {decode(project.ProjectHeader.tags)}
+						{project.ProjectHeader.publishDate} · {decode(project.ProjectHeader.tags)}<ReadingTime url={project.url} />
 					</p>
 
 					{!hasDiaryOpening && projectLinks}
@@ -106,43 +113,11 @@ function ProjectSingle({ project }) {
 					</>
 				)}
 
-				{/* Everything a skimming reader needs, before any section is opened. */}
-				<section className="rd-glance" aria-label="At a glance">
-					{note?.finding && (
-						<div className="rd-tldr">
-							<h2>Key finding</h2>
-							<p>{note.finding}</p>
-						</div>
-					)}
-
-					<div className="rd-glance-grid">
-						<div>
-							<h2 className="rd-glance-heading">{info.ObjectivesHeading}</h2>
-							<p className="rd-objective">{decode(info.ObjectivesDetails)}</p>
-							{/* The tools sit under the objective, beside the facts, so the two columns end close together. */}
-							<ul className="rd-tools" aria-label={tech.title}>
-								{tech.techs.map((name) => (
-									<li key={name}>{name}</li>
-								))}
-							</ul>
-						</div>
-
-						<dl className="rd-facts">
-							{info.CompanyInfo.map((item) => (
-								<div key={item.id ?? item.title}>
-									<dt>{item.title}</dt>
-									<dd>{decode(item.details)}</dd>
-								</div>
-							))}
-						</dl>
-					</div>
-
-				</section>
+				<CaseBrief study={study} />
 
 				{media && (
 					<section className="pj-media" aria-label="Video and screenshots">
 						{media.video && <ProjectVideo video={media.video} />}
-						{media.demo === 'connect-head' && <ConnectHeadDemo />}
 						{media.compare?.length > 0 && <BeforeAfterGroup items={media.compare} />}
 
 						{media.images?.length > 0 && (
@@ -159,6 +134,30 @@ function ProjectSingle({ project }) {
 						{media.note && <p className="pj-media-note">{media.note}</p>}
 					</section>
 				)}
+
+				<WorkingBoard study={study} />
+
+				<section className="rd-glance" aria-label="Project facts">
+					<div className="rd-glance-grid">
+						<div>
+							<h2 className="rd-glance-heading">{tech.title}</h2>
+							<ul className="rd-tools">
+								{tech.techs.map((name) => (
+									<li key={name}>{name}</li>
+								))}
+							</ul>
+						</div>
+
+						<dl className="rd-facts">
+							{info.CompanyInfo.map((item) => (
+								<div key={item.id ?? item.title}>
+									<dt>{item.title}</dt>
+									<dd>{decode(item.details)}</dd>
+								</div>
+							))}
+						</dl>
+					</div>
+				</section>
 
 				<StoryContents label={info.ProjectDetailsHeading || 'In this story'} />
 
@@ -177,23 +176,20 @@ function ProjectSingle({ project }) {
 	);
 }
 
-export async function getServerSideProps({ query }) {
-	const { id } = query;
-	const project = projectsData.find(
-		(project) => project.url === id || project.id === parseInt(id)
-	);
-
-	if (!project) {
-		return {
-			notFound: true,
-		};
-	}
-
+// Projects with a file of their own under pages/projects are not built here.
+export function getStaticPaths() {
 	return {
-		props: {
-			project,
-		},
+		paths: projectsData.filter((project) => project.ProjectInfo.ProjectDetails && !OWN_PAGE.includes(project.url)).map((project) => ({ params: { id: project.url } })),
+		// Older links used the project's number; those are built the first time they are asked for.
+		fallback: 'blocking',
 	};
+}
+
+export function getStaticProps({ params }) {
+	const project = projectsData.find((item) => item.url === params.id || String(item.id) === params.id);
+	if (!project) return { notFound: true };
+	if (project.url !== params.id) return { redirect: { destination: `/projects/${project.url}`, permanent: true } };
+	return { props: { project, study: caseStudies[project.url] ?? null } };
 }
 
 export default ProjectSingle;

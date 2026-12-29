@@ -1,59 +1,47 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/router';
-import {
-	FiArrowLeft,
-	FiBookOpen,
-	FiBriefcase,
-	FiChevronLeft,
-	FiChevronRight,
-	FiCpu,
-	FiEdit3,
-	FiFileText,
-	FiFolder,
-	FiHome,
-	FiMail,
-	FiMoreHorizontal,
-	FiUser,
-} from 'react-icons/fi';
+import { FiChevronLeft, FiChevronRight } from 'react-icons/fi';
 import EditionToggle from './EditionToggle';
+import Nameplate from './Nameplate';
+import { BackIcon, BagIcon, CapIcon, FilesIcon, LetterIcon, MoreIcon, NibIcon, PageIcon, PaperIcon, PortraitIcon, TypeIcon } from './TabIcons';
 
 // On a phone, `primary` links sit in the tab bar and the rest open from More.
 const navLinks = [
-	{ name: 'Front Page', href: '/#home', tone: 'front', Icon: FiHome, primary: true, page: 'A1' },
-	{ name: 'Projects', href: '/#projects', tone: 'projects', Icon: FiFolder, primary: true, page: 'B1' },
-	{ name: 'Experience', href: '/#experience', tone: 'experience', Icon: FiBriefcase, primary: true, page: 'C1' },
-	{ name: 'About', href: '/#about', tone: 'about', Icon: FiUser, page: 'D1' },
-	{ name: 'Writing', href: '/#articles', tone: 'writing', Icon: FiEdit3, primary: true, page: 'E1' },
-	{ name: 'Skills', href: '/#skills', tone: 'skills', Icon: FiCpu, page: 'F1' },
-	{ name: 'Contact', href: '/#contact', tone: 'contact', Icon: FiMail, page: 'G1' },
+	{ name: 'Front Page', href: '/#home', tone: 'front', Icon: PaperIcon, primary: true, page: 'A1' },
+	{ name: 'Projects', href: '/#projects', tone: 'projects', Icon: FilesIcon, primary: true, page: 'B1' },
+	{ name: 'Experience', href: '/#experience', tone: 'experience', Icon: BagIcon, primary: true, page: 'C1' },
+	{ name: 'About', href: '/#about', tone: 'about', Icon: PortraitIcon, page: 'D1' },
+	{ name: 'Writing', href: '/#articles', tone: 'writing', Icon: NibIcon, primary: true, page: 'E1' },
+	{ name: 'Skills', href: '/#skills', tone: 'skills', Icon: TypeIcon, page: 'F1' },
+	{ name: 'Contact', href: '/#contact', tone: 'contact', Icon: LetterIcon, page: 'G1' },
 ];
 
 // The resume is its own edition of the paper, with its own sections. Each
 // link keeps the desk colour its section uses on the page.
 const resumeLinks = [
-	{ name: 'Summary', href: '/resume#summary', tone: 'front', Icon: FiFileText, primary: true },
-	{ name: 'Experience', href: '/resume#experience', tone: 'experience', Icon: FiBriefcase, primary: true },
-	{ name: 'Projects', href: '/resume#projects', tone: 'projects', Icon: FiFolder, primary: true },
-	{ name: 'Education', href: '/resume#education', tone: 'about', Icon: FiBookOpen, primary: true },
-	{ name: 'Skills', href: '/resume#skills', tone: 'skills', Icon: FiCpu },
-	{ name: '← Portfolio', tabName: 'Portfolio', href: '/', tone: 'contact', Icon: FiArrowLeft },
+	{ name: 'Summary', href: '/resume#summary', tone: 'front', Icon: PageIcon, primary: true },
+	{ name: 'Experience', href: '/resume#experience', tone: 'experience', Icon: BagIcon, primary: true },
+	{ name: 'Projects', href: '/resume#projects', tone: 'projects', Icon: FilesIcon, primary: true },
+	{ name: 'Education', href: '/resume#education', tone: 'about', Icon: CapIcon, primary: true },
+	{ name: 'Skills', href: '/resume#skills', tone: 'skills', Icon: TypeIcon },
+	{ name: '← Portfolio', tabName: 'Portfolio', href: '/', tone: 'contact', Icon: BackIcon },
 ];
 
 const editions = {
 	portfolio: {
 		links: navLinks,
 		home: '/',
-		nameplate: 'The Sreekaran Reddy Portfolio',
-		mark: 'The S.R. Portfolio',
+		plate: 'portfolio',
+		mark: 'Sreekaran Reddy Portfolio',
 		ear: 'Late Edition',
 		earNote: 'M.S. Computer Science · 3.97 GPA',
 	},
 	resume: {
 		links: resumeLinks,
 		home: '/resume',
-		nameplate: 'The Sreekaran Résumé',
-		mark: 'The S.R. Résumé',
+		plate: 'resume',
+		mark: 'Sreekaran Résumé',
 		ear: 'Special Edition',
 		earNote: 'Data Scientist · 3.97 GPA',
 	},
@@ -100,12 +88,22 @@ function AppMasthead() {
 		};
 	}, []);
 	const closeMore = () => setMoreOpen(false);
+	// A pressed link marks its section at once and holds it there while the page
+	// scrolls, so the marker doesn't flash across every section on the way.
+	const heading = useRef(null);
+	const goTo = (event, href) => {
+		if (router.pathname !== edition.home || !sectionId(href)) return;
+		heading.current = { id: sectionId(href), until: event.timeStamp + 2000 };
+		setActiveSection(sectionId(href));
+	};
 	// The page turner in the stuck bar, as an e-paper keeps: the page the reader
 	// is on, with the pages either side a click away.
 	const pageIndex = Math.max(links.findIndex((link) => sectionId(link.href) === activeSection), 0);
 	const prevPage = links[pageIndex - 1];
 	const nextPage = links[pageIndex + 1];
 	const moreLinks = links.filter((link) => !link.primary);
+	// Which of the five phone tabs the marker sits behind: More is the last.
+	const tabIndex = links.filter((link) => link.primary).findIndex((link) => sectionId(link.href) === activeSection);
 	const activeMoreLink = moreLinks.find((link) => sectionId(link.href) === activeSection);
 	// Once the nameplate scrolls away, the section bar carries a small one.
 	useEffect(() => {
@@ -126,24 +124,36 @@ function AppMasthead() {
 				.filter(Boolean)
 				.sort((a, b) => a.offsetTop - b.offsetTop);
 			const marker = window.innerHeight * 0.3;
-			let current = '';
+			let current = sectionId(links[0].href);
 			for (const section of sections) {
 				if (section.getBoundingClientRect().top <= marker) current = section.id;
 			}
 			if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
 				current = sections[sections.length - 1]?.id || current;
 			}
+			const held = heading.current;
+			if (held && held.id !== current && performance.now() < held.until) return;
+			heading.current = null;
 			setActiveSection(current);
 		};
+		const onScrollEnd = () => { heading.current = null; updateActiveSection(); };
 		const onScroll = () => {
 			cancelAnimationFrame(frame);
 			frame = requestAnimationFrame(updateActiveSection);
 		};
+		// The reader taking over the scroll lets go of the held section.
+		const letGo = () => { heading.current = null; };
 		updateActiveSection();
+		window.addEventListener('wheel', letGo, { passive: true });
+		window.addEventListener('touchmove', letGo, { passive: true });
+		window.addEventListener('scrollend', onScrollEnd);
 		window.addEventListener('scroll', onScroll, { passive: true });
 		window.addEventListener('resize', onScroll);
 		return () => {
 			cancelAnimationFrame(frame);
+			window.removeEventListener('wheel', letGo);
+			window.removeEventListener('touchmove', letGo);
+			window.removeEventListener('scrollend', onScrollEnd);
 			window.removeEventListener('scroll', onScroll);
 			window.removeEventListener('resize', onScroll);
 		};
@@ -163,7 +173,22 @@ function AppMasthead() {
 		});
 	}, [activeSection]);
 
-	// The More grid closes on a browser back or forward as well as on a tap.
+	// The More row follows a finger down, and a long enough pull closes it.
+	const pull = useRef(null);
+	const onPullStart = (event) => { pull.current = event.touches[0].clientY; };
+	const onPull = (event) => {
+		if (pull.current === null) return;
+		const by = Math.max(0, event.touches[0].clientY - pull.current);
+		event.currentTarget.style.transform = by ? `translateY(${by}px)` : '';
+	};
+	const onPullEnd = (event) => {
+		const by = pull.current === null ? 0 : event.changedTouches[0].clientY - pull.current;
+		pull.current = null;
+		event.currentTarget.style.transform = '';
+		if (by > 56) closeMore();
+	};
+
+	// The More row closes on a browser back or forward as well as on a tap.
 	useEffect(() => {
 		const close = () => setMoreOpen(false);
 		router.events.on('routeChangeStart', close);
@@ -185,7 +210,7 @@ function AppMasthead() {
 		return () => document.removeEventListener('keydown', onKeyDown);
 	}, [moreOpen]);
 
-	// Tabbing out of the bar closes the grid too.
+	// Tabbing out of the bar closes the row too.
 	const onNavBlur = (event) => {
 		if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) closeMore();
 	};
@@ -207,7 +232,7 @@ function AppMasthead() {
 					</div>
 
 					<Link href={edition.home} className="np-nameplate" onClick={goHome}>
-						{edition.nameplate}
+						<Nameplate plate={edition.plate} fetchPriority="high" />
 					</Link>
 
 					<div className="np-mast-rule" aria-hidden="true" />
@@ -217,9 +242,9 @@ function AppMasthead() {
 			<nav className={`np-sections ${stuck ? 'is-stuck' : ''}`} aria-label="Sections" onBlur={onNavBlur}>
 				<div className="np-wrap np-sections-inner">
 					<Link href={edition.home} className="np-sections-mark" aria-hidden={!stuck} tabIndex={stuck ? 0 : -1} onClick={goHome}>
-						{edition.mark}
+						<Nameplate plate="name" size="small" alt={edition.mark} />
 					</Link>
-					<ul ref={tabsRef}>
+					<ul ref={tabsRef} data-marked={moreOpen || Boolean(activeSection)} style={{ '--tab': moreOpen || activeMoreLink ? 4 : Math.max(tabIndex, 0) }}>
 						{links.map((link) => {
 							const id = sectionId(link.href);
 							const isActive = Boolean(id) && activeSection === id;
@@ -233,7 +258,7 @@ function AppMasthead() {
 										href={link.href}
 										className={isActive ? 'is-active' : ''}
 										aria-current={isActive ? 'location' : undefined}
-										onClick={closeMore}
+										onClick={(event) => { goTo(event, link.href); closeMore(); }}
 									>
 										{/* On a phone this bar is a bottom tab bar (see mobile.css). */}
 										<span className="np-tab-icon" aria-hidden="true"><link.Icon /></span>
@@ -255,7 +280,7 @@ function AppMasthead() {
 								aria-controls="np-more-panel"
 								onClick={() => setMoreOpen((open) => !open)}
 							>
-								<span className="np-tab-icon" aria-hidden="true"><FiMoreHorizontal /></span>
+								<span className="np-tab-icon" aria-hidden="true"><MoreIcon /></span>
 								<span>More</span>
 							</button>
 						</li>
@@ -263,11 +288,11 @@ function AppMasthead() {
 					{router.pathname === '/' && (
 						<span className="np-page-turner">
 							{prevPage ? (
-								<Link href={prevPage.href} aria-label={`Previous page: ${prevPage.name}`}><FiChevronLeft aria-hidden="true" /></Link>
+								<Link href={prevPage.href} onClick={(event) => goTo(event, prevPage.href)} aria-label={`Previous page: ${prevPage.name}`}><FiChevronLeft aria-hidden="true" /></Link>
 							) : <span aria-hidden="true" />}
 							<span className="np-page-now">Page {links[pageIndex].page}</span>
 							{nextPage ? (
-								<Link href={nextPage.href} aria-label={`Next page: ${nextPage.name}`}><FiChevronRight aria-hidden="true" /></Link>
+								<Link href={nextPage.href} onClick={(event) => goTo(event, nextPage.href)} aria-label={`Next page: ${nextPage.name}`}><FiChevronRight aria-hidden="true" /></Link>
 							) : <span aria-hidden="true" />}
 						</span>
 					)}
@@ -276,7 +301,8 @@ function AppMasthead() {
 				{moreOpen && (
 					<>
 						<div className="np-more-scrim" aria-hidden="true" onClick={closeMore} />
-						<div id="np-more-panel" className="np-more-panel" role="group" aria-label="More sections">
+						<div id="np-more-panel" className="np-more-panel" role="group" aria-label="More sections" onTouchStart={onPullStart} onTouchMove={onPull} onTouchEnd={onPullEnd} onTouchCancel={onPullEnd}>
+							<i className="np-more-grip" aria-hidden="true" />
 							{moreLinks.map((link) => {
 								const isActive = link === activeMoreLink;
 								return (
@@ -286,10 +312,10 @@ function AppMasthead() {
 										className={`np-more-item ${isActive ? 'is-active' : ''}`}
 										style={{ '--c': `var(--c-${link.tone})` }}
 										aria-current={isActive ? 'location' : undefined}
-										onClick={closeMore}
+										onClick={(event) => { goTo(event, link.href); closeMore(); }}
 									>
-										<span className="np-more-icon" aria-hidden="true"><link.Icon /></span>
-										{link.tabName || link.name}
+										<span className="np-tab-icon" aria-hidden="true"><link.Icon /></span>
+										<span>{link.tabName || link.name}</span>
 									</Link>
 								);
 							})}

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { useRouter } from 'next/router';
 import SmogTruck, { SMOG_END_AT, SMOG_SWAP_AT } from './SmogTruck';
+import EditionWindow from './EditionWindow';
 import RainShower, { RAIN_END_AT, RAIN_REVEAL_AT } from './RainShower';
 
 // Switches the whole paper between the colour edition and a black & white
@@ -9,36 +10,17 @@ import RainShower, { RAIN_END_AT, RAIN_REVEAL_AT } from './RainShower';
 // paint by the script in _document so a returning reader never sees a flash.
 export const EDITION_KEY = 'np-edition';
 
-const EDITIONS = [
-	{ value: 'colour', label: 'Colour' },
-	{ value: 'bw', label: 'Black & White' },
-];
-
 function EditionToggle() {
 	const router = useRouter();
 	const [edition, setEdition] = useState('colour');
 	// Which little show is playing: 'rain' into colour, 'smog' into black & white.
 	const [show, setShow] = useState(null);
 	const showTimers = useRef([]);
-	const group = useRef(null);
-	const keepFocus = useRef(false);
 
 	useEffect(() => {
 		setEdition(document.documentElement.getAttribute('data-edition') === 'bw' ? 'bw' : 'colour');
 		return () => showTimers.current.forEach(clearTimeout);
 	}, []);
-
-	// On a phone the button just pressed hides once its edition is on, which
-	// would drop keyboard focus; hand it to the button that takes its place.
-	useEffect(() => {
-		if (!keepFocus.current) return;
-		keepFocus.current = false;
-		const focused = document.activeElement;
-		if (focused !== document.body && !group.current.contains(focused)) return;
-		[...group.current.querySelectorAll('button')]
-			.find((button) => button.offsetParent !== null)
-			?.focus({ preventScroll: true });
-	}, [edition]);
 
 	const apply = (value) => {
 		setEdition(value);
@@ -82,17 +64,20 @@ function EditionToggle() {
 			.finished.finally(() => root.removeAttribute('data-rain-reveal'));
 	};
 
-	const choose = (value) => {
-		keepFocus.current = true;
-		const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-		// Any tap during a show ends it on the edition just chosen: the same button
-		// skips ahead, the other one calls it off.
-		if (show || value === edition || reducedMotion) {
+	// One press sends the paper to its other edition. A press during a show skips
+	// to where it was heading.
+	const press = () => {
+		if (show) {
+			const heading = show === 'rain' ? 'colour' : 'bw';
 			stopShow();
-			apply(value);
+			apply(heading);
 			return;
 		}
-		const toColour = value === 'colour';
+		const toColour = edition === 'bw';
+		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			apply(toColour ? 'colour' : 'bw');
+			return;
+		}
 		setShow(toColour ? 'rain' : 'smog');
 		showTimers.current = [
 			setTimeout(toColour ? washInColour : () => apply('bw'), toColour ? RAIN_REVEAL_AT : SMOG_SWAP_AT),
@@ -101,23 +86,18 @@ function EditionToggle() {
 	};
 
 	return (
-		<div ref={group} className="np-edition" role="group" aria-label="Print edition">
+		<>
 			{show === 'rain' && <RainShower />}
 			{show === 'smog' && <SmogTruck />}
-			<span className="np-edition-label">Edition</span>
-			{EDITIONS.map((item) => (
-				<button
-					key={item.value}
-					type="button"
-					className={`np-edition-btn np-edition-${item.value} ${edition === item.value ? 'is-active' : ''}`}
-					aria-pressed={edition === item.value}
-					onClick={() => choose(item.value)}
-				>
-					<span className="np-edition-swatch" aria-hidden="true" />
-					{item.label}
-				</button>
-			))}
-		</div>
+			<button type="button" className="ed-switch" data-show={show || undefined} onClick={press}>
+				<EditionWindow />
+				{/* Both are here and edition.css shows the right one before React loads. */}
+				<span className="ed-words">
+					<span className="ed-when-colour"><strong>Color edition</strong> <small>Make it black &amp; white</small></span>
+					<span className="ed-when-bw"><strong>Black &amp; white edition</strong> <small>Bring back the color</small></span>
+				</span>
+			</button>
+		</>
 	);
 }
 

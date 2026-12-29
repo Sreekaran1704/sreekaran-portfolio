@@ -10,7 +10,7 @@
 .reader {
 	--rd-ink: var(--np-ink, #161412);
 	--rd-text: #2f2b26;
-	--rd-muted: #5b544a;
+	--rd-muted: var(--np-muted);
 	--rd-line: rgba(22, 20, 18, 0.16);
 	--rd-accent: var(--c-projects, #c0262d);
 	--rd-measure: 41rem;
@@ -21,10 +21,10 @@
 	padding-bottom: 5rem !important;
 }
 
-.reader [data-tone='blue'] { --tone: var(--c-front); }
-.reader [data-tone='red'] { --tone: var(--c-projects); }
-.reader [data-tone='purple'] { --tone: var(--c-writing); }
-.reader [data-tone='green'] { --tone: var(--c-experience); }
+.reader [data-tone='blue'] { --tone: var(--d-blue); }
+.reader [data-tone='ochre'] { --tone: var(--p-ochre); }
+.reader [data-tone='plum'] { --tone: var(--p-plum); }
+.reader [data-tone='ink'] { --tone: var(--np-ink-soft); }
 .reader [data-tone='gray'] { --tone: var(--np-muted); }
 
 /* ---------- Progress bar ---------- */
@@ -53,10 +53,10 @@
 	border: 0;
 	box-shadow: none;
 	font-family: var(--np-label);
-	font-size: 0.85rem;
+	font-size: var(--t-small);
 	font-style: normal;
 	font-weight: 700;
-	letter-spacing: 0.06em;
+	letter-spacing: 0.07em;
 	text-transform: uppercase;
 	color: var(--rd-muted);
 }
@@ -79,10 +79,10 @@
 	box-shadow: 3px 3px 0 var(--rd-ink);
 	transform: none;
 	font-family: var(--np-label);
-	font-size: 0.85rem;
+	font-size: var(--t-small);
 	font-style: normal;
 	font-weight: 700;
-	letter-spacing: 0.05em;
+	letter-spacing: 0.07em;
 	text-transform: uppercase;
 	color: #fff;
 	transition: transform 0.15s ease, box-shadow 0.15s ease;
@@ -129,10 +129,10 @@
 	box-shadow: none;
 	transform: none;
 	font-family: var(--np-label);
-	font-size: 0.8rem;
+	font-size: var(--t-small);
 	font-style: normal;
 	font-weight: 700;
-	letter-spacing: 0.06em;
+	letter-spacing: 0.07em;
 	text-transform: uppercase;
 	color: var(--rd-muted);
 }
@@ -150,10 +150,10 @@
 	border-radius: 0;
 	box-shadow: none;
 	font-family: var(--np-label);
-	font-size: 0.85rem;
+	font-size: var(--t-small);
 	font-style: normal;
 	font-weight: 700;
-	letter-spacing: 0.05em;
+	letter-spacing: 0.07em;
 	text-transform: uppercase;
 	color: var(--rd-muted);
 }
@@ -189,7 +189,7 @@
 	box-shadow: none;
 	transform: none;
 	font-family: var(--np-label);
-	font-size: 0.78rem;
+	font-size: var(--t-label);
 	font-style: normal;
 	font-weight: 700;
 	letter-spacing: 0.07em;
@@ -200,9 +200,9 @@
 .reader .fh-hero-title {
 	margin: 0 0 0.9rem;
 	font-family: var(--np-display);
-	font-size: clamp(2.3rem, 5.2vw, 3.8rem);
+	font-size: var(--t-h1);
 	font-style: normal;
-	font-weight: 900;
+	font-weight: 800;
 	line-height: 1.02;
 	letter-spacing: -0.02em;
 	text-shadow: none;
@@ -217,7 +217,7 @@
 	background: none;
 	border: 0;
 	font-family: var(--np-body);
-	font-size: clamp(1.2rem, 2vw, 1.4rem);
+	font-size: var(--t-h3);
 	font-style: normal;
 	font-weight: 400;
 	line-height: 1.5;
@@ -227,9 +227,9 @@
 .reader .fh-hero-byline {
 	margin: 0;
 	font-family: var(--np-label);
-	font-size: 0.82rem;
+	font-size: var(--t-small);
 	font-weight: 600;
-	letter-spacing: 0.05em;
+	letter-spacing: 0.07em;
 	text-transform: uppercase;
 	color: var(--rd-muted);
 }
@@ -282,8 +282,8 @@
 	padding: 0;
 	background: none;
 	font-family: var(--np-display);
-	font-size: 2.2rem;
-	font-weight: 900;
+	font-size: var(--t-h2);
+	font-weight: 800;
 	line-height: 1;
 	letter-spacing: -0.02em;
 	white-space: nowrap;
@@ -295,14 +295,14 @@
 .reader .fh-hero-stat-unit {
 	margin-left: 0.15rem;
 	font-family: var(--np-label);
-	font-size: 0.95rem;
+	font-size: var(--t-body);
 	font-weight: 600;
 	color: var(--rd-muted);
 }
 
 .reader .fh-hero-stat-label {
 	font-family: var(--np-label);
-	font-size: 0.88rem;
+	font-size: var(--t-small);
 	font-weight: 600;
 	letter-spacing: 0;
 	text-transform: none;
@@ -311,7 +311,7 @@
 
 .reader .fh-study-snapshot small {
 	font-family: var(--np-label);
-	font-size: 0.8rem;
+	font-size: var(--t-small);
 	letter-spacing: 0;
 	text-transform: none;
 	color: var(--rd-muted);
@@ -321,7 +321,7 @@
 	grid-column: 1 / -1;
 	margin: 0;
 	font-family: var(--np-label);
-	font-size: 0.85rem;
+	font-size: var(--t-small);
 	font-style: normal;
 	color: var(--rd-muted);
 }
@@ -340,9 +340,9 @@
 .reader .rd-tldr h2 {
 	margin: 0 0 0.6rem;
 	font-family: var(--np-label);
-	font-size: 0.82rem;
+	font-size: var(--t-small);
 	font-weight: 800;
-	letter-spacing: 0.08em;
+	letter-spacing: 0.07em;
 	text-transform: uppercase;
 	color: var(--rd-accent);
 }
@@ -352,8 +352,8 @@
 	margin: 0;
 	/* Running text, so the reading serif rather than the headline Garamond. */
 	font-family: var(--np-body);
-	font-size: 1.1rem;
-	font-weight: 500;
+	font-size: var(--t-body);
+	font-weight: 400;
 	line-height: 1.4;
 	color: var(--rd-ink);
 }
@@ -409,16 +409,16 @@
 .reader .rd-glance-heading {
 	margin: 0 0 0.5rem;
 	font-family: var(--np-label);
-	font-size: 0.8rem;
+	font-size: var(--t-small);
 	font-weight: 800;
-	letter-spacing: 0.08em;
+	letter-spacing: 0.07em;
 	text-transform: uppercase;
 	color: var(--rd-accent);
 }
 
 .reader .rd-objective {
 	margin: 0;
-	font-size: 1.12rem;
+	font-size: var(--t-body);
 	line-height: 1.75;
 	color: var(--rd-text);
 }
@@ -426,9 +426,9 @@
 .reader .rd-objective::first-letter {
 	float: left;
 	margin: 0.1em 0.12em 0 0;
-	font-family: var(--np-dropcap);
+	font-family: var(--np-display);
 	font-size: 3.6em;
-	font-weight: 900;
+	font-weight: 800;
 	line-height: 0.8;
 	color: var(--rd-accent);
 }
@@ -448,16 +448,16 @@
 
 .reader .rd-facts dt {
 	font-family: var(--np-label);
-	font-size: 0.75rem;
+	font-size: var(--t-label);
 	font-weight: 700;
-	letter-spacing: 0.06em;
+	letter-spacing: 0.07em;
 	text-transform: uppercase;
 	color: var(--rd-muted);
 }
 
 .reader .rd-facts dd {
 	margin: 0.15rem 0 0;
-	font-size: 1rem;
+	font-size: var(--t-body);
 	line-height: 1.5;
 	color: var(--rd-ink);
 }
@@ -477,8 +477,8 @@
 	border: 1px solid rgba(22, 20, 18, 0.25);
 	border-radius: 999px;
 	font-family: var(--np-label);
-	font-size: 0.82rem;
-	font-weight: 500;
+	font-size: var(--t-small);
+	font-weight: 400;
 	color: var(--rd-text);
 }
 
@@ -495,15 +495,15 @@
 .reader .rd-contents-label {
 	margin: 0 0 0.7rem;
 	font-family: var(--np-label);
-	font-size: 0.8rem;
+	font-size: var(--t-small);
 	font-weight: 800;
-	letter-spacing: 0.08em;
+	letter-spacing: 0.07em;
 	text-transform: uppercase;
 	color: var(--rd-ink);
 }
 
 .reader .rd-contents-label span {
-	font-weight: 500;
+	font-weight: 400;
 	color: var(--rd-muted);
 }
 
@@ -540,7 +540,7 @@
 .reader .rd-contents-no {
 	flex-shrink: 0;
 	font-family: var(--np-label);
-	font-size: 0.78rem;
+	font-size: var(--t-label);
 	font-weight: 800;
 	color: var(--rd-accent);
 	font-variant-numeric: tabular-nums;
@@ -548,7 +548,7 @@
 
 .reader .rd-contents-title {
 	font-family: var(--np-display);
-	font-size: 1.02rem;
+	font-size: var(--t-body);
 	font-weight: 600;
 	line-height: 1.3;
 }
@@ -595,8 +595,8 @@
 
 	.reader .rd-rail .rd-contents-title {
 		font-family: var(--np-label);
-		font-size: 0.85rem;
-		font-weight: 500;
+		font-size: var(--t-small);
+		font-weight: 400;
 		color: var(--rd-muted);
 	}
 
@@ -630,9 +630,9 @@
 	padding-top: 0.55rem;
 	border-top: 4px solid var(--rd-accent);
 	font-family: var(--np-label);
-	font-size: 0.8rem;
+	font-size: var(--t-small);
 	font-weight: 800;
-	letter-spacing: 0.08em;
+	letter-spacing: 0.07em;
 	text-transform: uppercase;
 	color: var(--rd-accent);
 }
@@ -641,11 +641,11 @@
 .reader .fh-section h2 {
 	margin: 0;
 	font-family: var(--np-display);
-	font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+	font-size: var(--t-h2);
 	font-style: normal;
 	font-weight: 800;
 	line-height: 1.1;
-	letter-spacing: -0.015em;
+	letter-spacing: -0.02em;
 	text-shadow: none;
 	color: var(--rd-ink);
 	font-variant-numeric: lining-nums;
@@ -674,7 +674,7 @@
 .reader .fh-spec-row dd {
 	max-width: var(--rd-measure);
 	font-family: var(--np-body);
-	font-size: 1.15rem;
+	font-size: var(--t-body);
 	font-style: normal;
 	font-weight: 400;
 	line-height: 1.78;
@@ -697,9 +697,9 @@
 .reader .rd-rail + .fh-section > p:first-child::first-letter {
 	float: left;
 	margin: 0.08em 0.12em 0 0;
-	font-family: var(--np-dropcap);
+	font-family: var(--np-display);
 	font-size: 3.7em;
-	font-weight: 900;
+	font-weight: 800;
 	line-height: 0.78;
 	color: var(--rd-accent);
 }
@@ -708,7 +708,7 @@
 .reader .fh-section h3 {
 	margin: 1.8rem 0 0.5rem;
 	font-family: var(--np-display);
-	font-size: 1.3rem;
+	font-size: var(--t-lead);
 	font-style: normal;
 	font-weight: 800;
 	letter-spacing: 0;
@@ -731,13 +731,14 @@
 .reader .fh-section p.fh-lede,
 .reader .rd-body p.fh-lede {
 	font-family: var(--np-body);
-	font-size: 1.2rem;
-	font-weight: 500;
+	font-size: var(--t-body);
+	font-weight: 400;
 	line-height: 1.45;
 	color: var(--rd-ink);
 }
 
 .reader code {
+	font-family: var(--np-label);
 	padding: 0.05rem 0.35rem;
 	background: var(--np-sheet);
 	border: 1px solid var(--rd-line);
@@ -766,7 +767,7 @@
 	border: 1px solid rgba(22, 20, 18, 0.3);
 	border-radius: 999px;
 	font-family: var(--np-label);
-	font-size: 0.92rem;
+	font-size: var(--t-small);
 	line-height: 1.5;
 }
 
@@ -804,7 +805,7 @@
 	border: 0;
 	border-radius: 0;
 	font-family: var(--np-label);
-	font-size: 0.8rem;
+	font-size: var(--t-small);
 	font-weight: 800;
 	color: #fff;
 }
@@ -840,10 +841,10 @@
 	box-shadow: none;
 	transform: none;
 	font-family: var(--np-label);
-	font-size: 0.8rem;
+	font-size: var(--t-small);
 	font-style: normal;
 	font-weight: 800;
-	letter-spacing: 0.08em;
+	letter-spacing: 0.07em;
 	text-transform: uppercase;
 	color: var(--rd-accent);
 }
@@ -855,7 +856,7 @@
 .reader .fh-insight p {
 	margin: 0;
 	font-family: var(--np-display);
-	font-size: clamp(1.3rem, 2.4vw, 1.6rem);
+	font-size: var(--t-h3);
 	font-style: italic;
 	font-weight: 600;
 	line-height: 1.35;
@@ -864,7 +865,7 @@
 
 .reader .fh-insight-final p {
 	font-family: var(--np-body);
-	font-size: 1.12rem;
+	font-size: var(--t-body);
 	font-style: normal;
 	line-height: 1.55;
 }
@@ -901,9 +902,9 @@
 	background: var(--c-highlight);
 	border: 2px solid var(--rd-ink);
 	font-family: var(--np-label);
-	font-size: 0.68rem;
+	font-size: var(--t-label);
 	font-weight: 800;
-	letter-spacing: 0.08em;
+	letter-spacing: 0.07em;
 	text-transform: uppercase;
 	color: var(--rd-ink);
 }
@@ -932,9 +933,9 @@
 
 .reader .rd-say-who {
 	font-family: var(--np-label);
-	font-size: 0.66rem;
+	font-size: var(--t-label);
 	font-weight: 800;
-	letter-spacing: 0.06em;
+	letter-spacing: 0.07em;
 	line-height: 1.2;
 	text-align: center;
 	text-transform: uppercase;
@@ -997,8 +998,8 @@
 .reader .rd-balloon p {
 	max-width: none;
 	margin: 0;
-	font-family: 'Comic Neue', 'Comic Sans MS', 'Trebuchet MS', sans-serif;
-	font-size: 1.14rem;
+	font-family: var(--np-label);
+	font-size: var(--t-body);
 	font-style: normal;
 	font-weight: 700;
 	line-height: 1.42;
@@ -1051,7 +1052,7 @@
 	}
 
 	.reader .rd-balloon p {
-		font-size: 1.04rem;
+		font-size: var(--t-body);
 	}
 }
 
@@ -1068,9 +1069,9 @@
 .reader .rd-cast-title {
 	margin: 0 0 1rem;
 	font-family: var(--np-label);
-	font-size: 0.8rem;
+	font-size: var(--t-small);
 	font-weight: 800;
-	letter-spacing: 0.08em;
+	letter-spacing: 0.07em;
 	text-transform: uppercase;
 	color: var(--rd-ink);
 }
@@ -1100,17 +1101,17 @@
 	padding: 0;
 	background: none;
 	font-family: var(--np-display);
-	font-size: 1.1rem;
+	font-size: var(--t-body);
 	font-weight: 800;
 	color: var(--rd-ink);
 }
 
 .reader .rd-cast em {
 	font-family: var(--np-label);
-	font-size: 0.72rem;
+	font-size: var(--t-label);
 	font-style: normal;
 	font-weight: 700;
-	letter-spacing: 0.05em;
+	letter-spacing: 0.07em;
 	text-transform: uppercase;
 	color: var(--tone);
 }
@@ -1118,7 +1119,7 @@
 .reader .rd-cast-bio {
 	display: block;
 	margin-top: 0.15rem;
-	font-size: 0.98rem;
+	font-size: var(--t-body);
 	line-height: 1.45;
 	color: var(--rd-text);
 }
@@ -1152,16 +1153,16 @@
 
 .reader .rd-continued-label {
 	font-family: var(--np-label);
-	font-size: 0.72rem;
+	font-size: var(--t-label);
 	font-weight: 800;
-	letter-spacing: 0.08em;
+	letter-spacing: 0.07em;
 	text-transform: uppercase;
 	color: var(--rd-accent);
 }
 
 .reader .rd-continued-title {
 	font-family: var(--np-display);
-	font-size: 1.2rem;
+	font-size: var(--t-body);
 	font-style: italic;
 	font-weight: 700;
 	color: var(--rd-ink);
@@ -1200,10 +1201,10 @@
 	background: var(--rd-ink);
 	border-bottom: 0;
 	font-family: var(--np-label);
-	font-size: 0.78rem;
+	font-size: var(--t-label);
 	font-style: normal;
 	font-weight: 700;
-	letter-spacing: 0.05em;
+	letter-spacing: 0.07em;
 	text-transform: uppercase;
 	color: #fff;
 }
@@ -1224,7 +1225,7 @@
 .reader .fh-table tbody td,
 .reader .fh-chart-table tbody td {
 	font-family: var(--np-label);
-	font-size: 0.95rem;
+	font-size: var(--t-body);
 	font-style: normal;
 	font-weight: 400;
 	color: var(--rd-text);
@@ -1234,7 +1235,7 @@
 .reader .fh-table tbody td:first-child,
 .reader .fh-chart-table tbody th {
 	font-family: var(--np-display);
-	font-size: 1rem;
+	font-size: var(--t-body);
 	font-style: normal;
 	font-weight: 700;
 	color: var(--rd-ink);
@@ -1249,7 +1250,7 @@
 	padding: 0;
 	background: none;
 	font-family: var(--np-display);
-	font-size: 1.3rem;
+	font-size: var(--t-lead);
 	font-weight: 800;
 	letter-spacing: 0;
 	color: var(--rd-ink);
@@ -1262,7 +1263,7 @@
 .reader .fh-chart-source,
 .reader .fh-comparison > div > span {
 	font-family: var(--np-label);
-	font-size: 0.88rem;
+	font-size: var(--t-small);
 	font-style: normal;
 	letter-spacing: 0;
 	text-transform: none;
@@ -1273,7 +1274,7 @@
 	padding: 0;
 	background: none;
 	font-family: var(--np-label);
-	font-size: 0.9rem;
+	font-size: var(--t-small);
 	font-weight: 700;
 	color: var(--rd-ink);
 }
@@ -1305,11 +1306,11 @@
 
 .reader .fh-bar-track > div {
 	border-radius: 0;
-	background: var(--c-front);
+	background: var(--d-compare);
 }
 
 .reader .fh-comparison > div:first-child .fh-bar-track > div {
-	background: var(--rd-accent);
+	background: var(--d-blue);
 }
 
 .reader .fh-formula-block,
@@ -1322,17 +1323,17 @@
 
 .reader .fh-formula-label {
 	font-family: var(--np-label);
-	font-size: 0.78rem;
+	font-size: var(--t-label);
 	font-style: normal;
 	font-weight: 800;
-	letter-spacing: 0.06em;
+	letter-spacing: 0.07em;
 	text-transform: uppercase;
 	color: var(--c-front);
 }
 
 .reader .fh-spec-row dt {
 	font-family: var(--np-label);
-	font-size: 0.9rem;
+	font-size: var(--t-small);
 	font-style: normal;
 	font-weight: 700;
 	letter-spacing: 0;
@@ -1346,7 +1347,7 @@
 	border: 0;
 	border-top: 1px solid var(--rd-line);
 	font-family: var(--np-label);
-	font-size: 0.88rem;
+	font-size: var(--t-small);
 	font-style: normal;
 	color: var(--rd-muted);
 }
@@ -1356,7 +1357,7 @@
 @media (max-width: 640px) {
 	.reader .rd-body p,
 	.reader .fh-section p {
-		font-size: 1.08rem;
+		font-size: var(--t-body);
 	}
 
 	.reader .rd-section {
@@ -1477,7 +1478,7 @@
 .reader .pc-subtitle {
 	margin: -0.3rem 0 0.9rem;
 	font-family: var(--np-display);
-	font-size: clamp(1.25rem, 2.6vw, 1.7rem);
+	font-size: var(--t-h3);
 	font-style: italic;
 	font-weight: 600;
 	line-height: 1.25;
@@ -1493,7 +1494,7 @@
 .reader .pc-demo-note h2 {
 	margin: 0 0 0.3rem;
 	font-family: var(--np-display);
-	font-size: clamp(1.4rem, 2.6vw, 1.75rem);
+	font-size: var(--t-h2);
 	font-weight: 800;
 	line-height: 1.2;
 	color: var(--rd-ink);
@@ -1503,7 +1504,7 @@
 .reader .pc-demo-foot p {
 	margin: 0;
 	font-family: var(--np-label);
-	font-size: 0.95rem;
+	font-size: var(--t-body);
 	line-height: 1.55;
 	color: var(--rd-text);
 }
@@ -1554,9 +1555,9 @@
 	padding: 0.4rem 0.6rem 0.4rem 0.8rem;
 	border-bottom: 1px solid var(--rd-line);
 	font-family: var(--np-label);
-	font-size: 0.75rem;
+	font-size: var(--t-label);
 	font-weight: 700;
-	letter-spacing: 0.06em;
+	letter-spacing: 0.07em;
 	text-transform: uppercase;
 	color: var(--rd-muted);
 }
@@ -1572,7 +1573,7 @@
 	width: 0.5rem;
 	height: 0.5rem;
 	border-radius: 50%;
-	background: var(--c-experience);
+	background: var(--c-status);
 }
 
 .reader .pc-demo-bar-actions {
@@ -1588,7 +1589,7 @@
 	gap: 0.35rem;
 	padding: 0.35rem 0.55rem;
 	background: transparent;
-	border: 1px solid transparent;
+	border: 1px solid var(--np-muted);
 	font: inherit;
 	letter-spacing: inherit;
 	text-transform: inherit;
@@ -1640,7 +1641,7 @@
 	gap: 0.4rem;
 	margin: 0;
 	font-family: var(--np-label);
-	font-size: 0.75rem;
+	font-size: var(--t-label);
 	font-weight: 800;
 	letter-spacing: 0.07em;
 	text-transform: uppercase;
@@ -1650,7 +1651,7 @@
 .reader .pc-walk-flag {
 	padding: 0.05rem 0.4rem;
 	border: 1px solid var(--rd-line);
-	font-size: 0.68rem;
+	font-size: var(--t-label);
 	color: var(--rd-muted);
 }
 
@@ -1673,10 +1674,10 @@
 	min-height: 2rem;
 	padding: 0.25rem 0.6rem;
 	background-color: transparent;
-	border: 1px solid var(--rd-line);
+	border: 1px solid var(--np-muted);
 	border-radius: 0;
 	font-family: var(--np-label);
-	font-size: 0.78rem;
+	font-size: var(--t-label);
 	font-weight: 600;
 	color: var(--rd-ink);
 	cursor: pointer;
@@ -1744,7 +1745,7 @@
 .reader .pc-walk-tally {
 	flex: 0 0 auto;
 	font-family: var(--np-label);
-	font-size: 0.75rem;
+	font-size: var(--t-label);
 	color: var(--rd-muted);
 }
 
@@ -1757,7 +1758,7 @@
 .reader .pc-walk-title {
 	margin: 0;
 	font-family: var(--np-display);
-	font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+	font-size: var(--t-h3);
 	font-weight: 800;
 	line-height: 1.2;
 	color: var(--rd-ink);
@@ -1784,7 +1785,7 @@
 	margin-bottom: 0.45rem;
 	padding: 0;
 	font-family: var(--np-label);
-	font-size: 0.88rem;
+	font-size: var(--t-small);
 	font-weight: 700;
 	color: var(--rd-text);
 }
@@ -1829,14 +1830,14 @@
 
 .reader .pc-walk-option-label {
 	font-family: var(--np-label);
-	font-size: 0.92rem;
+	font-size: var(--t-small);
 	font-weight: 700;
 	color: var(--rd-ink);
 }
 
 .reader .pc-walk-option-hint {
 	font-family: var(--np-label);
-	font-size: 0.8rem;
+	font-size: var(--t-small);
 	color: var(--rd-muted);
 }
 
@@ -1852,7 +1853,7 @@
 	display: block;
 	margin: 0 0 0.25rem;
 	font-family: var(--np-label);
-	font-size: 0.72rem;
+	font-size: var(--t-label);
 	font-weight: 800;
 	letter-spacing: 0.07em;
 	text-transform: uppercase;
@@ -1864,7 +1865,7 @@
 .reader p.pc-walk-do {
 	margin: 0;
 	font-family: var(--np-body);
-	font-size: 1.08rem;
+	font-size: var(--t-body);
 	line-height: 1.5;
 	color: var(--rd-ink);
 }
@@ -1895,7 +1896,7 @@
 	border: 1.5px solid var(--rd-ink);
 	border-radius: 0;
 	font-family: var(--np-label);
-	font-size: 0.85rem;
+	font-size: var(--t-small);
 	font-weight: 700;
 	line-height: 1.25;
 	text-align: left;
@@ -1952,7 +1953,7 @@
 .reader p.pc-walk-notice {
 	margin: 0;
 	font-family: var(--np-label);
-	font-size: 0.82rem;
+	font-size: var(--t-small);
 	line-height: 1.5;
 	color: var(--rd-muted);
 }
@@ -1982,7 +1983,7 @@
 .reader .rd-body .pc-walk-details p {
 	margin: 0;
 	font-family: var(--np-label);
-	font-size: 0.88rem;
+	font-size: var(--t-small);
 	line-height: 1.55;
 	color: var(--rd-text);
 }
@@ -1997,7 +1998,7 @@
 	position: relative;
 	padding: 0.15rem 0 0.15rem 0.9rem;
 	font-family: var(--np-label);
-	font-size: 0.85rem;
+	font-size: var(--t-small);
 	color: var(--rd-text);
 }
 
@@ -2034,6 +2035,14 @@
 	}
 }
 
+/* Here the contents rail pushes the article right (15.5rem from the edge), so
+   the demo centres on the window instead of the article. */
+@media (min-width: 1024px) and (max-width: 1391px) {
+	.reader .pc-stage-slot {
+		margin-left: calc((100vw - var(--pc-wide)) / 2 - 15.5rem);
+	}
+}
+
 /* ---------- Picture-in-picture ---------- */
 
 .reader .pc-stage-placeholder {
@@ -2051,7 +2060,7 @@
 .reader .pc-stage-placeholder p {
 	margin: 0;
 	font-family: var(--np-label);
-	font-size: 0.95rem;
+	font-size: var(--t-body);
 	color: var(--rd-muted);
 }
 
@@ -2090,7 +2099,7 @@
 }
 
 .reader .pc-stage.is-pip .pc-walk-title {
-	font-size: 1.08rem;
+	font-size: var(--t-body);
 }
 
 /* Floating, the instruction and its button must stay in view: drop the
@@ -2130,7 +2139,7 @@
 }
 
 .reader .pc-stage.is-pip .pc-walk-option-label {
-	font-size: 0.8rem;
+	font-size: var(--t-small);
 }
 
 .reader .pc-stage.is-pip .pc-walk-progress {
@@ -2138,7 +2147,7 @@
 }
 
 .reader .pc-stage.is-pip p.pc-walk-hint {
-	font-size: 0.75rem;
+	font-size: var(--t-label);
 }
 
 .reader .pc-stage.is-pip .pc-walk-do {
@@ -2146,13 +2155,13 @@
 }
 
 .reader .pc-stage.is-pip .pc-walk-do p {
-	font-size: 0.95rem;
+	font-size: var(--t-body);
 }
 
 .reader .pc-stage.is-pip .pc-walk-actions button {
 	min-height: 2.2rem;
 	padding: 0.4rem 0.7rem;
-	font-size: 0.8rem;
+	font-size: var(--t-small);
 }
 
 .reader .pc-stage.is-pip .pc-walk-details {
@@ -2206,13 +2215,13 @@ html.pc-pip-open:not(.pc-pip-left) .scrollToTop {
 .reader .pc-demo-fallback p {
 	margin: 0;
 	font-family: var(--np-label);
-	font-size: 0.95rem;
+	font-size: var(--t-body);
 	color: var(--rd-text);
 }
 
 .reader .pc-demo-fallback .pc-demo-fallback-title {
 	margin-bottom: 0.3rem;
-	font-size: 0.78rem;
+	font-size: var(--t-label);
 	font-weight: 800;
 	letter-spacing: 0.07em;
 	text-transform: uppercase;
@@ -2236,7 +2245,7 @@ html.pc-pip-open:not(.pc-pip-left) .scrollToTop {
 .reader .rd-body p.pc-demo-small {
 	margin: 0.4rem 0 0;
 	font-family: var(--np-label);
-	font-size: 0.85rem;
+	font-size: var(--t-small);
 	line-height: 1.5;
 	color: var(--rd-muted);
 }
@@ -2282,7 +2291,7 @@ html.pc-pip-open:not(.pc-pip-left) .scrollToTop {
 	height: 2.4rem;
 	background: var(--rd-ink);
 	font-family: var(--np-label);
-	font-size: 0.8rem;
+	font-size: var(--t-small);
 	font-weight: 700;
 	color: #fff;
 }
@@ -2295,7 +2304,7 @@ html.pc-pip-open:not(.pc-pip-left) .scrollToTop {
 
 .reader .pc-pipeline-step {
 	font-family: var(--np-display);
-	font-size: 1.1rem;
+	font-size: var(--t-body);
 	font-weight: 700;
 	line-height: 1.3;
 	color: var(--rd-ink);
@@ -2306,9 +2315,9 @@ html.pc-pip-open:not(.pc-pip-left) .scrollToTop {
 	padding: 0.1rem 0.45rem;
 	border: 1px solid var(--rd-line);
 	font-family: var(--np-label);
-	font-size: 0.7rem;
+	font-size: var(--t-label);
 	font-weight: 700;
-	letter-spacing: 0.06em;
+	letter-spacing: 0.07em;
 	text-transform: uppercase;
 	vertical-align: middle;
 	color: var(--rd-muted);
@@ -2316,7 +2325,7 @@ html.pc-pip-open:not(.pc-pip-left) .scrollToTop {
 
 .reader .pc-pipeline-detail {
 	font-family: var(--np-label);
-	font-size: 0.92rem;
+	font-size: var(--t-small);
 	line-height: 1.5;
 	color: var(--rd-text);
 }
@@ -2329,7 +2338,7 @@ html.pc-pip-open:not(.pc-pip-left) .scrollToTop {
 	padding: 0.25rem 0.6rem;
 	border: 1.5px solid var(--rd-ink);
 	font-family: var(--np-label);
-	font-size: 0.78rem;
+	font-size: var(--t-label);
 	font-weight: 800;
 	letter-spacing: 0.07em;
 	line-height: 1.3;
@@ -2369,14 +2378,14 @@ html.pc-pip-open:not(.pc-pip-left) .scrollToTop {
 
 .reader .pc-ideas h3 {
 	margin: 0 0 0.25rem;
-	font-size: 1.02rem;
+	font-size: var(--t-body);
 }
 
 .reader .pc-ideas p,
 .reader .rd-body .pc-ideas p {
 	margin: 0;
 	font-family: var(--np-label);
-	font-size: 0.9rem;
+	font-size: var(--t-small);
 	line-height: 1.45;
 	color: var(--rd-muted);
 }
@@ -2406,9 +2415,9 @@ html.pc-pip-open:not(.pc-pip-left) .scrollToTop {
 .reader .rd-body .pc-edition p.pc-edition-tag {
 	margin: 0.15rem 0 0.7rem;
 	font-family: var(--np-label);
-	font-size: 0.78rem;
+	font-size: var(--t-label);
 	font-weight: 800;
-	letter-spacing: 0.06em;
+	letter-spacing: 0.07em;
 	text-transform: uppercase;
 	color: var(--rd-muted);
 }
@@ -2423,7 +2432,7 @@ html.pc-pip-open:not(.pc-pip-left) .scrollToTop {
 	padding: 0.35rem 0 0.35rem 1rem;
 	position: relative;
 	font-family: var(--np-label);
-	font-size: 0.92rem;
+	font-size: var(--t-small);
 	line-height: 1.45;
 	color: var(--rd-text);
 }
@@ -2450,7 +2459,7 @@ html.pc-pip-open:not(.pc-pip-left) .scrollToTop {
 
 .reader .pc-never-title {
 	margin: 1.6rem 0 0.4rem;
-	font-size: 1.05rem;
+	font-size: var(--t-body);
 }
 
 /* Wide screens: instruction on the left, completion buttons beside it, so the
@@ -2554,9 +2563,9 @@ html.pc-pip-open:not(.pc-pip-left) .scrollToTop {
 	min-width: 0;
 	overflow: hidden;
 	font-family: var(--np-label);
-	font-size: 0.75rem;
+	font-size: var(--t-label);
 	font-weight: 700;
-	letter-spacing: 0.05em;
+	letter-spacing: 0.07em;
 	text-transform: uppercase;
 	text-overflow: ellipsis;
 	white-space: nowrap;

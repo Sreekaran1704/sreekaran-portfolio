@@ -15,8 +15,8 @@ export default function NotFound() {
 				</div>
 				<h1 className="np-section-title">This story has been pulled</h1>
 				<p className="np-section-dek">
-					The page you were looking for isn&apos;t in this edition. It may have
-					moved, or the link may be mistyped.
+					Sorry, there&rsquo;s nothing on this page. It may have moved,
+					or the link may have a typo. The work is still where it was.
 				</p>
 			</header>
 

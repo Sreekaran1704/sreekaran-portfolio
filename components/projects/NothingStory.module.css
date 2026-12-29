@@ -1,0 +1,93 @@
+/* The Nothing X pictures. Orange is only ever "your thumb has to stretch",
+   green is only ever "within reach". The screens themselves are untouched. */
+
+.lead, .tryit { --far: #ff8a4c; --near: #7fd0a9; }
+.pairs, .reset { --far: #ff8a4c; --near: #7fd0a9; }
+.lead { margin: 0.5rem 0 0; padding-top: 1.1rem; border-top: 3px solid var(--np-ink); }
+.lead h2 { font-size: clamp(1.5rem, 2.6vw, 2.125rem); line-height: 1.15; }
+.lead mark { background: none; color: var(--c-worse); }
+.lead figcaption p { margin: 0.4rem 0 2rem; max-width: 58ch; }
+
+.screen { position: relative; display: block; }
+.screen img { display: block; width: 100%; height: auto; clip-path: inset(0 round 7% / 3.2%); }
+.screen svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.screen :is(ellipse, rect) { fill: none; stroke-width: 1.5; }
+.screen rect { stroke: #fff; }
+.screen .far { stroke: var(--far); stroke-dasharray: 3 1.6; }
+.near { stroke: var(--near); }
+
+.moved { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; max-width: 62rem; }
+.moved > div { display: grid; grid-template-columns: 17.5rem 1fr; gap: 1.5rem; }
+.moved p { align-self: start; margin: 0; max-width: 20ch; }
+.moved > div:first-child p { padding-top: 2rem; }
+.moved > div:last-child p { align-self: end; padding-bottom: 1rem; }
+.moved strong, .point strong { display: block; margin-bottom: 0.3rem; font-family: var(--np-headline); font-size: 1.75rem; font-weight: 900; line-height: 1.1; color: var(--c-status); }
+.moved .bad, .point .bad { color: var(--c-worse); }
+
+/* ---------- The rule ---------- */
+
+.rule { margin: 0 0 3.5rem; max-width: 19ch; font-family: var(--np-headline); font-size: clamp(2rem, 4.4vw, 3.75rem); font-weight: 900; line-height: 1.1; letter-spacing: -0.015em; color: var(--np-ink); text-wrap: balance; }
+.rule em { font-weight: 400; background: var(--np-marker); }
+
+/* ---------- The phone you can press ---------- */
+
+.tryit { display: grid; grid-template-columns: minmax(0, 21rem) minmax(0, 27rem); justify-content: center; gap: 5rem; align-items: center; scroll-margin-top: 5rem; }
+.phone { position: relative; }
+.phone > button { position: absolute; padding: 0; border: 2px solid var(--near); border-radius: 10px; background: transparent; cursor: pointer; transition: background 0.15s ease; touch-action: manipulation; }
+.phone > .stretch { border-color: var(--far); border-style: dashed; }
+.phone > button span { position: absolute; left: 50%; bottom: 0.35rem; transform: translateX(-50%); padding: 0.1rem 0.6rem; background: #f4efe6; font: 700 var(--t-label)/1.5 var(--np-label); color: #161412; white-space: nowrap; }
+.phone > button:hover { background: rgb(255 255 255 / 0.14); }
+.phone > button:active { background: rgb(255 255 255 / 0.3); }
+.phone > button:focus-visible { outline: 3px solid #fff; outline-offset: 1px; }
+.phone img { animation: come 0.18s ease; }
+@keyframes come { from { opacity: 0.35; } }
+.guide > p { margin: 0.75rem 0 0; }
+.switch { display: flex; margin: 1.5rem 0; border: 1.5px solid var(--np-ink); }
+.switch button { flex: 1; min-height: 2.9rem; padding: 0.4rem 0.75rem; font-family: var(--np-label); font-size: var(--t-small); font-weight: 700; color: var(--np-ink); cursor: pointer; }
+.switch button:hover { background: var(--np-paper-deep); }
+.switch button[aria-pressed='true'] { background: var(--np-ink); color: var(--np-paper); }
+.switch button:focus-visible { outline: 3px solid var(--c-action); outline-offset: 3px; }
+.guide .here { font-size: 1.25rem; line-height: 1.35; color: var(--np-ink); }
+.here strong { display: block; font-family: var(--np-label); font-size: var(--t-small); }
+
+/* ---------- Five more changes ---------- */
+
+.pairs { display: grid; }
+.pairs > div { grid-area: 1 / 1; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; max-width: 35rem; opacity: 0; visibility: hidden; transition: opacity 0.25s ease; }
+.pairs > .up { opacity: 1; visibility: visible; }
+.pairs p { margin: 0.7rem 0 0; font-family: var(--np-label); font-size: var(--t-small); font-weight: 700; color: var(--np-ink); }
+
+/* ---------- The one that stayed ---------- */
+
+.reset { display: grid; grid-template-columns: 18.5rem minmax(0, 27rem); gap: 4.5rem; align-items: stretch; }
+.reset > div:last-child { display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; padding-block: 1.75rem 1.25rem; }
+.point { margin: 0; font-size: 1.1875rem; line-height: 1.5; text-wrap: pretty; }
+
+.list { display: grid; gap: 0.6rem; max-width: 68ch; margin: 0; padding: 0; list-style: none; }
+
+:global(html[data-edition='bw']) :is(.lead, .tryit, .pairs, .reset) { --far: #fff; --near: #fff; }
+
+@media (max-width: 1019px) {
+	.moved { gap: 2.5rem; }
+	.moved > div { grid-template-columns: minmax(0, 17.5rem); }
+	.moved > div p, .moved > div:first-child p, .moved > div:last-child p { align-self: start; padding: 0; max-width: 28ch; }
+	.tryit { gap: 2.5rem; }
+	.pairs > div { gap: 1rem; }
+	.reset { gap: 2.5rem; }
+}
+@media (max-width: 719px) {
+	.moved { gap: 1rem; }
+	.moved > div { gap: 0.9rem; }
+	.moved strong { font-size: 1.375rem; }
+	.rule { margin-bottom: 2.5rem; }
+	/* The words come first, then a phone big enough to press. */
+	.tryit { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+	.guide { order: -1; }
+	.guide .switch { margin-block: 1.1rem; }
+	.phone { justify-self: center; width: min(100%, 20rem); }
+	.pairs { margin-bottom: 1.5rem; }
+	.reset { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+	.crop { width: min(75%, 17rem); }
+	.reset > div:last-child { padding: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .phone img { animation: none; } .pairs > div { transition: none; } }

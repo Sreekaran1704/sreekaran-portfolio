@@ -1,0 +1,78 @@
+/* The Market Pulse pictures. Blue is only ever the skill asked for most, and
+   rust is only ever something that went wrong. Everything else stays quiet. */
+
+.lead { margin: 0.5rem 0 0; padding-top: 1.1rem; border-top: 3px solid var(--np-ink); }
+.lead h2 { font-size: clamp(1.5rem, 2.6vw, 2.125rem); line-height: 1.15; }
+.lead mark { background: none; color: var(--d-blue); }
+.lead figcaption p { margin: 0.4rem 0 1.25rem; max-width: 62ch; }
+.note { margin: 1.25rem 0 0; font-family: var(--np-label); font-size: var(--t-small); line-height: 1.5; color: var(--np-muted); }
+
+.pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.pills button { min-height: 2.75rem; padding: 0.4rem 1rem; border: 1.5px solid var(--np-ink); font-family: var(--np-label); font-size: var(--t-small); font-weight: 700; color: var(--np-ink); cursor: pointer; }
+.pills button:hover { background: var(--np-paper-deep); }
+.pills button[aria-pressed='true'] { background: var(--np-ink); color: var(--np-paper); }
+.pills button:focus-visible { outline: 3px solid var(--c-action); outline-offset: 3px; }
+
+.bars { margin: 1.75rem 0 0; }
+.bars > div { display: grid; grid-template-columns: 11rem 1fr; gap: 1rem; align-items: center; }
+.bars > div + div { margin-top: 0.75rem; }
+.bars dt { font-family: var(--np-label); font-weight: 700; color: var(--np-ink); }
+.bars dd { display: flex; align-items: center; gap: 0.8rem; margin: 0; padding-right: 5.5rem; border-left: 3px solid var(--np-ink); }
+.bars i { flex: none; height: 3rem; background: var(--d-quiet); border-right: 4px solid var(--d-quiet-edge); transition: width 0.4s ease; }
+.bars span { margin-right: -5.5rem; font-family: var(--np-headline); font-size: 1.75rem; font-weight: 900; line-height: 1; color: var(--np-ink); }
+.bars .top i { background: var(--d-blue); border-color: var(--d-blue); }
+.bars .top span { font-size: 2.75rem; color: var(--d-blue); }
+
+/* ---------- Sort one yourself ---------- */
+
+.sort { display: grid; grid-template-columns: 1.15fr 1fr; gap: 4rem; align-items: start; }
+.listing label { display: block; margin-top: 1.25rem; font-family: var(--np-label); font-size: var(--t-small); font-weight: 700; color: var(--np-ink); }
+.listing :is(input, textarea) { display: block; width: 100%; margin-top: 0.4rem; padding: 0.7rem 0.8rem; border: 1.5px solid var(--np-ink); border-radius: 0; background: var(--np-sheet); font-family: var(--np-body); font-size: 1.0625rem; font-weight: 400; line-height: 1.5; color: var(--np-ink); }
+.listing textarea { resize: vertical; }
+.listing :is(input, textarea):focus-visible { outline: 3px solid var(--c-action); outline-offset: 2px; }
+.listing > p { margin: 0.75rem 0 0; }
+.found dl { margin: 1.25rem 0 0; }
+.found dl > div { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1rem; padding: 0.85rem 0; border-top: 1px solid var(--np-hairline); }
+.found dt { font-family: var(--np-label); font-size: var(--t-small); line-height: 2rem; color: var(--np-muted); }
+.found dd { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0; font-family: var(--np-headline); font-size: 1.375rem; font-weight: 900; line-height: 2rem; color: var(--np-ink); }
+.found .slip { color: var(--c-worse); text-decoration: line-through; text-decoration-thickness: 2px; }
+.slip small { display: inline-block; margin-left: 0.4rem; font-family: var(--np-label); font-size: var(--t-small); font-weight: 700; }
+.oops { margin: 0.75rem 0 0; }
+
+/* ---------- 75 percent ---------- */
+
+.growth { display: grid; grid-template-columns: auto 1fr; gap: 4rem; align-items: center; margin: 0 0 3.5rem; }
+.growth p { margin: 0; }
+.growth strong { display: block; font-family: var(--np-headline); font-size: clamp(4rem, 9vw, 7rem); font-weight: 900; line-height: 1; letter-spacing: -0.03em; color: var(--np-ink); }
+.growth span { display: block; margin-top: 0.5rem; max-width: 26ch; }
+.cards { display: grid; grid-template-columns: repeat(7, minmax(0, 4.5rem)); gap: 0.75rem; margin-bottom: 1rem; }
+.cards i { aspect-ratio: 3 / 4; border: 2px solid var(--np-ink); background: linear-gradient(var(--np-ink), var(--np-ink)) 20% 22% / 60% 3px no-repeat, linear-gradient(var(--d-quiet), var(--d-quiet)) 30% 45% / 70% 3px no-repeat, linear-gradient(var(--d-quiet), var(--d-quiet)) 25% 62% / 55% 3px no-repeat, var(--np-sheet); }
+.cards .added { border-style: dashed; background-color: transparent; }
+
+/* ---------- Every day ---------- */
+
+.days { margin: 0 0 3.5rem; }
+.days > div { display: flex; align-items: flex-end; gap: 2px; height: 7rem; border-bottom: 3px solid var(--np-ink); }
+.days i { flex: 1; min-width: 0; height: 100%; background: var(--d-compare); }
+.days .missed { height: 5%; background: var(--c-worse); }
+.axis { position: relative; display: flex; justify-content: space-between; margin: 0.6rem 0 0; font-family: var(--np-label); font-size: var(--t-small); color: var(--np-muted); }
+.gap { position: absolute; left: 70.6%; transform: translateX(-50%); font-weight: 700; color: var(--c-worse); white-space: nowrap; }
+.days figcaption { margin-top: 0.75rem; font-family: var(--np-label); font-size: var(--t-small); color: var(--np-muted); }
+
+.asks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 4rem; margin: 0 0 3.5rem; padding: 0; list-style: none; }
+.asks li { padding: 1rem 0; border-top: 1px solid var(--np-hairline); font-family: var(--np-headline); font-size: 1.375rem; font-weight: 900; line-height: 1.3; color: var(--np-ink); }
+.list { display: grid; gap: 0.6rem; max-width: 68ch; margin: 0; padding: 0; list-style: none; }
+
+@media (max-width: 1019px) { .sort, .growth { gap: 2.25rem; } .asks { column-gap: 2.25rem; } }
+@media (max-width: 719px) {
+	.bars > div { grid-template-columns: 1fr; gap: 0.3rem; }
+	.bars i { height: 2.25rem; }
+	.sort, .growth, .asks { grid-template-columns: minmax(0, 1fr); }
+	.cards { gap: 0.4rem; }
+	.days > div { gap: 1px; height: 5rem; }
+	.growth, .days, .asks { margin-bottom: 2.5rem; }
+	/* The dates sit under the ends, and the gap's name under the gap. */
+	.axis { padding-bottom: 1.5rem; }
+	.gap { top: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .bars i { transition: none; } }

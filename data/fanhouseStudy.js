@@ -5,57 +5,7 @@ export const fanhouseLinks = {
 };
 
 export const fanhouseViews = [
-  {
-    "slug": "",
-    "label": "Plain language",
-    "title": "People bought more product value. Did the business keep more money?",
-    "lede": "I started with a membership question. I ended up separating three things that are easy to confuse: who joins, what they buy, and what they actually pay.",
-    "sections": [
-      [
-        "The question I wanted to answer",
-        [
-          "Imagine a retailer offering discounts and reward coins through a paid membership. Members spend more than everyone else. That sounds like a success, until you ask whether they would have spent more anyway.",
-          "I built this as an independent simulation with 40,000 synthetic customers and 573,352 transactions. No real customer records or company engagement are involved. The point was to build an analysis I could test against a known simulated counterfactual."
-        ]
-      ],
-      [
-        "The first comparison looked encouraging",
-        [
-          "After launch, members spent 22.3% more per day than nonmembers. But when I looked backward, eventual members were already spending 40.6% more before membership existed.",
-          "That changed the question. Comparing the two groups after launch was mixing the program with the kinds of people who chose it. The pre-launch gap is evidence of selection, not an estimate of the program effect."
-        ]
-      ],
-      [
-        "I made the comparison more useful",
-        [
-          "I matched adopters to non-adopters with similar observed characteristics, then compared how spending changed in the two groups. Matching and difference-in-differences are stages of one design here, not two independent confirmations.",
-          "The final analysis retained 12,153 pairs. It still depends on assumptions, especially that their spending would have followed parallel trends without the program. Similar starting points help, but they cannot prove that assumption."
-        ]
-      ],
-      [
-        "The answer depends on what you count",
-        [
-          "The estimated change in product value before discounts was +$0.1367 per customer per day. The estimated change in net product payments was −$0.0103/day, with a 95% interval from −$0.0232 to +$0.0027.",
-          "Those results tell a more useful story than “members spend more.” In this simulation, the contrast is consistent with purchasing responses being offset by discounts and redeemed rewards. It does not establish higher net payments, and an interval crossing zero does not prove the effect is exactly zero.",
-          "Net product payments exclude membership fees. Product value is measured at modeled pre-discount prices, not in physical units. Neither outcome is profit; costs and revenue recognition need their own analysis."
-        ]
-      ],
-      [
-        "The checks that kept me honest",
-        [
-          "One pretrend diagnostic raised a warning: raw p = 0.0165, or 0.1154 after Holm adjustment across seven diagnostics. I report both. The adjustment does not make the underlying concern disappear.",
-          "A wider matching caliper also made the net-payment estimate nominally significant. That means I cannot claim the significance result is stable across every specification. The dashboard lets a reader explore outcomes and trend sensitivity instead of taking a headline on trust."
-        ]
-      ],
-      [
-        "What I would recommend next",
-        [
-          "I would not use the member spending gap to justify a rollout. I would take this as a tested analytical prototype and design a prospective experiment with contribution profit as the decision outcome.",
-          "The project taught me to ask a better business question: when customer behavior changes, how much of that change becomes value the business can actually retain?"
-        ]
-      ]
-    ]
-  },
+  { "slug": "", "label": "The story" },
   {
     "slug": "data-story",
     "label": "Data story",

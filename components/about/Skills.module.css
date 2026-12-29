@@ -1,0 +1,41 @@
+.key { display: flex; align-items: center; justify-content: center; gap: 1.25rem; margin: 0 0 2.25rem; font-family: var(--np-body); font-size: var(--t-body); color: var(--np-ink); }
+.words { margin: 0; }
+.words > div { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr) 17rem; gap: 0 2.25rem; padding: 1.1rem 0; border-top: 1px solid var(--np-hairline); }
+.words > div:first-child { border-top: 0; padding-top: 0; }
+.words dt { padding-top: 0.2rem; font-family: var(--np-headline); font-size: 1.0625rem; font-weight: 900; line-height: 1.25; color: var(--np-ink); text-wrap: balance; }
+.words dd { margin: 0; }
+.words ul { display: flex; flex-wrap: wrap; gap: 0.3rem 1.15rem; margin: 0; padding: 0; list-style: none; }
+.words li { font-family: var(--np-body); font-size: 1.0625rem; line-height: 1.7; color: var(--np-muted); }
+/* The line under a marked word keeps it readable as marked without colour. */
+.words mark { padding: 0.12em 0.3em; margin: 0 -0.3em; background: #f3cf73; box-shadow: inset 0 -2px 0 var(--np-ink); color: var(--np-ink); }
+
+.pen { display: block; flex: none; width: 9rem; height: auto; overflow: visible; }
+.stroke { fill: none; stroke: #f3cf73; stroke-width: 20; }
+.tip { fill: #f2b705; stroke: #161412; stroke-width: 1.5; }
+.neck { fill: #35312c; }
+.body { fill: #f2b705; stroke: #161412; stroke-width: 1.5; }
+.shine { fill: none; stroke: #161412; stroke-width: 2.5; }
+.words .proof { font-family: var(--np-body); font-size: var(--t-body); line-height: 1.5; color: var(--np-ink-soft); }
+.proof a { display: inline-block; padding: 0.2rem 0; font-family: var(--np-label); font-weight: 700; color: var(--c-action); text-decoration: underline; text-underline-offset: 3px; }
+.proof span { display: block; }
+.proof a span { display: inline; }
+.end { margin: 1.5rem 0 0; padding-top: 1.5rem; border-top: 2px solid var(--np-ink); font-family: var(--np-body); font-size: var(--t-lead); font-style: italic; text-align: center; color: var(--np-ink); }
+.more:global(.np-show-all) { display: none; }
+
+:global(html[data-edition='bw']) .words mark { background: #dedede; }
+:global(html[data-edition='bw']) .stroke { stroke: #dedede; }
+:global(html[data-edition='bw']) :is(.tip, .body) { fill: #fff; }
+
+@media (max-width: 1019px) {
+	.words > div { grid-template-columns: 10rem minmax(0, 1fr); }
+	.words .proof { grid-column: 2; margin-top: 0.5rem; }
+}
+@media (max-width: 719px) {
+	.key { gap: 0.9rem; margin-bottom: 1.75rem; }
+	.pen { width: 6.5rem; }
+	.words > div { display: block; }
+	.words dt { margin-bottom: 0.35rem; }
+	/* A phone shows only the marked ones until asked for the rest. */
+	.short li:not(:has(mark)) { display: none; }
+	.more:global(.np-show-all) { display: flex; margin-top: 1rem; }
+}

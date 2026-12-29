@@ -5,7 +5,7 @@
 <html>
 <head>
 <meta charset="utf-8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Merriweather:opsz,wght@18..144,400..900&family=Merriweather+Sans:wght@600;700;800&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:opsz,wght@18..144,400..900&family=Merriweather+Sans:wght@600;700;800&display=block">
 <style>
 	:root {
 		--paper: #e6dfd6; --ink: #161412; --muted: #5b544a;
@@ -26,17 +26,8 @@
 		color: var(--muted);
 	}
 	.ear b { color: var(--projects); }
-	.plate {
-		font-family: 'UnifrakturMaguntia', serif;
-		font-size: 78px; line-height: 1; text-align: center;
-		margin: 12px 0 14px; white-space: nowrap;
-	}
-	.rainbow {
-		height: 6px;
-		background: linear-gradient(90deg,
-			var(--front) 0 14.28%, var(--about) 0 28.57%, var(--projects) 0 42.85%,
-			var(--writing) 0 57.14%, var(--experience) 0 71.42%, var(--skills) 0 85.71%, var(--contact) 0);
-	}
+	.plate { display: block; height: 94px; width: auto; margin: 10px 0 12px; margin-inline: auto; }
+	.rule { height: 3px; background: var(--ink); }
 	.foot {
 		position: absolute; left: 56px; right: 56px; bottom: 26px;
 		padding-top: 12px; border-top: 3px double var(--ink);
@@ -74,8 +65,8 @@
 </head>
 <body>
 	<div class="ear"><span><b>Late Edition</b> · M.S. Computer Science</span><span>sreekaran-portfolio.vercel.app</span></div>
-	<div class="plate">The Sreekaran Reddy Portfolio</div>
-	<div class="rainbow"></div>
+	<img class="plate" src="../public/nameplate/portfolio.svg" alt="">
+	<div class="rule"></div>
 	<div class="main">
 		<div>
 			<p class="kicker">Front page</p>

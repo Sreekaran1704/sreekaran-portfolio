@@ -1,15 +1,44 @@
 import { useRef, useState } from 'react';
-import PhoneShowAll from '../shared/PhoneShowAll';
+import { FiArrowUpRight } from 'react-icons/fi';
 import SectionHead from '../shared/SectionHead';
-import Reveal from '../shared/Reveal';
 import { articlesData } from '../../data/articlesData';
+import { PICTURES } from './ArticlePictures';
+import s from './Articles.module.css';
 
-// How many essays a phone shows first; mobile.css hides the rest until expanded.
+// My most popular article leads; the rest run newest to oldest.
+const ORDER = [6, 7, 5, 4, 3, 2, 1];
+const articles = ORDER.map((id) => articlesData.find((article) => article.id === id));
+// How many a phone shows before it asks.
 const PHONE_PREVIEW = 3;
+
+function Article({ article, lead }) {
+	const Picture = PICTURES[article.id];
+	const link = { href: article.url, target: '_blank', rel: 'noopener noreferrer' };
+	return (
+		<li className={lead ? s.lead : s.story}>
+			<a {...link} className={s.picture} tabIndex={-1} aria-hidden="true"><Picture /></a>
+			<div className={s.words}>
+				<p className={s.label}><span>{lead ? 'My most popular article' : article.topic}</span><span>{article.readTime}</span></p>
+				<h3><a {...link}>{article.title}</a></h3>
+				<p className={s.text}>{article.line}</p>
+				<p className={s.go}>
+					<a {...link} className={`np-btn ${lead ? '' : 'is-get'}`} aria-label={`Read on LinkedIn: ${article.title} (opens in a new tab)`}>
+						{lead ? 'Read it on LinkedIn' : 'Read it'} <FiArrowUpRight aria-hidden="true" />
+					</a>
+				</p>
+			</div>
+		</li>
+	);
+}
 
 function ArticlesGrid() {
 	const [expanded, setExpanded] = useState(false);
-	const listRef = useRef(null);
+	const list = useRef(null);
+	// On a phone, hand focus to the first article the button reveals.
+	const showAll = () => {
+		setExpanded(true);
+		requestAnimationFrame(() => list.current?.children[PHONE_PREVIEW]?.querySelector('h3 a')?.focus({ preventScroll: true }));
+	};
 
 	return (
 		<div className="np-wrap np-section">
@@ -17,61 +46,15 @@ function ArticlesGrid() {
 				section="Section E · Opinion & Essays"
 				page="Page E1"
 				title="A few things I wrote"
-				dek="Narrative-style technical writing on data, machine learning, LLMs, and applied AI."
+				dek="Looking for someone who can explain the hard parts? This is where I practice, sometimes as a bedtime story."
 			/>
-
-			<div ref={listRef} className={`np-essays ${expanded ? '' : 'is-phone-collapsed'}`}>
-				{articlesData.map((article, index) => {
-					const external = article.url !== '#';
-					return (
-						<Reveal as="article" key={article.id} delay={(index % 3) * 0.07} className="np-essay">
-							<p className="np-kicker">
-								{article.category} · {article.year} · {article.readTime}
-							</p>
-
-							<h3 className="np-story-headline">
-								<a
-									href={article.url}
-									target={external ? '_blank' : undefined}
-									rel={external ? 'noopener noreferrer' : undefined}
-								>
-									{article.title}
-								</a>
-							</h3>
-
-							<p className="np-byline">By Sreekaran Reddy</p>
-
-							<p className="np-essay-sub">{article.subtitle}</p>
-
-							<p className="np-story-summary">{article.description}</p>
-
-							<p className="np-filed">
-								<span>Filed under</span> {article.tags.slice(0, 5).join(' · ')}
-							</p>
-
-							<div className="np-story-links">
-								<a
-									href={article.url}
-									aria-label={`Read on LinkedIn: ${article.title}${external ? ' (opens in a new tab)' : ''}`}
-									target={external ? '_blank' : undefined}
-									rel={external ? 'noopener noreferrer' : undefined}
-								>
-									Read on LinkedIn →
-								</a>
-							</div>
-						</Reveal>
-					);
-				})}
-			</div>
-
+			<ul ref={list} className={`${s.list} ${expanded ? '' : s.collapsed}`}>
+				{articles.map((article, i) => <Article key={article.id} article={article} lead={i === 0} />)}
+			</ul>
 			{!expanded && (
-				<PhoneShowAll
-					total={articlesData.length}
-					preview={PHONE_PREVIEW}
-					label={`Show all ${articlesData.length} essays`}
-					listRef={listRef}
-					onExpand={() => setExpanded(true)}
-				/>
+				<button type="button" className={`np-show-all ${s.more}`} onClick={showAll}>
+					Show {articles.length - PHONE_PREVIEW} more <span aria-hidden="true">↓</span>
+				</button>
 			)}
 		</div>
 	);

@@ -359,25 +359,21 @@ function toScreen(pose, [hx, hy]) {
 
 const polyline = (...p) => p.map((q) => q.join(',')).join(' ');
 
-// Measures the text of both nameplates (the real one is a full-width block).
+// Measures the lettering of both nameplates (each sits in a full-width block).
 function measureMorph(plate, target, sheet) {
 	if (!target) return null;
-	const textRect = (node) => {
-		const r = document.createRange();
-		r.selectNodeContents(node);
-		return r.getBoundingClientRect();
-	};
+	const plateRect = (node) => node.querySelector('img').getBoundingClientRect();
 	const prevSheet = sheet.style.transform;
 	const prevPlate = plate.style.transform;
 	sheet.style.transform = 'none';
 	plate.style.transform = 'none';
-	const A = textRect(plate);
-	const B = textRect(target);
+	const A = plateRect(plate);
+	const B = plateRect(target);
 	sheet.style.transform = prevSheet;
 	plate.style.transform = prevPlate;
 	if (!A.width || !B.width) return null;
 	const sc = B.width / A.width;
-	// Where the real nameplate wraps onto two lines, just dissolve instead.
+	// Should the two ever show different drawings, just dissolve instead.
 	if (Math.abs(A.height * sc - B.height) > B.height * 0.35) return null;
 	return { dx: B.left + B.width / 2 - (A.left + A.width / 2), dy: B.top + B.height / 2 - (A.top + A.height / 2), sc };
 }

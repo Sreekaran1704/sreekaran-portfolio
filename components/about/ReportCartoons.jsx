@@ -187,7 +187,7 @@ const ME_ARMS = {
 	],
 };
 
-function Me({ x, y, s = 1, flip, pose = 'present', look = 0 }) {
+export function Me({ x, y, s = 1, flip, pose = 'present', look = 0 }) {
 	const [left, right] = ME_ARMS[pose];
 	return (
 		<g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
@@ -232,7 +232,7 @@ function Me({ x, y, s = 1, flip, pose = 'present', look = 0 }) {
 }
 
 // A grown-up: a parent. `hair` picks the look; `pose` the gesture.
-function Parent({ x, y, s = 1, flip, hair, pose }) {
+export function Parent({ x, y, s = 1, flip, hair, pose }) {
 	const sleeve = hair === 'bun' ? 'cs-saree' : 'cs-kurta';
 	return (
 		<g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
@@ -277,7 +277,7 @@ function Parent({ x, y, s = 1, flip, hair, pose }) {
 }
 
 // A schoolkid, cheering with both arms up.
-function Kid({ x, y, s = 1, flip, hair = 'short' }) {
+export function Kid({ x, y, s = 1, flip, hair = 'short' }) {
 	return (
 		<g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
 			<Arm pts={[[-12, 42], [-24, 20], [-22, -6]]} w={9} sleeve="cs-uniform" skin="cs-skin" hand={5} />

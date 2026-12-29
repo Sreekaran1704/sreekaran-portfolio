@@ -188,170 +188,97 @@ If anyone at Nothing thinks I could add something to one of your teams, a referr
 	},
 	{
 		id: 12,
-		title: 'LookBack: A Leather Diary That Writes Back a Year Later',
+		title: 'Lettersplus: Seal It Today. Open It in a Year.',
+		// Called LookBack until 26 December 2026. The address keeps the old name so existing links work.
 		url: 'lookback-daily-memory-journal',
 		githubUrl: 'https://github.com/Sreekaran1704/LookBack',
-		// Public on Google Play since 10 December 2026.
+		// Public on Google Play since 10 December 2026, as Lettersplus since 26 December.
 		liveUrl: 'https://play.google.com/store/apps/details?id=com.yearbook.app',
-		downloadsNote: 'Live on Google Play · Android, free · The older v1.2 APK (previous design) is on GitHub releases',
+		downloadsNote: 'Live on Google Play · Android, free',
 		category: 'Mobile App',
 		type: 'Project',
 		ui: true,
-		// Link-preview card, rendered from design/og-project.html?p=lookback.
-		ogImage: '/og/lookback-2.png', // a new name, so apps that cached the old preview (the bunny) fetch this one
-		ogImageAlt: 'LookBack: a leather-bound Android diary. One small thing a day (words, a photo or your voice) comes back on the same date a year later as a letter from your past self, and you can write back.',
+		// Link-preview card, rendered from design/og-project.html?p=lettersplus.
+		ogImage: '/og/lettersplus.png',
+		ogImageAlt: 'Lettersplus: a private Android diary of letters to yourself. Seal one today, and it comes back on the same day next year.',
 		ProjectHeader: {
-			title: 'LookBack: A Leather Diary That Writes Back a Year Later',
+			title: 'Lettersplus: Seal It Today. Open It in a Year.',
 			publishDate: '2026',
-			tags: 'Product Design / React Native / Expo / Local-First / WebRTC + End-to-End Encryption / Skia / 120 Hz Performance',
+			tags: 'Product Design / React Native / On-Device AI / End-to-End Encryption / 120 Hz Performance',
 		},
 		ProjectImages: [],
-		// Shown on the project page: the launch video, a working prototype of the app, then the Play Store screenshots.
+		// Shown on the project page (LookBackStudy): the launch film and the new store pictures.
 		ProjectMedia: {
 			video: {
 				youtubeUrl: 'https://youtu.be/cGzIGfsKQNk',
 				poster: '/images/lookback/video-poster.jpg',
 				duration: 45,
 				wide: true,
-				title: 'LookBack in 45 seconds',
-				label: 'Launch video',
+				title: 'The launch film, from when the app was called LookBack',
+				label: 'Launch film',
 			},
 			demo: 'lookback',
-			shotsLayout: 'phones',
 			images: [
-				{ title: 'A letter from last year', img: '/images/lookback/rewind/1.webp' },
-				{ title: 'Save a moment', img: '/images/lookback/rewind/2.webp' },
-				{ title: 'Replay your voice', img: '/images/lookback/rewind/3.webp' },
-				{ title: 'A diary every year', img: '/images/lookback/rewind/4.webp' },
-				{ title: 'Flip through memories', img: '/images/lookback/rewind/5.webp' },
-				{ title: 'Your year in gold', img: '/images/lookback/rewind/6.webp' },
-				{ title: 'Monthly keepsakes', img: '/images/lookback/rewind/7.webp' },
-				{ title: 'Make it yours', img: '/images/lookback/rewind/8.webp' },
+				{ title: 'Seal it today', img: '/images/lettersplus/store-1.webp' },
+				{ title: 'Pick the day a letter opens', img: '/images/lettersplus/store-2.webp' },
+				{ title: 'Every letter keeps its day', img: '/images/lettersplus/store-3.webp' },
+				{ title: 'A year, bound', img: '/images/lettersplus/store-4.webp' },
+				{ title: 'A book for every year', img: '/images/lettersplus/store-5.webp' },
+				{ title: 'Friends who write back', img: '/images/lettersplus/store-6.webp' },
+				{ title: 'Five papers, day or night', img: '/images/lettersplus/store-7.webp' },
 			],
-			note: 'The eight Google Play images form one continuous illustration. Select a panel to see it in detail.',
 		},
 		ProjectInfo: {
-			ClientHeading: 'Project Type',
-			CompanyInfo: [
-				{
-					id: 1211,
-					title: 'Role',
-					details: 'Solo: idea, product, design, engineering, testing and release',
-				},
-				{
-					id: 1212,
-					title: 'Platform',
-					details: 'Android, live on Google Play since 10 December 2026. The iPhone version is written but not released yet',
-				},
-				{
-					id: 1213,
-					title: 'How it was built',
-					details: 'I designed the whole UI/UX from user research: interviews and regular feedback rounds with users and testers. Built with an AI coding assistant (Claude Code); I set the priorities, tested every build on a real phone, and made the privacy, security and release calls',
-				},
-				{
-					id: 1214,
-					title: 'Privacy',
-					details: 'Local-first, with no ads and no tracking. Backup goes to your own Google Drive; shared pages go phone to phone, sealed end to end',
-				},
-			],
-			ObjectivesHeading: 'Objective',
 			ObjectivesDetails:
-				'Journaling apps ask for too much and give little back. LookBack asks for one small thing a day, a few words, a photo or a few seconds of your voice, and on the same date a year later it comes back as a sealed letter from your past self, so you can see how it feels now, and write back. The goal was to ship that loop as a complete, private Android app that feels like a leather-bound diary and runs smoothly at 120 Hz on a mid-range phone.',
+				'Diary apps ask for a lot and give little back. Lettersplus asks for a sentence a day. You seal it, and a year later, on the same date, it arrives in its envelope. You read it, and write back.',
 			Technologies: [
 				{
 					title: 'Tools & Methods',
-					techs: [
-						'React Native',
-						'Expo',
-						'TypeScript',
-						'SQLite',
-						'Reanimated',
-						'Gesture Handler',
-						'Skia',
-						'expo-router',
-						'expo-audio',
-						'expo-notifications',
-						'WebRTC',
-						'Ed25519',
-						'Supabase',
-						'Firebase Cloud Messaging',
-						'Google Drive API',
-						'Android widget',
-						'Expo config plugins',
-						'Perfetto',
-						'Jest',
-					],
+					techs: ['React Native', 'Expo', 'TypeScript', 'Kotlin', 'SQLite', 'Skia', 'Reanimated', 'WebRTC', 'ExecuTorch', 'Whisper', 'PP-OCRv6', 'Sentence embeddings', 'Supabase', 'Firebase Cloud Messaging', 'Google Drive API', 'Blender (Python)', 'Perfetto', 'Jest'],
 				},
 			],
-			ProjectDetailsHeading: 'Project Details',
 			ProjectDetails: [
 				{
-					title: 'The problem',
+					title: 'On-device AI, chosen by trial',
 					details:
-						'Journaling apps ask for a lot (long entries, daily prompts, streak pressure), and what they give back is a list of old text you rarely reread.\n\nLookBack turns that around. It asks for one small thing a day and pays it back a year later, on the same day, which is the moment a memory means the most: “one year ago today…”. You write down what weighed on you, or what made you smile; a year later it returns and you see how it feels now. The reward is emotional, not points: a letter from your past self, and the chance to answer it.',
+						'Rule: free to use, and it runs on the phone. I tried 10 candidate models in a release build on a OnePlus Nord 5, with my own pages and voice. These were small trials, not benchmarks.\n\nVoice to words: Whisper small. A 34-second memory took 8.9 seconds. Faster models misheard the test sentence.\n\nHandwriting: PP-OCRv6 small read 16 mostly readable lines where Google’s ML Kit gave 6 garbled ones and missed half the page.\n\nSearch by meaning: multi-qa-mpnet sentence embeddings, about 27 ms a query.\n\nSpeech that writes as you talk (2.2.0) uses Android’s own on-phone recognizer, with Whisper as the fallback.',
 				},
 				{
-					title: 'Write back to your past self',
+					title: 'Repairing what the models get wrong',
 					details:
-						'A returned memory offers “Write back to your past self”. Your reply is kept in sepia ink under the original, so the page holds both voices, a year apart.\n\nI deliberately left out a “how heavy was it” rating that came up along the way: the app shouldn’t grade feelings. The reply is the reflection.',
+						'Handwriting: a noisy-channel spelling corrector (SymSpell candidates, a bigram language model with stupid backoff, Viterbi decoding) that knows your own words and your friends’ names. About 250 ms for two pages.\n\nSearch: every page scored 0.25 to 0.45 against almost any query, so a fixed cut-off failed. A page now has to stand out from the median page. The rule was tuned on 14 pages.\n\nVoice: a 3-second “hello” came back as “hello” 62 times. Repeats, stock phrases and impossible speech rates are trimmed.',
 				},
 				{
-					title: 'Scoping the core loop',
+					title: 'Sharing without trusting the server',
 					details:
-						'One entry per day: editable all day, which keeps the habit light and the data model simple. The rule lives in the data layer, not the database, so backup merges stay simple.\n\nOn this day: same month and day, any earlier year. I decided the leap-day edge case on purpose: a 29 February memory comes back on 28 February in non-leap years.\n\nThe right day: dates are stored as your local calendar date, never one derived from UTC, which avoids the classic bug where a late-night entry lands on the wrong day.',
+						'Phone to phone: letters and messages go directly between phones over WebRTC. Supabase only introduces them.\n\nSigned handshakes: each phone signs its offer with an Ed25519 key, checked against the key saved from a QR code or first contact. A mismatch drops the connection.\n\nA sealed mailbox: when phones can’t meet, the letter is sealed for the receiver’s phone (X25519, XChaCha20-Poly1305), deleted once kept and returned after 7 days.\n\nClosed-app alerts carry no message text. The phone opens the sealed mailbox itself.\n\nThe honest limit: the server does hold accounts, usernames, characters, phone keys and friend requests, and a friend’s new phone is accepted from the same account with a notice in the chat.',
 				},
 				{
-					title: 'A redesign: from scrapbook to leather diary',
+					title: 'The jitter the numbers missed',
 					details:
-						'The first three releases looked like a cutesy paper scrapbook with a bunny mascot. Living with it, I decided that look didn’t fit what the app is for, which is sitting with what weighed on you a year ago. So for 1.3 I redesigned the whole app.\n\nThree directions first: I compared Letterpress, 70s Analog and Leather as mockups before building anything, and chose leather.\n\nThe result: bottle-green leather with stitching and gold tooling, cream ruled pages, Cormorant Garamond and IM Fell English type, and only your own words in handwriting (Caveat). Seven paper colours, each by day or by lamplight at night (a deep shade of the same paper, not black).\n\nBuilt in phases, checking day and night tones on the phone after each, and kept one-handed: every page’s buttons sit in a labelled bar at the foot of the screen, where the thumb is.',
-				},
-				{
-					title: 'Voice on tape, years on a shelf',
-					details:
-						'Voice memories: record up to a minute. Your voice goes on a little cassette, and a leather-cased tape recorder plays it back, reels turning and a needle following your voice. The level meter is sampled while recording and saved as waveform bars with the memory, so drawing never has to decode audio. Voice files back up to Drive like photos.\n\nYears: each year is its own book standing on a shelf. Open one and it becomes a volume of loose pages, every memory of that year.\n\nFilm portraits: you draw your own portrait as one frame of 35mm film, with 12 skin tones, 20 hair styles (including afro, coils, locs, braids and cornrows), head coverings (including hijab and turban) and four film stocks. Every option is open to everyone, with no gender presets. It is your seal wherever you appear.',
-				},
-				{
-					title: 'Giving a page, without trusting a server',
-					details:
-						'I wanted to give a page to someone the way you hand over a letter, while keeping the promise that memories never sit in a cloud.\n\nPhone to phone: a page goes directly between the two phones over a WebRTC data channel, encrypted with DTLS, on the same Wi-Fi or across networks. There is no relay server: I accepted that a few mobile networks which block direct connections will fail (and retry) rather than route pages through a third party.\n\nSupabase only introduces phones: Google sign-in, nearby tokens over Bluetooth, a private Realtime inbox per account for short signalling notes, and push alerts through Firebase Cloud Messaging when the app is closed. Notes go through a database function (send_note) that stamps the real sender, and clients can’t write to the Realtime tables directly.\n\nSigned handshakes: each phone has an Ed25519 key kept in secure storage. Each side signs its connection offer, which contains the encryption fingerprint, and the other side checks it against the key saved for that person, from their QR code or first contact (trust on first use). A mismatch drops the connection, so even a compromised server can’t read or redirect a page in transit.\n\nA sealed mailbox for when phones can’t meet (1.3.2, built for long-distance couples): if the other phone doesn’t answer in 4 seconds, the page is sealed for that phone only (X25519 derived from its Ed25519 key, HKDF, XChaCha20-Poly1305), signed with yours, and left in a mailbox. It is picked up the next time they open the app and deleted once kept; after 7 days it goes back to the giver. The server only ever holds sealed bytes, and it runs on the existing free Supabase project, with no paid relay.\n\nBugs only real phones showed: signalling notes sometimes arrived twice and made two connections that broke each other (every note is now handled once, and the handshake is single-flight); and Android’s first WebRTC connection in a fresh run found no network addresses (a throwaway warm-up connection fixes it).',
-				},
-				{
-					title: 'After the redesign: friends, chat and things to come back for',
-					details:
-						'Tester feedback drove 1.3.3 (“sharing is slow”, “making the portrait is tiring”). Friends work like Snapchat: both people add each other with a QR code. Once a page has passed between two friends, a chat opens with text, voice messages, reactions, delivery and seen ticks, and delete for everyone until it’s seen. Every message is sealed end to end, the same way as a page. Shared pages and chats back up to each person’s own Google Drive.\n\n1.4 added a charm for each day written, a little diary per month that you wear on your portrait. It also added search across the diary, letters to your future self that stay sealed until a chosen day, a bound year in review, and songs in chat: search a song, pick 5 to 30 seconds, add a line.\n\n1.5 added one keepsake a month, built a piece for every day you write: a gilt diary’s studs, a mantel clock’s hour marks, a portrait frame’s pearls. When the month ends it is placed where it belongs, finished or half made. A calendar shows written days gold-stamped and chained in runs. In a chat, Memories crumbles the conversation to dust (one Skia runtime shader) and the shared pages fall into place. You can swipe back on every page.\n\n1.5.1 made the cassettes finer: one SVG drawing serves the app, the widget and all 24 launcher icons, with wound tape, moulded hubs, countersunk screws and engraved lettering. It also has a new opening: the tape winds on, draws out onto the first ruled line of today’s page, and the dark sheet parts along it.\n\n1.5.3 (10 December) redesigned the two home-screen widgets in the diary’s leather and paper, and was the first public release on Google Play. 1.6.1 (11 December) made the ivory cassette the app icon and the default tape, made the moment after saving calmer (today’s piece of the keepsake lands first, then the words), and cut the first-run pages down to one short line each.',
-				},
-				{
-					title: 'Retention without nagging',
-					details:
-						'Reminders: they fire only on days that actually have a memory from an earlier year, never as a generic daily nag, and they read like a letter: “💌 A little letter from 2025 — One year ago today: …”. They are scheduled in a rolling 30-day window, rebuilt on every app open and every save.\n\nAn app icon that misses you: the launcher icon changes the longer today’s page stays empty, and never before someone has started. Behind it is a small, pure, tested state machine.\n\nHome-screen widget: add today’s memory in one tap. It shows “💌 2 letters!” when past years match, or your streak.',
-				},
-				{
-					title: 'Privacy as a product feature',
-					details:
-						'The diary lives on the phone, in SQLite and files. There are no ads and no tracking.\n\nBackup is optional and goes to your own Google Drive, using the narrowest permission, drive.file, so the app can only see files it created, in a visible LookBack folder you can open yourself. Sync is two-way with explicit merge rules: the latest edit wins per entry, one entry per day, photos move only when missing, photos upload before the manifest, and deletions travel as tombstones so a deleted memory never comes back from another copy.\n\nI turned off Android’s automatic app backup after finding that it restored a stale copy of the data on reinstall. One clear, user-controlled backup path beats two competing ones.',
-				},
-				{
-					title: 'Engineering: the 120 Hz pass',
-					details:
-						'All numbers were measured on a real phone (OnePlus Nord 5) with Android’s own frame-timing tools and Perfetto traces.\n\nRefresh rate: the app ran at the phone’s default 90 Hz. A native config plugin now requests the fastest display mode, capped at 120 Hz.\n\nScrolling a year of 73 memories: janky frames fell from 19% to 1.8%, and GPU time per frame from 11–12 ms to 6 ms, inside the 8.3 ms budget at 120 Hz.\n\nHome and Settings: janky frames while scrolling Home fell from 9.2% to 0–0.3%, and idle GPU time from 12 ms to about 5 ms per frame. Settings went from 16.6 ms to 5.5 ms per frame.\n\nOpening things: the slowest frame when opening a memory went from about 1 s to about 20 ms; opening a diary, from 150 ms to 44 ms.\n\nSwiping between the main pages: a hand-built JavaScript slider never felt attached to the finger, so I replaced it with Android’s native pager: 0.3% janky frames, 9 ms median.\n\nDownload size: the release APK went from 179 MB to 58 MB with an arm64-only build.\n\nLater passes, the same way: Chat → Memories, slowest frame 46 ms → under 9.3 ms during the motion, by keeping both lists built. The opening animation: no frame over 8.4 ms from the cassette’s arrival to Home. Its clock only starts once frames arrive on time, and nothing in React changes while it runs. Opening the Look page: about a second of building, then a 167 ms frame, became one ~30 ms frame before the slide. Each cassette went from about 150 native views to one Skia view painted once into a picture, about 20 ms → 3 ms each.',
+						'In 2.2.0 every frame was on time, yet the opening looked wrong. I filmed the screen and compared it frame by frame: the paper was moving at 60 while Home behind it moved at 120. The graphics library was drawing every other frame. A small patch fixed it.\n\nThe lesson: measure what the person sees.',
 				},
 				{
 					title: 'How the frames were won',
 					details:
-						'Profile before fixing: per-frame breakdowns showed whether time went to the main thread, layout or the GPU. The biggest wins came from finding that the GPU, not JavaScript, was the bottleneck.\n\nCache still things as textures: static, shadow-heavy objects are cached as GPU textures while they are still, so a frame repaints a picture instead of redrawing blurred shadows and vector shapes. In long lists, items within one screen of the viewport become textures at on-screen size (about 1 MB each, around 14 MB in all); far ones stay plain drawings to cap memory.\n\nFinding a one-second stutter: a Perfetto trace showed the page-slide animation redrawing the page behind in software, on the CPU. A plain slide, building the memory only after the slide finishes, and moving large SVG gradients (about 40 ms each on the CPU) to native GPU gradients fixed it.\n\nProgressive rendering: pages build their heavy parts after the slide-in and keep building ahead in idle time, so scrolling never has to build views mid-scroll. Hidden pages pause their animations, and all entries load into memory during the splash screen, so screens have their data in the first frame.',
+						'Profile before fixing: the GPU, not JavaScript, was usually the bottleneck. Still, shadow-heavy objects are cached as GPU textures, heavy work waits for calm frames, and hidden pages pause.\n\nSwiping between the main pages moved from a hand-built slider to Android’s native pager: 0.3% janky frames, 9 ms median.',
+				},
+				{
+					title: 'Design rules that run as tests',
+					details:
+						'Readable contrast for every colour pair on every paper, by day and by night, and as red-green colour-blind people see it. Type sizes only from the scale. Shared wording kept in one place.\n\nThe sky is computed: the sun, moon, bright stars and planets for the person’s place and time, tested against published astronomical examples. The same sky lights the shelf and the books.\n\nCassettes, charms, books and the tree are Blender scenes scripted in Python. Many are stored as light and shade only, so one picture takes any colour.',
 				},
 				{
 					title: 'Architecture and quality',
 					details:
-						'Repository pattern: all data access goes through repositories, so Drive backup and sharing plugged in without touching any screen.\n\nVersioned SQLite migrations: 17 schema versions tracked with PRAGMA user_version, and a shipped migration is never edited.\n\nTested core logic: dates and leap years, on-this-day matching, notification planning, backup merging, the sharing protocol, signed identity, portraits, polaroid text layout, voice rules, year layout, the icon’s mood and paper themes are pure modules with no React Native imports, as are the sealed mailbox, chat, mentions and keepsakes. They are covered by 345 unit tests in 39 suites.\n\nNative config without hand-edited native code: Expo config plugins for 120 Hz, release signing and optional hardware features (so Play doesn’t hide the app from tablets and Chromebooks). Scripts (Skia / CanvasKit) draw the icons, splash and Play feature graphic, and the eight Play screenshots are rendered from an HTML panorama with headless Chrome, from sample data so no real diary content is published.',
+						'About 52,500 lines of TypeScript, 5 native modules and 25 SQLite schema versions. 993 unit tests in 93 suites, all passing on 28 December 2026.\n\nRepositories hide all storage, so Drive backup, sharing and the search index plugged in without touching screens. Drive sync is two-way, and deletions travel as tombstones so a deleted letter never comes back from another copy.\n\nDates are stored as the local calendar date, never one derived from UTC.',
 				},
 				{
-					title: 'Shipping, and shipping again',
+					title: 'Renaming a live app',
 					details:
-						'Signed releases: a release signing key kept outside the repo; every APK’s signer and SHA-256 checked and published on GitHub. Before going public I ran a secrets audit, and later answered GitHub secret-scanning alerts by restricting the (public-by-design) Firebase key to the app’s package and signing key.\n\nOne key for GitHub and Play: I uploaded the same key to Play App Signing, so a GitHub install updates cleanly from Play and nobody loses their memories.\n\nA release-process lesson: in 1.2, Gradle reused a cached developer build, so the release briefly shipped a hidden developer panel. Clean rebuilds are now a required release step.\n\nGoogle Play: content rating, Data safety form, privacy policy and account-deletion page, store listing and graphics are all done. New personal developer accounts need 12+ testers for 14 days before production, so LookBack ran a closed test from 23 November (1.3.0 to 1.5.1), and went public on Google Play on 10 December 2026 with 1.5.3.\n\nI built LookBack with an AI coding assistant, acting as product owner and tech lead: setting the direction, reviewing every build on a real device, and deciding what to measure, what to cut and what to ship.',
+						'The name, logo and design changed. The package id, signing key, Drive folder and old icon names kept working, so people who updated kept their letters.\n\nOne signing key serves GitHub and Google Play, and every build is a clean one, after a cached build once shipped a hidden developer panel.',
 				},
 			],
-			SocialSharingHeading: '',
 		},
 	},
 	{
@@ -1120,7 +1047,7 @@ If anyone at Nothing thinks I could add something to one of your teams, a referr
 		type: 'Project',
 		ProjectHeader: {
 			title: 'MedPredicts: Hospital Readmission Forecasting',
-			publishDate: 'Oct 2025 - Nov 2025',
+			publishDate: 'Oct 2025 - Nov 2025, rebuilt Dec 2026',
 			tags: 'Healthcare Analytics / Forecasting / RAG',
 		},
 		ProjectImages: [
@@ -1161,7 +1088,7 @@ If anyone at Nothing thinks I could add something to one of your teams, a referr
 				{
 					id: 213,
 					title: 'Dataset',
-					details: '100K+ diabetic hospital encounter records enriched with weather, PM2.5 air quality, and holiday context',
+					details: 'Diabetes 130-US Hospitals, 1999 to 2008: the first stay of 69,990 patients',
 				},
 				{
 					id: 214,
@@ -1170,23 +1097,24 @@ If anyone at Nothing thinks I could add something to one of your teams, a referr
 				},
 				{
 					title: 'System Layer',
-					details: 'XGBoost risk prediction with RAG-powered clinical reasoning using SentenceTransformer, FAISS, and Qwen-32B',
+					details: 'LightGBM risk ranking, with SHAP reasons, similar patients through FAISS, and cited explanations',
 				},
 			],
 			ObjectivesHeading: 'Objective',
 			ObjectivesDetails:
-				'Built an academic prototype for context-aware 30-day hospital readmission prediction. The system enriches 100K+ diabetic hospital encounter records with weather, PM2.5 air quality, and holiday context, predicts patient readmission risk using XGBoost, assigns follow-up actions by risk tier, and uses a RAG-powered LLM reasoning layer to explain why each patient may be at risk. The project focuses on making readmission prediction more actionable, interpretable, and useful for care coordination and operational planning.',
+				'Rebuilt an academic prototype that ranks patients with diabetes by their risk of returning to hospital within 30 days, after finding five mistakes in the first version. It gives each score its reasons, their sources and an example follow-up. It has not been clinically tested or used in a hospital.',
 			Technologies: [
 				{
 					title: 'Tools & Technologies',
 					techs: [
 						'Python',
 						'Pandas',
-						'XGBoost',
+						'LightGBM',
+						'SHAP',
 						'Data Cleaning',
 						'Exploratory Analysis',
 						'RAG',
-						'Forecasting',
+						'Model Evaluation',
 						'Clinical Reasoning',
 					],
 				},
@@ -1194,64 +1122,14 @@ If anyone at Nothing thinks I could add something to one of your teams, a referr
 			ProjectDetailsHeading: 'Project Details',
 			ProjectDetails: [
 				{
-					title: 'Problem and Project Goal',
+					title: 'What was wrong',
 					details:
-						'Problem: Hospital readmission prediction is not only a classification problem. A patient may be flagged as high risk, but hospitals still need to understand why the patient is at risk and what type of follow-up action should happen next. Traditional predictive systems can identify risk, but they often miss the surrounding context that affects recovery, such as poor air quality, severe weather, holidays, delayed follow-ups, or care-access barriers.\n\nGoal: This project built a context-aware clinical decision-support system that predicts 30-day hospital readmission risk, explains the risk drivers behind each prediction, and converts model outputs into actionable follow-up recommendations for care teams.',
+						'The first version was 86.7% accurate and found 7 of every 100 patients who came back. Patients appeared in both training and test data, deaths counted as not readmitted, weather was matched to made-up dates, and the test set was used during training.',
 				},
 				{
-					title: 'Dataset and Contextual Enrichment',
+					title: 'What changed',
 					details:
-						'Clinical Dataset: I used the Diabetes 130-US Hospitals dataset, which contains 100K+ diabetic patient hospital encounter records with demographic, admission, diagnosis, medication, lab, and utilization-related fields.\n\nContextual Data: To make the system more realistic, I enriched the clinical dataset with external context such as weather, PM2.5 air quality, and holiday indicators. These features were added because recovery and follow-up access can be affected by real-world conditions outside the hospital.\n\nPurpose: This enrichment helped the project move beyond purely clinical prediction and include environmental and operational signals that may influence readmission risk.',
-				},
-				{
-					title: 'Data Cleaning and Filtering',
-					details:
-						'Clinical Filtering: I removed unrealistic or misleading cases, including expired or hospice-related patients marked as readmitted, because those records do not represent normal post-discharge readmission behavior.\n\nMissing and Unknown Values: I reviewed missing, unknown, and inconsistent categorical values across medical specialty, admission details, diagnosis information, and medication-related fields.\n\nInterpretability Focus: Categorical fields were encoded in a clinically interpretable way so the downstream model and explanation layer could support meaningful reasoning rather than only numerical prediction.',
-				},
-				{
-					title: 'Feature Engineering',
-					details:
-						'Clinical Features: I used patient encounter information, medical specialty, admission details, discharge indicators, diagnosis-related fields, and medication variables to capture clinical risk patterns.\n\nUtilization Features: I included prior healthcare utilization signals such as emergency, outpatient, and inpatient visit history because these features can indicate patients with recurring care needs.\n\nDiabetes Stability Features: I numerically encoded max_glu_serum and A1Cresult and combined them into a stronger indicator of diabetic instability and readmission risk.\n\nContext Features: I added weather, PM2.5 air quality, holiday, and week-based signals to capture external conditions that may affect recovery, follow-up timing, and readmission probability.',
-				},
-				{
-					title: 'Class Imbalance Handling',
-					details:
-						'Imbalance Problem: The dataset showed imbalance between readmitted and non-readmitted patients, which could make a model over-focus on the majority class.\n\nSMOTE Strategy: I applied SMOTE only on the training data to generate realistic minority-class samples and improve the model’s ability to learn readmission-risk patterns.\n\nEvaluation Integrity: The test set was kept separate from the oversampling process so model performance would be evaluated on untouched data rather than synthetic test examples.',
-				},
-				{
-					title: 'Model Selection and Testing',
-					details:
-						'Models Compared: I tested multiple supervised classification models, including LDA, Logistic Regression, Decision Trees, Random Forest-style tree models, CatBoost, and XGBoost.\n\nSelection Criteria: I compared the models based on their ability to balance predictive performance, precision, recall, and practical usefulness for readmission-risk forecasting.\n\nFinal Model: XGBoost was selected because it provided the best practical balance between precision and recall, helping the system identify high-risk patients while controlling unnecessary false positives.',
-				},
-				{
-					title: 'Risk Scoring and Patient Tiering',
-					details:
-						'Risk Probability: After training, the XGBoost model generated a readmission probability for each patient encounter.\n\nRisk Tiers: I converted model probabilities into actionable risk categories. Patients with probability greater than or equal to 0.6 were classified as High Risk, patients with probability greater than or equal to 0.3 were classified as Moderate Risk, and patients below 0.3 were classified as Low Risk.\n\nOperational Value: This made the model output easier for care teams to use because each risk score was translated into a clear intervention level instead of remaining as a raw probability.',
-				},
-				{
-					title: 'Follow-Up Recommendation Logic',
-					details:
-						'High-Risk Patients: High-risk patients were assigned faster follow-up, typically within 2–5 days, with Doctor call or Home visit recommendations.\n\nModerate-Risk Patients: Moderate-risk patients were assigned Nurse call follow-up so care teams could check recovery status and reduce potential readmission triggers.\n\nLow-Risk Patients: Low-risk patients were assigned automated SMS or email follow-up within a longer window, allowing staff effort to be prioritized toward patients with greater risk.\n\nPurpose: This connected machine learning prediction with staffing and care coordination decisions.',
-				},
-				{
-					title: 'RAG-Powered Reasoning Layer',
-					details:
-						'Why RAG: A readmission-risk score alone does not explain why a patient may be at risk. To make predictions more interpretable, I added a RAG-powered explanation layer.\n\nRetrieval System: The system used SentenceTransformer embeddings and FAISS to retrieve relevant clinical and contextual knowledge from a curated knowledge base, including clinical rules and environmental risk factors.\n\nLLM Reasoning: Retrieved context was passed to Qwen-32B, which generated a short human-readable explanation describing why the patient may be at risk.\n\nOutcome: This transformed the system from a black-box predictor into a more explainable clinical reasoning workflow.',
-				},
-				{
-					title: 'System Architecture',
-					details:
-						'Pipeline Flow: The system starts with clinical and contextual feature preparation, passes the processed data into the XGBoost readmission-risk model, converts predicted probabilities into risk tiers, assigns follow-up methods, retrieves relevant evidence using RAG, and generates an explanation using an LLM.\n\nMain Components: The architecture combines structured clinical ML, contextual feature enrichment, risk-tier logic, FAISS-based retrieval, SentenceTransformer embeddings, and Qwen-32B reasoning.\n\nDesign Goal: The goal was to create a pipeline that supports prediction, explanation, and action rather than only returning a binary readmission label.',
-				},
-				{
-					title: 'Evaluation and Model Interpretation',
-					details:
-						'Predictive Evaluation: The model was evaluated by comparing multiple classifiers and selecting the model that balanced prediction accuracy with precision and recall.\n\nOperational Evaluation: I also evaluated whether the outputs could be translated into useful follow-up actions, such as doctor calls, nurse calls, home visits, or automated messages.\n\nExplainability Evaluation: The RAG layer was assessed based on whether it could produce concise, understandable explanations connected to clinical and contextual risk factors.',
-				},
-				{
-					title: 'Final Outcome',
-					details:
-						'Outcome: The final system predicts 30-day hospital readmission risk, classifies patients into high, moderate, and low risk tiers, recommends follow-up actions, and explains the reasoning behind each prediction.\n\nImpact: The project demonstrates how healthcare ML can become more useful when predictive modeling is combined with contextual intelligence, operational planning, and human-readable reasoning.\n\nKey Learning: A strong healthcare AI system should not stop at prediction. It should help users understand the risk, prioritize action, and make the output transparent enough for real decision-support workflows.',
+						'One stay per patient, a test set used once, and results reported as how many returns are found. LightGBM reached a ROC-AUC of 0.652. The 30% of patients ranked riskiest hold about half of all returns.',
 				},
 			],
 			SocialSharingHeading: '',

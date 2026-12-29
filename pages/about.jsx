@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import AboutMeBio from '../components/about/AboutMeBio';
 import PagesMetaHead from '../components/PagesMetaHead';
 
@@ -7,13 +6,9 @@ function about() {
 		<div>
 			<PagesMetaHead title="About Me" />
 
-			<motion.div
-				initial={{ opacity: 0 }}
-				animate={{ opacity: 1 }}
-				exit={{ opacity: 0 }}
-			>
+			<div>
 				<AboutMeBio />
-			</motion.div>
+			</div>
 		</div>
 	);
 }

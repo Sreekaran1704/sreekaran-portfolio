@@ -1,0 +1,185 @@
+/* ==========================================================================
+   One headline face, everywhere.
+   Merriweather Headline is the narrow black cut of Merriweather that opens the
+   front page. The menu, section titles, story headlines and case-study titles
+   all use it, so the paper speaks in one voice under the drawn nameplate.
+   Below about 17px its thin strokes fade, so reading text stays Merriweather
+   and small labels stay Merriweather Sans. Loaded after the other sheets.
+   ========================================================================== */
+
+:root {
+	--np-headline: 'Merriweather Headline', 'Merriweather', Georgia, 'Times New Roman', serif;
+}
+
+.np-section-title,
+.np-story-headline,
+.np-ask-title,
+.np-hero-name,
+.np-hero-copy .np-promise,
+.np-top-stories-title,
+.np-teaser-figure,
+.np-teaser-headline,
+.np-classified-title,
+.np-ab-stat dd,
+.np-ab-headline,
+.np-ab-chapter-head h4,
+.np-rec-role,
+.np-rec-numbers dd,
+.sr-headline,
+.sr-beat-title,
+.fh-hero-title,
+.fh-section h2,
+.reader .fh-hero-title,
+.reader .fh-hero-stat-value,
+.reader .rd-headline,
+.reader .fh-section h2,
+.reader h3,
+.reader .fh-section h3,
+.reader .cs-board-head h2,
+.reader .pc-demo-note h2,
+.reader .pc-walk-title {
+	font-family: var(--np-headline);
+	font-weight: 900;
+	letter-spacing: -0.005em;
+}
+
+/* The light italic is the one accent each headline may carry. */
+.np-hero-copy .np-promise em,
+.np-ab-headline span,
+.sr-banner-title,
+.np-ab-quote p {
+	font-family: var(--np-headline);
+	font-style: italic;
+	font-weight: 400;
+}
+
+/* ---------- The menu: one ruled strip, like the index under a nameplate ---------- */
+
+.np-sections li a,
+.np-sections li a.is-active,
+.np-tab-more-btn {
+	position: relative;
+	font-family: var(--np-headline);
+	font-style: normal;
+	font-weight: 900;
+	letter-spacing: 0.005em;
+	text-transform: none;
+	text-decoration: none;
+	color: var(--np-ink);
+}
+
+/* Where you are: a bar below the word, in ink. Teal is for what you can press, and you are already here. */
+.np-sections li a.is-active,
+.np-tab-more-btn.is-active,
+.np-tab-more-btn.is-open { background: none; color: var(--np-ink); }
+
+.np-sections li a::after,
+.np-tab-more-btn::after {
+	content: '';
+	position: absolute;
+	bottom: 0;
+	right: 0;
+	left: 0;
+	height: 4px;
+	background: var(--np-ink);
+	transform: scaleX(0);
+	transition: transform 0.22s ease;
+}
+
+.np-sections li a.is-active::after,
+.np-tab-more-btn.is-active::after,
+.np-tab-more-btn.is-open::after { transform: none; }
+
+@media screen and (min-width: 720px) {
+	.np-sections-inner { align-items: stretch; }
+	.np-sections-mark,
+	.np-page-turner { align-self: center; }
+
+	.np-sections ul { flex: 1; justify-content: stretch; align-items: stretch; }
+	.np-sections li:not(.np-tab-more) { display: flex; flex: 1 1 auto; }
+	.np-sections li + li,
+	.np-sections.is-stuck li:first-child { border-left: 1px solid var(--np-hairline); }
+	.np-sections.is-stuck li:nth-child(7) { border-right: 1px solid var(--np-hairline); }
+
+	.np-sections li a {
+		display: flex;
+		flex: 1;
+		align-items: center;
+		justify-content: center;
+		margin: 0;
+		padding: 0.15rem 0.5rem 0;
+		font-size: 1.1875rem;
+		line-height: 1;
+	}
+}
+
+@media (hover: hover) and (min-width: 720px) {
+	.np-sections li a:hover { background: none; color: var(--c-action); }
+	.np-sections li a:hover::after { background: var(--c-action); transform: none; }
+	.np-sections li a.is-active:hover { color: var(--np-ink); }
+	.np-sections li a.is-active:hover::after { background: var(--np-ink); }
+}
+
+@media screen and (min-width: 720px) and (max-width: 1099px) {
+	.np-sections li a { padding-inline: 0.3rem; font-size: 1.0625rem; }
+	.np-sections.is-stuck .np-sections-mark { display: none; }
+}
+
+/* On a phone the menu is a tab bar: see tabbar.css. */
+
+/* The black & white strip reverses the word out. */
+@media screen and (min-width: 720px) {
+	html[data-edition='bw'] .np-sections li a.is-active { background: #0d0d0d; color: #fff; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.np-sections li a::after,
+	.np-tab-more-btn::after { transition: none; }
+}
+
+/* These two were set in small capitals; the headline cut needs its lowercase. */
+.np-top-stories-title,
+.np-classified-title { font-size: var(--t-h3); line-height: 1.15; letter-spacing: 0; text-transform: none; }
+.np-classified-title { font-size: 1.2rem; }
+
+/* The italic is only drawn light, so never let the browser fake a bold one. */
+.np-hero-name span { font-weight: 400; }
+.np-section-title,
+.np-ab-headline,
+.np-story-headline,
+.np-section-dek { text-wrap: balance; }
+.np-ab-headline { max-width: none; }
+
+/* Skills: the group's name leads, and its line explains. */
+.np-classified-title { font-size: 1.375rem; }
+.np-classified-lede { font-size: var(--t-body); font-weight: 400; line-height: 1.5; }
+
+/* ---------- Ask: the same ruled columns as the letters above it, no box ---------- */
+
+.np-box.np-ask,
+html[data-edition='bw'] .np-box.np-ask {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+	margin-top: 3rem;
+	padding: 1.25rem 0 0;
+	background: none;
+	border: 0 !important;
+	border-top: 1px solid var(--np-ink) !important;
+	box-shadow: none;
+}
+.np-box.np-ask::before { content: ''; position: absolute; top: -3px; left: 0; width: 4rem; height: 5px; background: var(--np-ink); }
+.np-ask-lead { padding-right: 1.5rem; }
+.np-ask-desk { min-width: 0; padding-left: 1.5rem; border-left: 1px solid var(--np-hairline); }
+
+@media (min-width: 720px) {
+	.np-ask-desk .askme-recommended-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.4rem; }
+}
+
+@media (max-width: 719px) {
+	.np-box.np-ask,
+	html[data-edition='bw'] .np-box.np-ask { grid-template-columns: minmax(0, 1fr); margin-top: 1.5rem; }
+	.np-ask-lead { padding: 0; }
+	.np-ask-desk { padding: 0; border: 0; }
+	.np-ask .askme-recommended-grid { margin-right: -1rem; padding-right: 1rem; }
+}

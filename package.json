@@ -5,11 +5,11 @@
     "dev": "next dev --webpack",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "reading-times": "node scripts/reading-times.mjs"
   },
   "dependencies": {
     "@tailwindcss/forms": "^0.5.11",
-    "framer-motion": "^12.43.0",
     "next": "^16.4.6",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",

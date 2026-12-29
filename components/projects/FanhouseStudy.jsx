@@ -1,10 +1,11 @@
 import Link from 'next/link';
 import { SelectionChart, OutcomeChart, SensitivityChart } from './FanhouseCharts';
+import { CaseBrief, WorkingBoard } from './CaseBrief';
 import PagesMetaHead from '../PagesMetaHead';
 import { fanhouseLinks, fanhouseViews } from '../../data/fanhouseStudy';
 import { ReadingSection, StoryContents } from '../reading/ReadingKit';
 
-export default function FanhouseStudy({ view }) {
+export default function FanhouseStudy({ view, study }) {
   const story = fanhouseViews[view];
   return <div className="reader fh-page project-detail-page px-6 py-8 sm:px-10 lg:px-16">
     <PagesMetaHead title={`${story.title} | FanHouse`} description={story.lede} keywords="synthetic data, causal inference, matching, difference-in-differences" image="/og/fanhouse.png" imageAlt="FanHouse case study: product value rose $0.1367 per customer per day; net payments −$0.0103." />
@@ -40,12 +41,14 @@ export default function FanhouseStudy({ view }) {
         </div>
         <p>Matched estimates per customer. Synthetic data. Fees tracked separately; profit not estimated.</p>
       </aside>
+      <CaseBrief study={study} />
+      <WorkingBoard study={study} />
       <StoryContents label="In this story" />
       {story.sections.map(([title, paragraphs], index) => <ReadingSection key={title} eyebrow={`Part ${index + 1}`} title={title}>
         {paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
-        {((view === 0 && index === 1) || (view === 1 && index === 1)) && <SelectionChart />}
-        {((view === 0 && index === 3) || (view === 1 && index === 3) || (view === 2 && index === 2)) && <OutcomeChart />}
-        {((view === 0 && index === 4) || (view === 1 && index === 4) || (view === 2 && index === 4)) && <SensitivityChart />}
+        {view === 1 && index === 1 && <SelectionChart />}
+        {((view === 1 && index === 3) || (view === 2 && index === 2)) && <OutcomeChart />}
+        {index === 4 && <SensitivityChart />}
       </ReadingSection>)}
       <footer className="fh-section"><h2>Follow the evidence</h2><p>The dashboard, complete case study, and reproducible analysis are available together.</p>
         <div className="fh-study-links">

@@ -1,0 +1,163 @@
+/* The project cards, in three sizes: two leads, a middle of picture stories,
+   and an index. Size does the ranking, so nothing needs a box or a badge.
+   Type: headline cut for titles, one reading size, one label size.
+   Gaps: small inside a thought, wide between thoughts. */
+
+.leads, .stories { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: 3.25rem; }
+.leads { padding-top: 0.25rem; }
+.stories { row-gap: 3rem; margin-top: 3rem; padding-top: 2.25rem; border-top: 2px solid var(--np-ink); }
+
+.card { position: relative; display: grid; grid-template-rows: subgrid; grid-row: span 6; row-gap: 0; min-width: 0; }
+.lead { grid-column: span 3; }
+.story { grid-column: span 2; }
+.leads[data-count='1'] .lead { grid-column: span 6; }
+.stories:is([data-count='1'], [data-count='2'], [data-count='4']) .story { grid-column: span 3; }
+/* Thin column rules, as between columns of a paper. */
+.card::before { content: ''; position: absolute; top: 0; bottom: 0; left: -1.625rem; border-left: 1px solid var(--np-hairline); }
+.leads .card:nth-child(odd)::before,
+.stories .card:nth-child(3n + 1)::before { display: none; }
+.stories:is([data-count='1'], [data-count='2'], [data-count='4']) .card::before { display: none; }
+.stories:is([data-count='2'], [data-count='4']) .card:nth-child(even)::before { display: block; }
+
+/* ---------- Words ---------- */
+
+.label { display: flex; justify-content: space-between; gap: 1rem; margin: 1.25rem 0 0; font-family: var(--np-label); font-size: var(--t-label); font-weight: 700; letter-spacing: 0.06em; line-height: 1.4; text-transform: uppercase; color: var(--np-ink); }
+.label span + span { font-weight: 400; letter-spacing: 0.02em; text-transform: none; color: var(--np-muted); white-space: nowrap; }
+.title { margin: 0.4rem 0 0; font-family: var(--np-headline); font-size: 1.5rem; font-weight: 900; line-height: 1.12; letter-spacing: -0.005em; text-wrap: balance; color: var(--np-ink); }
+.title a { color: inherit; text-decoration: none; }
+.lead .title { font-size: clamp(1.875rem, 2.9vw, 2.5rem); line-height: 1.06; letter-spacing: -0.015em; }
+.line, .result { max-width: 60ch; font-family: var(--np-body); font-size: var(--t-body); line-height: 1.6; text-wrap: pretty; }
+.line { margin: 0.6rem 0 0; color: var(--np-ink-soft); }
+.lead .line { margin-top: 0.75rem; font-size: 1.0625rem; }
+.result { margin: 0.75rem 0 0; font-weight: 700; line-height: 1.5; color: var(--np-ink); }
+.lead .result { font-size: 1.0625rem; }
+.result em { font-style: normal; background: var(--np-marker); }
+.links { display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; gap: 0.6rem; margin: 1.1rem 0 0; }
+.story .links :global(.np-btn) { min-height: 2.5rem; padding-inline: 0.9rem; font-size: var(--t-small); }
+
+/* ---------- Pictures ---------- */
+
+.picture { display: flex; align-items: flex-end; justify-content: center; height: 14.5rem; position: relative; z-index: 1; color: inherit; text-decoration: none; }
+.lead .picture { height: 21rem; }
+.picture img { display: block; height: auto; }
+@media (hover: hover) {
+	.card:has(.picture:hover, .title a:hover) .title a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: var(--c-action); }
+}
+
+.letters, .headphones { overflow-x: visible; overflow-y: clip; }
+.letters { position: relative; width: 100%; height: 100%; }
+.letters > img { position: absolute; top: 0; right: 7%; width: 15.5rem; clip-path: inset(1px 1px 0 round 20px 20px 0 0); }
+.envelope img { width: 100%; clip-path: inset(1px round 8px); }
+.letters .envelope { position: absolute; bottom: 1.1rem; left: 4%; width: 19.5rem; perspective: 700px; filter: drop-shadow(0 10px 14px rgba(40, 30, 18, 0.35)); }
+
+.phones { display: flex; gap: 1.5rem; height: 100%; }
+.phones figure { display: flex; flex-direction: column; gap: 0.5rem; height: 100%; margin: 0; }
+.phones span { position: relative; display: block; height: calc(100% - 1.6rem); }
+.before span { z-index: 1; }
+.phones img { width: auto; height: 100%; }
+.phones img:first-child { clip-path: inset(0 round 11px); }
+.phones figcaption { font-family: var(--np-label); font-size: var(--t-label); font-weight: 700; line-height: 1.1; text-align: center; color: var(--np-ink); }
+
+.headphones { position: relative; width: 100%; height: 100%; }
+.mac { position: absolute; top: 0.5rem; right: 0; width: 82%; }
+.mac img { width: 100%; border: 1px solid var(--np-ink); }
+.headphones > img { transform-origin: 50% 90%; position: absolute; bottom: 0; left: 0; width: 9.75rem; filter: drop-shadow(0 8px 10px rgba(40, 30, 18, 0.35)); }
+
+.screen { position: relative; align-self: center; width: 100%; overflow: hidden; }
+.screen img { width: 100%; max-height: 14.5rem; object-fit: cover; object-position: top; border: 1px solid var(--np-ink); }
+
+.picture svg { display: block; width: 100%; height: 100%; }
+
+.chart { overflow: visible; }
+.chart text { font-family: var(--np-label); font-size: 12px; fill: var(--np-ink); }
+.chart .note { fill: var(--np-muted); }
+.chart .tag { font-weight: 600; }
+.chart .key { font-size: 13px; font-weight: 600; }
+.chart .verdict { font-weight: 400; }
+.chart .big { font-family: var(--np-headline); font-size: 40px; font-weight: 900; }
+.lead .chart text:not(.big) { font-size: 13.5px; }
+.period0 { fill: var(--d-blue); }
+.period1 { fill: var(--d-amber); }
+.period2 { fill: var(--c-worse); }
+/* Without color the periods go open, gray, solid. */
+:global(html[data-edition='bw']) .period0 { fill: var(--np-paper); stroke: var(--np-ink); stroke-width: 1.5; }
+.axis { stroke: var(--np-ink); stroke-width: 1.5; }
+.zero { fill: none; stroke: var(--np-ink); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.stem { stroke: var(--d-compare); stroke-width: 1.5; }
+.film { fill: #1b1917; }
+.twin { opacity: 0.62; }
+.cross { fill: none; stroke: #f4efe6; stroke-width: 2.5; stroke-linecap: round; }
+.ring { fill: none; stroke: var(--lead); stroke-width: 6; stroke-linecap: round; }
+:global(html[data-edition='bw']) .ring { stroke: #fff; }
+
+/* These two carry a shadow, which would otherwise replace the edition's gray filter. */
+:global(html[data-edition='bw']) :is(.letters .envelope, .headphones > img) { filter: grayscale(1) drop-shadow(0 8px 10px rgba(0, 0, 0, 0.3)); }
+
+/* ---------- In brief: one line each, the whole line is the link ---------- */
+
+.briefs { margin-top: 3rem; padding-top: 1.5rem; border-top: 2px solid var(--np-ink); }
+.briefs h3 { margin: 0 0 0.5rem; font-family: var(--np-headline); font-size: 1.5rem; font-weight: 900; line-height: 1.12; color: var(--np-ink); }
+.briefs ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3.25rem; margin: 0; padding: 0; list-style: none; }
+.brief { display: grid; border-bottom: 1px solid var(--np-hairline); }
+.brief a { display: flex; align-items: flex-start; justify-content: space-between; gap: 1.5rem; padding: 1rem 0; color: var(--np-ink); text-decoration: none; }
+.brief strong { display: block; font-family: var(--np-headline); font-size: 1.1875rem; font-weight: 900; line-height: 1.2; }
+.brief strong + span { display: block; max-width: 58ch; margin-top: 0.3rem; font-family: var(--np-body); font-size: var(--t-body); line-height: 1.55; color: var(--np-ink-soft); text-wrap: pretty; }
+.brief svg { flex: none; align-self: center; width: 1.35rem; height: 1.35rem; color: var(--c-action); }
+@media (hover: hover) {
+	.brief a:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: var(--c-action); }
+}
+.brief a:active { background: var(--press-wash); }
+
+/* ---------- Tablet: two to a row ---------- */
+
+@media (max-width: 1019px) {
+	.leads, .stories { column-gap: 2.25rem; }
+	.card::before { left: -1.125rem; }
+	.stories .story, .stories[data-count] .story { grid-column: span 3; }
+	.stories .card::before, .stories[data-count] .card:nth-child(odd)::before { display: none; }
+	.stories .card:nth-child(even)::before { display: block; }
+	.lead .picture { height: 17rem; }
+	.lead .chart text:not(.big) { font-size: 19px; }
+	.letters > img { right: 0; width: 12rem; }
+	.letters .envelope { left: 0; width: 14.5rem; }
+	.briefs ul { column-gap: 2.25rem; }
+}
+
+/* ---------- Phone: one column ---------- */
+
+@media (max-width: 719px) {
+	.leads, .stories, .briefs ul { display: block; }
+	.card { display: block; }
+	.card::before { display: none !important; }
+	.card + .card { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--np-hairline); }
+	.stories { margin-top: 2.5rem; padding-top: 2rem; }
+	.picture { height: 14rem; }
+	.screen img { max-height: 14rem; }
+	.lead .picture { height: 17.5rem; }
+	.lead .picture:has(.chart) { height: auto; }
+	.lead .chart text:not(.big) { font-size: 19px; }
+	.letters > img { width: 12.5rem; }
+	.letters .envelope { width: 14.5rem; }
+	.label { margin-top: 1rem; }
+	.lead .title { font-size: 1.875rem; }
+	.lead .line, .lead .result { font-size: var(--t-body); }
+	.story .links :global(.np-btn) { min-height: 44px; }
+	.briefs { margin-top: 2.5rem; }
+	.collapsed .stories .card:nth-child(n + 3), .collapsed .briefs { display: none; }
+	.more { margin-top: 2rem; }
+}
+
+@media (max-width: 359px) {
+	.story .chart text { font-size: 14.5px; }
+	.lead .chart text:not(.big) { font-size: 20.5px; }
+}
+
+@media (min-width: 720px) {
+	/* A lead on its own takes the row, picture beside the words. */
+	.leads[data-count='1'] .lead { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto auto 1fr; column-gap: 3.25rem; }
+	.leads[data-count='1'] .lead > * { grid-column: 2; }
+	.leads[data-count='1'] .lead > .picture { grid-column: 1; grid-row: 1 / span 5; }
+	.leads[data-count='1'] .lead > .label { margin-top: 0; }
+	button.more { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .brief svg { transition: none; } }
