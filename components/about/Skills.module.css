@@ -33,8 +33,11 @@
 @media (max-width: 719px) {
 	.key { gap: 0.9rem; margin-bottom: 1.75rem; }
 	.pen { width: 6.5rem; }
-	.words > div { display: block; }
-	.words dt { margin-bottom: 0.35rem; }
+	.words > div { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0.45rem 1rem; }
+	.words dd { grid-column: 1 / -1; }
+	.words .proof { grid-area: 1 / 2; margin: 0; }
+	.proof a { margin-block: -0.6rem; padding-block: 0.8rem; font-size: var(--t-small); }
+	.proof > span { display: none; }
 	/* A phone shows only the marked ones until asked for the rest. */
 	.short li:not(:has(mark)) { display: none; }
 	.more:global(.np-show-all) { display: flex; margin-top: 1rem; }

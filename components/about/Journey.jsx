@@ -1,6 +1,6 @@
 import Link from 'next/link';
-import { useEffect, useId, useRef } from 'react';
-import { FiArrowRight, FiMail } from 'react-icons/fi';
+import { useEffect, useId, useRef, useState } from 'react';
+import { FiArrowLeft, FiArrowRight, FiMail } from 'react-icons/fi';
 import { journey } from '../../data/journeyData';
 import { Pen } from './Buildings';
 import { ART } from './JourneyArt';
@@ -28,10 +28,23 @@ function Panel({ art, alt, open }) {
 	);
 }
 
+// A laptop shows every panel at once. A phone shows one at a time, each as wide as
+// the page: the buttons turn it, and so does a swipe.
 export default function Journey() {
+	const strip = useRef(null);
+	const [at, setAt] = useState(0);
+	const last = journey.length - 1;
+	const step = () => strip.current.children[1].offsetLeft - strip.current.children[0].offsetLeft;
+	const turn = (to) => {
+		if (to < 0 || to > last) return;
+		const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		strip.current.scrollTo({ left: to * step(), behavior: still ? 'auto' : 'smooth' });
+	};
+
 	return (
 		<>
-			<ol className={s.strip}>
+			<div className={s.reel}>
+			<ol ref={strip} className={s.strip} onScroll={() => setAt(Math.min(last, Math.round(strip.current.scrollLeft / step())))}>
 				{journey.map(({ art, size, when, title, text, link, alt }) => (
 					<li key={art} className={s[size]}>
 						<Panel art={art} alt={alt} />
@@ -42,6 +55,12 @@ export default function Journey() {
 					</li>
 				))}
 			</ol>
+			<div className={s.turn}>
+				<button type="button" className="np-btn is-reach" aria-label="Previous part of my story" aria-disabled={at === 0} onClick={() => turn(at - 1)}><FiArrowLeft aria-hidden="true" /></button>
+				<span role="status">{at + 1} of {journey.length}</span>
+				<button type="button" className="np-btn is-get" aria-label="Next part of my story" aria-disabled={at === last} onClick={() => turn(at + 1)}>Next <FiArrowRight aria-hidden="true" /></button>
+			</div>
+			</div>
 			<div className={s.next}>
 				<Panel art="next" open alt="Me next to four dashed outlines of people who aren’t drawn yet" />
 				<div>

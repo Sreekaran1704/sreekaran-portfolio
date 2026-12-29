@@ -125,7 +125,7 @@ const Next = () => (
 	<>
 		<path d="M0 236h800" className={s.dash} />
 		<Me x={278} y={74} look={3} />
-		<Ghost x={404} y={68} /><Ghost x={484} y={84} k={0.92} /><Ghost x={556} y={72} k={0.98} /><Ghost x={640} y={80} k={0.94} />
+		<Ghost x={392} y={76} k={0.92} /><Ghost x={466} y={94} k={0.82} /><Ghost x={538} y={82} k={0.88} /><Ghost x={640} y={80} k={0.94} />
 	</>
 );
 

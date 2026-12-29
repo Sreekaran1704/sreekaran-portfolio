@@ -499,12 +499,17 @@ html {
 		color: var(--np-muted);
 	}
 
+	/* The home page has Front Page in its tab bar; a second way up only covered the words. */
+	body:has(#byline) .scrollToTop {
+		display: none !important;
+	}
+
 	#home ~ section .np-section-head {
 		text-align: left;
 	}
 
 	#home ~ section .np-section-slug,
-	#about .np-section-dek {
+	#byline .np-section-dek {
 		display: none;
 	}
 

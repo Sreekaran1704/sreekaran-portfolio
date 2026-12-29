@@ -53,7 +53,7 @@ function ProjectSingle({ card, url, category, githubUrl, liveUrl }) {
 					</a>
 				)}
 				{lead && real(githubUrl) && (
-					<a href={githubUrl} className="np-btn is-reach" target="_blank" rel="noopener noreferrer" aria-label={`GitHub: ${card.title} (opens in a new tab)`}>
+					<a href={githubUrl} className={`np-btn is-reach ${s.code}`} target="_blank" rel="noopener noreferrer" aria-label={`GitHub: ${card.title} (opens in a new tab)`}>
 						GitHub <FiArrowUpRight aria-hidden="true" />
 					</a>
 				)}

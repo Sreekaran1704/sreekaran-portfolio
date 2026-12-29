@@ -17,6 +17,7 @@ textarea.blank { display: block; width: 100%; padding: 0.35rem; resize: vertical
 .letter .note { margin: 0; font-family: var(--np-label); font-size: var(--t-small); line-height: 1.5; color: var(--np-muted); }
 
 .ways { display: grid; gap: 1.75rem; }
+.slim { display: none; }
 .ways > div + div { padding-top: 1.75rem; border-top: 1px solid var(--np-hairline); }
 .ways h3 { margin: 0; font-family: var(--np-headline); font-size: var(--t-h3); font-weight: 900; line-height: 1.15; color: var(--np-ink); }
 .ways p { margin: 0.4rem 0 0.9rem; font-family: var(--np-body); font-size: var(--t-body); line-height: 1.55; color: var(--np-ink-soft); }
@@ -36,6 +37,12 @@ textarea.blank { display: block; width: 100%; padding: 0.35rem; resize: vertical
 	.letter { padding: 1.75rem 1.25rem 1.5rem; font-size: 1.125rem; }
 	.letter .dear { font-size: 1.625rem; padding-right: 4.5rem; min-height: 4rem; }
 	.stamp { top: 1.25rem; right: 1.1rem; width: 3.75rem; }
-	.ways { grid-template-columns: minmax(0, 1fr); }
-	.ways > div + div { padding-top: 1.5rem; border-top: 1px solid var(--np-hairline); }
+	/* The other ways in, as one row of buttons with the address above it. */
+	.ways { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+	.ways > div { display: contents; }
+	.ways > div > :global(.np-btn) { flex: 1 1 auto; justify-content: center; padding-inline: 0.5rem; font-size: var(--t-small); }
+	.ways h3, .ways p:not(:has(.address)), .wide { display: none; }
+	.slim { display: inline; }
+	.ways p:has(.address) { order: -1; flex: 1 0 100%; margin: 0; text-align: center; }
+	.ways .address { margin: 0; font-size: var(--t-body); }
 }

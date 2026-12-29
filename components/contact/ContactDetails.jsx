@@ -26,17 +26,17 @@ function ContactDetails() {
 					<div>
 						<h3>Not a letter person?</h3>
 						<p>Say hi on LinkedIn. One line is plenty.</p>
-						<Out href="https://www.linkedin.com/in/sree1704"><FiLinkedin aria-hidden="true" /> Connect on LinkedIn</Out>
+						<Out href="https://www.linkedin.com/in/sree1704"><FiLinkedin aria-hidden="true" /> <span><span className={s.wide}>Connect on </span>LinkedIn</span></Out>
 					</div>
 					<div>
 						<h3>Want to see the code?</h3>
 						<p>It’s on my GitHub, if you’d like a look around.</p>
-						<Out href="https://github.com/Sreekaran1704"><FiGithub aria-hidden="true" /> Browse my GitHub</Out>
+						<Out href="https://github.com/Sreekaran1704"><FiGithub aria-hidden="true" /> <span><span className={s.wide}>Browse my </span>GitHub</span></Out>
 					</div>
 					<div>
 						<h3>Just the address?</h3>
-						<p>Lettersplus takes a year to answer. I’m quicker.<a className={s.address} href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
-						<CopyButton text={EMAIL}>Copy address</CopyButton>
+						<p><span className={s.wide}>Lettersplus takes a year to answer. I’m quicker.</span><a className={s.address} href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+						<CopyButton text={EMAIL}>Copy <span className={s.wide}>address</span><span className={s.slim}>email</span></CopyButton>
 					</div>
 				</div>
 			</div>

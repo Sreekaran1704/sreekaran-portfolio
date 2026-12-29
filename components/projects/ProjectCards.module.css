@@ -139,6 +139,8 @@
 	.letters > img { width: 12.5rem; }
 	.letters .envelope { width: 14.5rem; }
 	.label { margin-top: 1rem; }
+	/* One picture, one sentence, one next step. The result and the code are on the project's page. */
+	.result, .code { display: none !important; }
 	.lead .title { font-size: 1.875rem; }
 	.lead .line, .lead .result { font-size: var(--t-body); }
 	.story .links :global(.np-btn) { min-height: 44px; }

@@ -153,6 +153,7 @@
 	.stage .links, .stage .say .links { margin-top: 0; }
 	.stage .say .links { margin-top: 6px; }
 	.stage .hero .links { margin-top: 12px; }
+	.stage .more { display: none; } /* the picture gets its room; the story is one press away */
 	.links { gap: 8px 10px; }
 	.links a { padding-inline: 0.85rem; }
 	.phone { flex: 1 0 190px; align-self: center; height: auto; margin-top: 10px; }
@@ -183,7 +184,6 @@
 }
 /* A phone's browser bars take a lot of height: the picture stays whole and the words give way. */
 @media (max-width: 760px) and (max-height: 780px) {
-	.stage .more { display: none; }
 	.phone { flex-basis: 120px; }
 }
 @media (max-width: 760px) and (max-height: 660px) {

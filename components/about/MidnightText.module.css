@@ -24,7 +24,12 @@
 :global(html[data-edition='bw'] body #__next) .phone .text { border-radius: 1.1rem 1.1rem 0.25rem 1.1rem !important; }
 @media (max-width: 1019px) { .game { grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; } .table { gap: 1.5rem; } .prize { width: 9.5rem; } .bars { gap: 0.6rem; } .bars svg { width: 4rem; } }
 @media (max-width: 719px) {
-	.game { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+	/* The button goes under the clock, so both are on the screen when it is pressed. */
+	.game { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+	.words { display: contents; }
+	.table { order: 1; margin-top: 1.75rem; }
+	.words .buttons { order: 2; margin-top: 1.75rem; }
+	.words .buttons > button { flex: 1 1 auto; justify-content: center; }
 	.table { gap: 1.1rem; }
 	.phone { margin-left: 0.6rem; width: 11.25rem; height: 16.5rem; padding: 2rem 0.7rem 1rem; border-width: 0.45rem; }
 	.phone .time { font-size: 1.4rem; }
