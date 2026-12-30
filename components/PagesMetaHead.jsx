@@ -54,9 +54,9 @@ function PagesMetaHead({
 			<meta key="twitter:image" name="twitter:image" content={imageUrl} />
 			<meta key="twitter:image:alt" name="twitter:image:alt" content={imageAlt} />
 
-			<link key="icon" rel="icon" href="/icon-32.png?v=10" type="image/png" sizes="32x32" />
-			<link key="icon-16" rel="icon" href="/icon-16.png?v=10" type="image/png" sizes="16x16" />
-			<link key="apple-touch-icon" rel="apple-touch-icon" href="/apple-touch-icon.png?v=10" />
+			<link key="icon" rel="icon" href="/icon-32.png?v=11" type="image/png" sizes="32x32" />
+			<link key="icon-16" rel="icon" href="/icon-16.png?v=11" type="image/png" sizes="16x16" />
+			<link key="apple-touch-icon" rel="apple-touch-icon" href="/apple-touch-icon.png?v=11" />
 			<link key="manifest" rel="manifest" href="/site.webmanifest" />
 			<meta key="theme-color" name="theme-color" content="#e6dfd6" />
 		</Head>
