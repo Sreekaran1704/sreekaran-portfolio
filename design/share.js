@@ -53,13 +53,19 @@ const CSS = `
 #share *{animation:none!important;transition:none!important}
 #share .plate{display:block;height:84px;width:auto}
 #share.home .plate{width:100%;height:auto}
-#share hr{border:0;height:4px;background:#161412;margin:14px 0 0}
+/* The site's own front: the ikat behind the name, melting towards the top, and the pen's rule under it. */
+#share .cloth{position:absolute;top:0;right:0;left:0;height:144px;background:url(/kalamkari/ikat.webp) center -64px/560px 220px repeat-x}
+#share.home .cloth{height:180px;background-position:center -44px;background-size:616px 242px}
+#share .plate{position:relative}
+#share hr{position:relative;border:0;height:9px;background:#161412;margin:11px 0 0;-webkit-mask:url(/kalamkari/menu-rule.webp) 0 0/100% 100%}
+/* Cards with words only have an empty right side, so the hook's lotus branch grows in that corner. */
+#share .vine{position:absolute;right:32px;bottom:16px;width:528px;transform:scaleX(-1)}
 #share .row{display:grid;grid-template-columns:minmax(0,1fr) 500px;gap:52px;height:462px;align-items:center}
 #share.home .row{grid-template-columns:minmax(0,1fr) 440px;height:428px}
-#share.words .row{grid-template-columns:1fr}
+#share.words .row{grid-template-columns:minmax(0,1fr) 300px}
 #share h1{margin:0;font:900 70px/1.03 'Merriweather Headline',serif;letter-spacing:-.018em;text-wrap:balance;color:inherit}
 #share.home h1{font-size:76px}
-#share.words h1{font-size:104px}
+#share.words h1{font-size:88px}
 #share h1 em{font-style:italic;font-weight:400;background:linear-gradient(transparent 62%,rgba(242,183,5,.55) 62%,rgba(242,183,5,.55) 90%,transparent 90%)}
 #share p{margin:20px 0 0;font:600 27px/1.35 'Merriweather Sans',sans-serif;color:#161412;text-wrap:balance}
 #share .art{position:relative;height:400px;display:flex;align-items:center;justify-content:center}
@@ -79,7 +85,7 @@ const CSS = `
 #share.nothing-x .art>div>*{justify-content:center;gap:28px}
 #share.nothing-x figcaption{font-size:24px!important}
 #share.nothing-x .art>div>* span{height:calc(100% - 40px)!important}
-#share.nothing-x .art{height:430px}
+#share.nothing-x .art{height:404px}
 #share.photocull .art>div>svg,#share.dialhack .art>div>*{height:auto}
 #share.dialhack .art img{max-height:none;height:auto}
 #share.connect-head .art>div>* > img{width:210px}
@@ -130,7 +136,7 @@ const wait = (ms) => new Promise((r) => { setTimeout(r, ms); });
 				box.id = 'share';
 				box.className = name + (c.art || c.from ? '' : ' words');
 				const art = c.from ? document.querySelector('#projects a[aria-hidden][href="/projects/' + c.from + '"]').cloneNode(true).outerHTML.replace(/^<a/, '<div').replace(/a>$/, 'div>') : c.art;
-				box.innerHTML = '<img class="plate" src="/nameplate/portfolio.svg"><hr><div class="row"><div><h1>' + c.title + '</h1>' + (c.line ? '<p>' + c.line + '</p>' : '') + '</div>' + (art ? '<div class="art' + (c.art && c.art.includes('phone') ? ' tall' : '') + '">' + art + '</div>' : '') + '</div>';
+				box.innerHTML = '<div class="cloth"></div>' + (art ? '' : '<img class="vine" src="/kalamkari/hook-branch.webp">') + '<img class="plate" src="/nameplate/portfolio.svg"><hr><div class="row"><div><h1>' + c.title + '</h1>' + (c.line ? '<p>' + c.line + '</p>' : '') + '</div>' + (art ? '<div class="art' + (c.art && c.art.includes('phone') ? ' tall' : '') + '">' + art + '</div>' : '') + '</div>';
 				document.body.append(box);
 				await document.fonts.ready;
 				await Promise.all([...box.querySelectorAll('img')].map((i) => { i.loading = 'eager'; if (i.srcset) { i.removeAttribute('srcset'); i.src = decodeURIComponent((i.src.match(/url=([^&]+)/) || [0, i.src])[1]); } return i.decode(); }));
