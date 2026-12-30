@@ -32,6 +32,8 @@ export default function MarketPulseProject({ study }) {
 				title="Market Pulse: What the Jobs Ask For"
 				description="I was job hunting and wanted to know which skills employers ask for. So I built a live site that counts them. Try its rules on a listing, and see where they slip."
 				keywords="data pipeline, job market data, PostgreSQL, FastAPI, MCP server, GitHub Actions, data analytics"
+				image="/og/market-pulse.png"
+				imageAlt="What data analyst jobs ask for. New listings in 30 days: Power BI 308, Tableau 296, SQL 87, Python 19."
 			/>
 			<div className={s.wrap}>
 				<header className={s.hero}>

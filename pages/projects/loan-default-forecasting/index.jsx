@@ -43,7 +43,7 @@ export default function LoanStudy({ study }) {
 				description="Two newer models against a classic loan forecast. One score came back almost perfect, because the answers had leaked into the practice. Here is what was left after the fix."
 				keywords="time series forecasting, ARIMA, XGBoost, LightGBM, walk-forward backtesting, data leakage"
 				image="/og/loan.png"
-				imageAlt="Loan delinquency forecasting case study: ARIMA beat XGBoost and LightGBM on 5 of 5 series."
+				imageAlt="The loan forecast that was too good to be true. A chart shows the classic model with the smallest error on all five loan series."
 			/>
 
 			<div className={s.wrap}>

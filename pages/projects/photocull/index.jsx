@@ -39,7 +39,7 @@ export default function PhotoCullProject({ study }) {
 				description="PhotoCull finds the near-twins in your camera roll and suggests which to keep. A smarter model found more of them, and I still chose the simple rule. Here is why."
 				keywords="computer vision, perceptual hashing, near-duplicate detection, ranking, local ML, privacy, Streamlit"
 				image="/og/photocull.png"
-				imageAlt="PhotoCull case study: near-duplicate F1 of 82.76% with 98.36% precision and 71.43% recall."
+				imageAlt="One good photo out of nine. A contact sheet with one photo ringed to keep and eight crossed out."
 			/>
 
 			<div className={s.wrap}>

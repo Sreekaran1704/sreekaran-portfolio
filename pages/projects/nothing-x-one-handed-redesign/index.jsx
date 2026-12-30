@@ -23,6 +23,8 @@ export default function NothingXProject({ study }) {
 				title="Nothing X, Redesigned for One Thumb"
 				description="The buttons I tap most in the Nothing X app sat in the top corners, where my thumb has to stretch. So I reworked 12 screens to bring them down. Try both versions here."
 				keywords="UX design, one-handed use, interaction design, mobile navigation, Nothing X, redesign concept"
+				image="/og/nothing-x.png"
+				imageAlt="Nothing X, redesigned for one hand. The home screen before and after, with the buttons moved to the bottom."
 			/>
 
 			<div className={s.wrap}>

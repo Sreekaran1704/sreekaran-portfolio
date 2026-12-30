@@ -20,7 +20,7 @@ function LoanForecastingStory({ study }) {
 				description="A veteran ARIMA model, two eager ML rookies, a leak that almost fooled everyone, and the honest scoreboard that came after."
 				keywords="time series forecasting, ARIMA, XGBoost, LightGBM, walk-forward backtesting, portfolio project"
 				image="/og/loan.png"
-				imageAlt="Loan delinquency forecasting case study: ARIMA beat XGBoost and LightGBM on 5 of 5 series."
+				imageAlt="The loan forecast that was too good to be true. A chart shows the classic model with the smallest error on all five loan series."
 			/>
 
 			<div className="mx-auto max-w-4xl">

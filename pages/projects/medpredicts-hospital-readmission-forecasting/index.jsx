@@ -31,6 +31,8 @@ export default function MedPredictsProject({ study }) {
 				title="MedPredicts: 87% Right, and Still Wrong"
 				description="My first hospital model was right 87% of the time and caught 7 of every 100 patients who came back. Here are the five mistakes behind it, and the version I built instead."
 				keywords="hospital readmission, healthcare machine learning, LightGBM, SHAP, RAG, model evaluation, data leakage"
+				image="/og/medpredicts.png"
+				imageAlt="87% right, and still wrong. Of 100 patients who came back, the first model caught 7."
 			/>
 			<div className={s.wrap}>
 				<header className={s.hero}>

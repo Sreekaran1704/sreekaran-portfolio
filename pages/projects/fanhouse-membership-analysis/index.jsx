@@ -34,7 +34,7 @@ export default function FanhouseStudy({ study }) {
 				description="Members spent 22.3% more, and it looked like a win. But they already spent 40.6% more before the membership existed. A matched difference-in-differences study on synthetic data."
 				keywords="synthetic data, causal inference, matching, difference-in-differences"
 				image="/og/fanhouse.png"
-				imageAlt="FanHouse case study: product value rose $0.1367 per customer per day; net payments −$0.0103."
+				imageAlt="Members spent more. Was it the membership? FanHouse, a study on synthetic data. What they bought went up; what they paid, I can’t tell."
 			/>
 
 			<div className={s.wrap}>

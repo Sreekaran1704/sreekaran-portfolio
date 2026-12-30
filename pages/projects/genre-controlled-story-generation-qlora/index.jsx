@@ -24,6 +24,8 @@ export default function StoryGenerationProject({ study }) {
 				title="Better Score, Worse Stories: Fine-Tuning a Small AI Writer"
 				description="I trained a small AI model to write fantasy, romance and sci-fi. Its test score got 40% better and its stories got worse. Read them side by side and pick for yourself."
 				keywords="QLoRA, LLM fine-tuning, Gemma, story generation, LLM evaluation, perplexity, applied AI"
+				image="/og/stories.png"
+				imageAlt="Better score, worse stories. After training, the test score improved from 45.9 to 27.6 and the judge’s score fell from 3.8 to 3.0."
 			/>
 			<div className={s.wrap}>
 				<header className={s.hero}>

@@ -49,7 +49,7 @@ export default function SouthwestStudy({ study }) {
 				description="Southwest went from leaving 1.5 minutes later than its rivals to 7 minutes later, on the same routes. A difference-in-differences study of 33 months of federal flight records."
 				keywords="causal inference, difference-in-differences, event study, DuckDB, SQL, Southwest Airlines, BTS on-time data"
 				image="/og/southwest.png"
-				imageAlt="Southwest case study: the departure gap to rivals grew from 1.5 to 7.0 minutes on 324 shared routes."
+				imageAlt="Did assigned seating slow Southwest down? Minutes later than its rivals: 1.5 before, 3.4 with bag fees, 7.0 with assigned seats."
 			/>
 
 			<div className={s.wrap}>

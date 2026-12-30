@@ -37,7 +37,7 @@ export default function ConnectHeadProject({ study }) {
 				description="I wanted more bass and sat waiting for the headphone app to connect. So I designed my own, for Mac and Android, and taught the two to share one pair of headphones."
 				keywords="Sony ULT WEAR, headphone app, product design, Swift, Kotlin, Bluetooth, macOS, Android"
 				image="/og/connect-head.png"
-				imageAlt="Connect Head: an unofficial Mac and Android app for Sony ULT WEAR headphones, where the phone sends commands through the Mac instead of fighting it for the one Bluetooth connection."
+				imageAlt="My own app for my Sony headphones. Connect Head on a Mac, with the headphones in front."
 			/>
 			<div className={s.wrap}>
 				<header className={s.hero}>
