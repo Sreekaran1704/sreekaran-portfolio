@@ -31,8 +31,8 @@ const patients = () => `<svg viewBox="0 0 500 430">${Array.from({ length: 100 },
 
 // `from` borrows a project's own picture from the home page.
 const CARDS = {
-	home: { title: 'Data scientist by training, designer <em>by habit</em>', art: '<div class="phone"><img src="/images/design/shelf-2.webp"></div><img class="env" src="/images/hook/envelope.webp">' },
-	lettersplus: { title: 'A letter to yourself, opened <em>a year later</em>', line: 'Lettersplus, my Android diary app', art: '<div class="phone"><img src="/images/design/shelf-2.webp"></div><img class="env" src="/images/hook/envelope.webp">' },
+	home: { title: 'Data scientist by training, designer <em>by habit</em>', art: '<div class="phone"><img src="/images/design/shelf-4.webp"></div><img class="env" src="/images/hook/envelope.webp">' },
+	lettersplus: { title: 'A letter to yourself, opened <em>a year later</em>', line: 'Lettersplus, my Android diary app', art: '<div class="phone"><img src="/images/design/shelf-4.webp"></div><img class="env" src="/images/hook/envelope.webp">' },
 	southwest: { title: 'Did assigned seating slow <em>Southwest</em> down?', line: 'I followed 33 months of flights to find out', from: 'southwest-assigned-seating' },
 	'nothing-x': { title: 'Nothing X, redesigned for <em>one hand</em>', line: 'An unofficial concept, 12 screens reworked', from: 'nothing-x-one-handed-redesign' },
 	loan: { title: 'The loan forecast that was <em>too good to be true</em>', line: 'I found the leak, and ran it all again', from: 'loan-default-forecasting' },
@@ -84,9 +84,12 @@ const CSS = `
 #share.dialhack .art img{max-height:none;height:auto}
 #share.connect-head .art>div>* > img{width:210px}
 #share .art.tall{height:100%;align-self:stretch}
-#share .phone{position:absolute;top:32px;right:16px;width:310px;height:600px;border-radius:30px 30px 0 0;overflow:hidden}
+#share .phone{position:absolute;top:32px;right:0;width:270px;height:600px;border-radius:30px 30px 0 0;overflow:hidden}
 #share .phone img{width:100%;height:auto;display:block}
-#share .env{position:absolute;left:0;bottom:46px;width:330px;height:auto;clip-path:inset(1px round 8px);filter:drop-shadow(0 12px 16px rgba(40,30,18,.4))}
+/* The envelope stops short of the diary on the sill. */
+#share .env{position:absolute;left:-34px;bottom:46px;width:296px;height:auto;clip-path:inset(1px round 8px);filter:drop-shadow(0 12px 16px rgba(40,30,18,.4))}
+#share.home .phone{width:250px}
+#share.home .env{width:256px}
 `;
 
 const wait = (ms) => new Promise((r) => { setTimeout(r, ms); });

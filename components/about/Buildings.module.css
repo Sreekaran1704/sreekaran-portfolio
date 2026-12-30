@@ -1,26 +1,14 @@
-/* The buildings of the Experience section. Light is the only signal: the lit
-   room has its colours, a person in it and an ink sign; the rest are gray. */
-.building { display: block; width: 100%; height: auto; }
-.ink, .fine, .frame { stroke: #1d1916; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.fine { stroke-width: 1.2; }
-.frame { fill: none; stroke-width: 2.5; }
-.dark .wall { fill: #b5aa9c; }
-.dark [data-f] { fill: #c9bfb2; }
-.lit .wall { fill: #f8edd2; }
-.glow { fill: #ffe08a; opacity: 0.55; }
-.lamp { fill: #1d1916; }
-.lit .lamp { fill: #f6b72c; stroke: #1d1916; stroke-width: 1.5; }
-.chalk { fill: none; stroke: #f4f1e8; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.dark .chalk { stroke: #6f665b; }
-.word, .wordLight { font-family: var(--np-label); font-weight: 700; fill: #1d1916; }
-.wordLight { fill: #f4f1e8; }
-.dark .wordLight { fill: #4d463d; }
-.slab { fill: #f4eee5; stroke: #1d1916; stroke-width: 2; }
-.lit .slab { fill: #161412; }
+/* The buildings of the Experience section. The open room is painted, with a
+   person in it and an ink sign; the rest are pen lines on cloth. */
+.building { position: relative; }
+.whole, .room { display: block; width: 100%; height: auto; }
+.building svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.painted { position: absolute; opacity: 0; }
+.open { opacity: 1; transition: opacity 0.25s ease-out; }
+.room { border: 2px solid var(--np-ink); }
+.frame { fill: none; stroke: #161412; stroke-width: 2.4; }
+.slab { fill: #161412; }
 .sign, .signLit { font-family: var(--np-label); font-size: 15px; font-weight: 700; fill: #161412; }
-.signLit { fill: #fff; }
-/* A tube light catching. */
-.lit .glow { animation: catch 0.55s steps(1) both; }
-@keyframes catch { 0% { opacity: 0; } 18% { opacity: 0.6; } 30% { opacity: 0; } 48% { opacity: 0.4; } 60% { opacity: 0.1; } 74%, 100% { opacity: 0.55; } }
-:global(html[data-edition='bw']) .building { filter: grayscale(1) contrast(1.05); }
-@media (prefers-reduced-motion: reduce) { .lit .glow { animation: none; } }
+.signLit { fill: #fffaf0; }
+:global(html[data-edition='bw']) :is(.building, .room) { filter: grayscale(1) contrast(1.05); }
+@media (prefers-reduced-motion: reduce) { .open { transition: none; } }

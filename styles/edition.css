@@ -142,3 +142,134 @@ html[data-edition='bw'] .ed-switch[data-show='rain'] .ed-rain { opacity: 1; anim
 
 /* Case studies print on the same grained sheet as the rest of the paper. */
 html:not([data-edition='bw']) .reader { background: transparent !important; }
+
+/* The cloth behind the nameplate: a faint Pochampally ikat, woven by design/ikat.js. It is the
+   masthead's own background, so it moves nothing. It fades out before the small print above, and
+   a veil of paper lies over the middle, so it is clearest at the sides and quiet behind the name. */
+.np-masthead {
+	--veil: rgba(230, 223, 214, 0.5);
+	--cloth: url('/kalamkari/ikat.webp');
+	background: linear-gradient(90deg, transparent, var(--veil) 16%, var(--veil) 84%, transparent), var(--cloth) center bottom / 560px 220px repeat-x;
+}
+html[data-edition='bw'] .np-masthead { --veil: rgba(255, 255, 255, 0.5); --cloth: url('/kalamkari/ikat-bw.webp'); }
+/* On a phone the date sits under the name, so the cloth is hung higher and ends at the rule. */
+@media (max-width: 719px) { .np-masthead { background-position: 0 0, center -28px; background-size: auto, 224px 88px; } }
+
+/* ---------- The menu: quiet, because its words are small ----------
+   Plain hairlines between the words. Only two lines have the pen's touch, a slight swell that thins
+   out at the ends: the rule under the nameplate and the short one under the page you are on. */
+@media screen and (min-width: 720px) {
+	html:not([data-edition='bw']) .np-mast-rule { position: relative; background: none; }
+	html:not([data-edition='bw']) .np-mast-rule::after {
+		content: ''; position: absolute; inset: -2.5px 0; background: var(--np-ink);
+		-webkit-mask: url('/kalamkari/menu-rule.webp') 0 0 / 100% 100%; mask: url('/kalamkari/menu-rule.webp') 0 0 / 100% 100%;
+	}
+	html:not([data-edition='bw']) .np-sections li a::after { right: 12%; left: 12%; clip-path: polygon(0 100%, 8% 30%, 25% 0, 75% 0, 92% 30%, 100% 100%); }
+}
+
+/* ---------- Buttons drawn by the pen ----------
+   Every button that asks for a press has the hook's drawn edge, over dye laid by hand. styles/states.css says what each
+   color means; here is how a state is drawn:
+     default   one stroke of the pen
+     hover     the pen leans on the foot, the dye brightens, and the button lifts
+     pressed   one stroke again over deeper dye, and it sinks
+     disabled  no pen at all: the dashed box from states.css
+   The tight tool rows inside the demos stay plain: at that size it is fuss. */
+html body :is(.np-btn, .np-cta, .np-show-all, .np-ask .askme-send, .reader .notice-link-btn, .reader .pc-walk-actions button):not(:disabled, [aria-disabled='true']) { --line: var(--press); --dye: transparent; --stroke: url('/kalamkari/button-line.webp'); position: relative; isolation: isolate; border-color: transparent !important; background: none !important; box-shadow: none !important; }
+html body :is(.np-btn, .np-cta, .np-show-all, .np-ask .askme-send, .reader .notice-link-btn, .reader .pc-walk-actions button):not(:disabled, [aria-disabled='true'])::before, html body :is(.np-btn, .np-cta, .np-show-all, .np-ask .askme-send, .reader .notice-link-btn, .reader .pc-walk-actions button):not(:disabled, [aria-disabled='true'])::after { content: ''; position: absolute; inset: -1.5px; pointer-events: none; }
+html body :is(.np-btn, .np-cta, .np-show-all, .np-ask .askme-send, .reader .notice-link-btn, .reader .pc-walk-actions button):not(:disabled, [aria-disabled='true'])::before { z-index: -1; background: var(--dye); -webkit-mask: url('/kalamkari/button-dye.webp') 0 0 / 100% 100%; mask: url('/kalamkari/button-dye.webp') 0 0 / 100% 100%; transition: background-color 0.12s ease; }
+html body :is(.np-btn, .np-cta, .np-show-all, .np-ask .askme-send, .reader .notice-link-btn, .reader .pc-walk-actions button):not(:disabled, [aria-disabled='true'])::after { background: var(--line); -webkit-mask: var(--stroke) 0 0 / 100% 100% no-repeat; mask: var(--stroke) 0 0 / 100% 100% no-repeat; }
+html body :is(.np-btn:not(.is-reach, .is-get), .np-cta-primary, .np-ask .askme-send, .reader .notice-link-btn:not(.notice-link-outline), .reader .pc-walk-actions .pc-walk-primary):not(:disabled, [aria-disabled='true']) { --line: #161412; --dye: var(--lead); }
+@media (hover: hover) {
+	html body :is(.np-btn, .np-cta, .np-show-all, .np-ask .askme-send, .reader .notice-link-btn, .reader .pc-walk-actions button):not(:disabled, [aria-disabled='true']):hover { --dye: var(--press-wash); }
+	html body :is(.np-btn:not(.is-reach, .is-get), .np-cta-primary, .np-ask .askme-send, .reader .notice-link-btn:not(.notice-link-outline), .reader .pc-walk-actions .pc-walk-primary):not(:disabled, [aria-disabled='true']):hover { --dye: var(--lead-hover); }
+	html body :is(.np-btn, .np-cta, .np-show-all, .np-ask .askme-send, .reader .notice-link-btn, .reader .pc-walk-actions button):not(:disabled, [aria-disabled='true']):hover:not(:active)::after { -webkit-mask: var(--stroke) 0 0 / 100% 100% no-repeat, var(--stroke) 0 0 / 100% calc(100% - 1.5px) no-repeat; mask: var(--stroke) 0 0 / 100% 100% no-repeat, var(--stroke) 0 0 / 100% calc(100% - 1.5px) no-repeat; }
+}
+html body :is(.np-btn, .np-cta, .np-show-all, .np-ask .askme-send, .reader .notice-link-btn, .reader .pc-walk-actions button):not(:disabled, [aria-disabled='true']):active { --line: var(--press-deep); --dye: var(--press-wash-deep); }
+html body :is(.np-btn:not(.is-reach, .is-get), .np-cta-primary, .np-ask .askme-send, .reader .notice-link-btn:not(.notice-link-outline), .reader .pc-walk-actions .pc-walk-primary):not(:disabled, [aria-disabled='true']):active { --line: #161412; --dye: var(--lead-deep); }
+/* Full-width ones on phones have their own drawing, so the side strokes keep their weight. */
+@media (max-width: 719px) { html body :is(.np-btn, .np-cta, .np-show-all, .np-ask .askme-send, .reader .notice-link-btn, .reader .pc-walk-actions button):not(:disabled, [aria-disabled='true']):is(.np-show-all, .is-wide) { --stroke: url('/kalamkari/button-line-wide.webp'); } html body :is(.np-btn, .np-cta, .np-show-all, .np-ask .askme-send, .reader .notice-link-btn, .reader .pc-walk-actions button):not(:disabled, [aria-disabled='true']):is(.np-show-all, .is-wide)::before { inset-inline: -4px; } }
+html[data-edition='bw'] body :is(.np-btn, .np-cta, .np-show-all, .np-ask .askme-send, .reader .notice-link-btn, .reader .pc-walk-actions button):not(:disabled, [aria-disabled='true']) { --line: #0d0d0d; }
+html[data-edition='bw'] body :is(.np-btn:not(.is-reach, .is-get), .np-cta-primary, .np-ask .askme-send, .reader .notice-link-btn:not(.notice-link-outline), .reader .pc-walk-actions .pc-walk-primary):not(:disabled, [aria-disabled='true']) { --dye: #0d0d0d; }
+@media (hover: hover) { html[data-edition='bw'] body :is(.np-btn:not(.is-reach, .is-get), .np-cta-primary, .np-ask .askme-send, .reader .notice-link-btn:not(.notice-link-outline), .reader .pc-walk-actions .pc-walk-primary):not(:disabled, [aria-disabled='true']):hover { --dye: var(--lead-hover); } }
+html[data-edition='bw'] body :is(.np-btn:not(.is-reach, .is-get), .np-cta-primary, .np-ask .askme-send, .reader .notice-link-btn:not(.notice-link-outline), .reader .pc-walk-actions .pc-walk-primary):not(:disabled, [aria-disabled='true']):active { --dye: #fff; }
+html[data-edition='bw'] body :is(.np-btn:not(.is-reach, .is-get), .np-cta-primary, .np-ask .askme-send, .reader .notice-link-btn:not(.notice-link-outline), .reader .pc-walk-actions .pc-walk-primary):not(:disabled, [aria-disabled='true'])::before { inset: 0; -webkit-mask: none; mask: none; } /* solid: white words need an even black */
+html body .np-btn[aria-disabled='true']:not(:disabled) { color: var(--press-off) !important; background: none !important; border: 1.5px dashed var(--press-off) !important; box-shadow: none !important; transform: none !important; cursor: not-allowed; }
+
+/* ---------- Every section title: the vine grows out of its letters (SectionHead.jsx) ----------
+   A Kalamkari vine carries on from the last stroke of the first letter and of the last one, so there is one
+   drawing for each way a letter ends: slab (P E A Y), spur (S), tail (e), serif (y), beak (s). See titleVine()
+   in design/kalamkari-type.js. All are drawn growing left; the right one is mirrored. Sized in ems off the
+   letter and the baseline, so they stay joined at any size. They lie behind the letters and take no room.
+   --reach is a vine's length in the title's pixels at 52px type; --solid is where the fade begins. */
+.grown { --reach: 384; --solid: 88%; --slab: url('/kalamkari/title-slab-wide.webp'); --spur: url('/kalamkari/title-spur-wide.webp'); --tail: url('/kalamkari/title-tail-wide.webp'); --serif: url('/kalamkari/title-serif-wide.webp'); --beak: url('/kalamkari/title-beak-wide.webp'); position: relative; display: inline-block; isolation: isolate; white-space: nowrap; }
+.grown::before, .grown::after {
+	content: ''; position: absolute; z-index: -1; top: calc((44.5em - 62em) / 52); width: calc((var(--reach) + 8) * 1em / 52); height: calc(114em / 52); pointer-events: none;
+	background: var(--slab) 0 0 / 100% 100% no-repeat;
+	/* The saree's shade: full at the letters, melting all the way into the page. */
+	-webkit-mask: var(--melt); mask: var(--melt);
+	--melt: linear-gradient(90deg, rgba(0, 0, 0, 0) calc(var(--solid) * 0), rgba(0, 0, 0, 0.14) calc(var(--solid) * 0.136), rgba(0, 0, 0, 0.42) calc(var(--solid) * 0.34), rgba(0, 0, 0, 0.76) calc(var(--solid) * 0.625), rgba(0, 0, 0, 1) calc(var(--solid) * 1));
+}
+.grown::before { right: calc(100% - 8em / 52); }
+.grown::after { left: calc(100% - 8em / 52); transform: scaleX(-1); }
+.grown.from-S::before { background-image: var(--spur); }
+.grown.from-Y::before { right: calc(100% - 14.5em / 52); } /* the Y stands on a narrow foot, further in */
+.grown.to-e::after { background-image: var(--tail); }
+.grown.to-y::after { background-image: var(--serif); }
+.grown.to-s::after { background-image: var(--beak); }
+html[data-edition='bw'] .grown { --slab: url('/kalamkari/title-slab-wide-bw.webp'); --spur: url('/kalamkari/title-spur-wide-bw.webp'); --tail: url('/kalamkari/title-tail-wide-bw.webp'); --serif: url('/kalamkari/title-serif-wide-bw.webp'); --beak: url('/kalamkari/title-beak-wide-bw.webp'); }
+.grown.is-long { --reach: 300; --slab: url('/kalamkari/title-slab-near.webp'); --beak: url('/kalamkari/title-beak-near.webp'); }
+html[data-edition='bw'] .grown.is-long { --slab: url('/kalamkari/title-slab-near-bw.webp'); --beak: url('/kalamkari/title-beak-near-bw.webp'); }
+@media (max-width: 1199px) {
+	.grown, .grown.is-long { --reach: 186; --slab: url('/kalamkari/title-slab-mid.webp'); --spur: url('/kalamkari/title-spur-mid.webp'); --tail: url('/kalamkari/title-tail-mid.webp'); --serif: url('/kalamkari/title-serif-mid.webp'); --beak: url('/kalamkari/title-beak-mid.webp'); }
+	html[data-edition='bw'] .grown, html[data-edition='bw'] .grown.is-long { --slab: url('/kalamkari/title-slab-mid-bw.webp'); --spur: url('/kalamkari/title-spur-mid-bw.webp'); --tail: url('/kalamkari/title-tail-mid-bw.webp'); --serif: url('/kalamkari/title-serif-mid-bw.webp'); --beak: url('/kalamkari/title-beak-mid-bw.webp'); }
+}
+@media (max-width: 719px) {
+	.grown, .grown.is-long { --reach: 40; --solid: 66%; --slab: url('/kalamkari/title-slab-small.webp'); --spur: url('/kalamkari/title-spur-small.webp'); --tail: url('/kalamkari/title-tail-small.webp'); --serif: url('/kalamkari/title-serif-small.webp'); --beak: url('/kalamkari/title-beak-small.webp'); }
+	html[data-edition='bw'] .grown, html[data-edition='bw'] .grown.is-long { --slab: url('/kalamkari/title-slab-small-bw.webp'); --spur: url('/kalamkari/title-spur-small-bw.webp'); --tail: url('/kalamkari/title-tail-small-bw.webp'); --serif: url('/kalamkari/title-serif-small-bw.webp'); --beak: url('/kalamkari/title-beak-small-bw.webp'); }
+}
+/* The longest title fills the smallest phones and wraps there. */
+@media (max-width: 379px) { .grown.is-long { white-space: normal; } .grown.is-long::before, .grown.is-long::after { display: none; } }
+/* As a section arrives, its vines grow outward from the title. */
+@media (min-width: 720px) and (prefers-reduced-motion: no-preference) {
+	[data-reveal='shown'] .grown::before, [data-reveal='shown'] .grown::after { animation: vine-grow 1.6s cubic-bezier(0.3, 0, 0.2, 1) both; }
+}
+@keyframes vine-grow { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+
+/* The Late Edition box: its line runs on out of each corner as the vine (labelFrame() in the same script). */
+.np-ear.np-ear-right { border-color: transparent; border-image: url('/kalamkari/label-frame.webp') 128 216 / 32px 54px / 12px 44px stretch; }
+html[data-edition='bw'] .np-ear.np-ear-right { border-color: transparent; border-image: url('/kalamkari/label-frame-bw.webp') 128 216 / 32px 54px / 12px 44px stretch; }
+
+/* ---------- The project filters ----------
+   A small row at the right, across from "Showing 14 of 14". The chosen word is ink, lying on a woven ikat label in the
+   shape Sreekaran sketched: a point at each end, sagging shoulders (label() in design/ikat.js). */
+html body .np-filter, html[data-edition='bw'] body .np-filter { padding: 0; border: 0; background: none; }
+html body .np-filter button { position: relative; min-height: 44px; padding: 0 0.75rem; background: none; color: var(--np-muted); font-family: var(--np-headline); font-size: 1.0625rem; font-weight: 900; letter-spacing: 0; line-height: 1.2; text-transform: none; }
+html body .np-filter button.is-active { color: var(--np-ink); background: none; }
+html body .np-filter button:not(.is-active):active { color: var(--press-deep); background: none; }
+@media (hover: hover) { html body .np-filter button:not(.is-active):hover { color: var(--press); background: none; } }
+/* The working board in the case studies: the same words, with a plain line under the chosen one. */
+.cs-board-filter button.is-active { box-shadow: inset 0 -2px 0 var(--np-ink); }
+@media (max-width: 519px) { html body .cs-board-filter button { padding-inline: 0.25rem; font-size: 0.9375rem; } }
+@media (min-width: 720px) {
+	.np-projects-bar { margin-bottom: 1.5rem; }
+	/* --end: the width of a woven end, which is also the label's height. The words stand close together; only the chosen
+	   one's label reaches out, --reach past its button, and it stops short of the words beside it. */
+	.np-projects-bar { --end: 36px; --reach: 13px; }
+	.np-projects-bar .np-filter { margin-right: var(--reach); }
+	html body .np-projects-bar .np-filter button { z-index: 0; min-height: 44px; padding: 0 22px; font-size: 1.0625rem; }
+	.np-projects-bar .np-filter button::before {
+		content: ''; position: absolute; z-index: -1; top: 50%; right: calc(var(--reach) * -1); left: calc(var(--reach) * -1); height: var(--end); margin-top: calc(var(--end) / -2); padding: 0 calc(var(--end) - 0.5px); box-sizing: border-box;
+		background: url('/kalamkari/ikat-label-end.webp') 0 0 / var(--end) 100% no-repeat border-box, url('/kalamkari/ikat-label-end-right.webp') 100% 0 / var(--end) 100% no-repeat border-box, url('/kalamkari/ikat-label-cloth.webp') 0 0 / var(--end) 100% repeat-x content-box;
+		opacity: 0; transition: opacity 0.25s ease; pointer-events: none;
+	}
+	/* Reaching for a word draws a short line under it, as in the menu; pressing sinks it; chosen, it gets the label. */
+	.np-projects-bar .np-filter button::after { content: ''; position: absolute; right: 22px; bottom: 8px; left: 22px; height: 2px; background: var(--press); transform: scaleX(0); transition: transform 0.18s ease; }
+	@media (hover: hover) { .np-projects-bar .np-filter button:not(.is-active):hover::after { transform: none; } }
+	.np-projects-bar .np-filter button:not(.is-active):active::after { background: var(--press-deep); transform: none; }
+	.np-projects-bar .np-filter button:active { transform: translateY(1px); }
+	.np-projects-bar .np-filter button.is-active::before { opacity: 1; }
+	.np-projects-bar .np-filter button:focus-visible { outline-offset: 1px; }
+}
+@media (prefers-reduced-motion: reduce) { .np-projects-bar .np-filter button { transform: none !important; } .np-projects-bar .np-filter button::before, .np-projects-bar .np-filter button::after { transition: none; } }
+html[data-edition='bw'] .np-projects-bar .np-filter button::before { filter: grayscale(1); }

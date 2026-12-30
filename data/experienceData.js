@@ -2,7 +2,7 @@
 // Every room is one thing I did there. Facts come from data/askMeContext.js.
 //   rooms: { sign: what the floor below the room says, title: what changed
 //            (<em> is the part to remember), line: what I did }
-// The drawings, in the same order, are in components/about/Buildings.jsx.
+// The drawings, in the same order, are in design/comic.js.
 export const places = [
 	{
 		id: 'avanthi',

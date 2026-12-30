@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { FiArrowUpRight } from 'react-icons/fi';
 import SectionHead from '../shared/SectionHead';
 import { articlesData } from '../../data/articlesData';
-import { PICTURES } from './ArticlePictures';
+import ArticlePicture from './ArticlePictures';
 import s from './Articles.module.css';
 
 // My most popular article leads; the rest run newest to oldest.
@@ -12,11 +12,10 @@ const articles = ORDER.map((id) => articlesData.find((article) => article.id ===
 const PHONE_PREVIEW = 3;
 
 function Article({ article, lead }) {
-	const Picture = PICTURES[article.id];
 	const link = { href: article.url, target: '_blank', rel: 'noopener noreferrer' };
 	return (
 		<li className={lead ? s.lead : s.story}>
-			<a {...link} className={s.picture} tabIndex={-1} aria-hidden="true"><Picture /></a>
+			<a {...link} className={s.picture} tabIndex={-1} aria-hidden="true"><ArticlePicture id={article.id} /></a>
 			<div className={s.words}>
 				<p className={s.label}><span>{lead ? 'My most popular article' : article.topic}</span><span>{article.readTime}</span></p>
 				<h3><a {...link}>{article.title}</a></h3>

@@ -7,24 +7,19 @@
 .words ul { display: flex; flex-wrap: wrap; gap: 0.3rem 1.15rem; margin: 0; padding: 0; list-style: none; }
 .words li { font-family: var(--np-body); font-size: 1.0625rem; line-height: 1.7; color: var(--np-muted); }
 /* The line under a marked word keeps it readable as marked without colour. */
-.words mark { padding: 0.12em 0.3em; margin: 0 -0.3em; background: #f3cf73; box-shadow: inset 0 -2px 0 var(--np-ink); color: var(--np-ink); }
+.words mark { padding: 0.12em 0.3em; margin: 0 -0.3em; background: none; border: 0 solid transparent; border-image: url('/kalamkari/ikat-mark.webp') 0 36 fill / 0 8px / 0 2px stretch; text-decoration: underline 2px; text-underline-offset: 4px; color: var(--np-ink); }
 
-.pen { display: block; flex: none; width: 9rem; height: auto; overflow: visible; }
-.stroke { fill: none; stroke: #f3cf73; stroke-width: 20; }
-.tip { fill: #f2b705; stroke: #161412; stroke-width: 1.5; }
-.neck { fill: #35312c; }
-.body { fill: #f2b705; stroke: #161412; stroke-width: 1.5; }
-.shine { fill: none; stroke: #161412; stroke-width: 2.5; }
+.cloth { display: block; flex: none; width: 8.25rem; height: auto; }
 .words .proof { font-family: var(--np-body); font-size: var(--t-body); line-height: 1.5; color: var(--np-ink-soft); }
 .proof a { display: inline-block; padding: 0.2rem 0; font-family: var(--np-label); font-weight: 700; color: var(--c-action); text-decoration: underline; text-underline-offset: 3px; }
 .proof span { display: block; }
 .proof a span { display: inline; }
-.end { margin: 1.5rem 0 0; padding-top: 1.5rem; border-top: 2px solid var(--np-ink); font-family: var(--np-body); font-size: var(--t-lead); font-style: italic; text-align: center; color: var(--np-ink); }
+.end { position: relative; margin: 1.5rem 0 0; padding-top: 2.5rem; font-family: var(--np-body); font-size: var(--t-lead); font-style: italic; text-align: center; color: var(--np-ink); }
+/* The strip of saree border from the project list closes the list here too. */
+.end::before { content: ''; position: absolute; top: 0; right: 0; left: 0; height: 16px; background: url('/kalamkari/ikat-strip.webp') center / 288px 16px repeat-x; -webkit-mask: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent); mask: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent); }
 .more:global(.np-show-all) { display: none; }
 
-:global(html[data-edition='bw']) .words mark { background: #dedede; }
-:global(html[data-edition='bw']) .stroke { stroke: #dedede; }
-:global(html[data-edition='bw']) :is(.tip, .body) { fill: #fff; }
+:global(html[data-edition='bw']) :is(.words mark, .cloth), :global(html[data-edition='bw']) .end::before { filter: grayscale(1); }
 
 @media (max-width: 1019px) {
 	.words > div { grid-template-columns: 10rem minmax(0, 1fr); }
@@ -32,7 +27,7 @@
 }
 @media (max-width: 719px) {
 	.key { gap: 0.9rem; margin-bottom: 1.75rem; }
-	.pen { width: 6.5rem; }
+	.cloth { width: 6.5rem; }
 	.words > div { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0.45rem 1rem; }
 	.words dd { grid-column: 1 / -1; }
 	.words .proof { grid-area: 1 / 2; margin: 0; }

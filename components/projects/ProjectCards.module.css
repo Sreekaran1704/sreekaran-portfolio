@@ -5,7 +5,7 @@
 
 .leads, .stories { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: 3.25rem; }
 .leads { padding-top: 0.25rem; }
-.stories { row-gap: 3rem; margin-top: 3rem; padding-top: 2.25rem; border-top: 2px solid var(--np-ink); }
+.stories { row-gap: 3rem; margin-top: 3rem; padding-top: 2.25rem; border-top: 2px solid transparent; }
 
 .card { position: relative; display: grid; grid-template-rows: subgrid; grid-row: span 6; row-gap: 0; min-width: 0; }
 .lead { grid-column: span 3; }
@@ -18,6 +18,14 @@
 .stories .card:nth-child(3n + 1)::before { display: none; }
 .stories:is([data-count='1'], [data-count='2'], [data-count='4']) .card::before { display: none; }
 .stories:is([data-count='2'], [data-count='4']) .card:nth-child(even)::before { display: block; }
+
+/* Between the sizes: a strip of ikat saree border (design/ikat.js), where the heavy rules were. */
+.stories, .briefs { position: relative; }
+.stories::before, .briefs::before {
+	content: ''; position: absolute; top: -9px; right: 0; left: 0; height: 16px; pointer-events: none; background: url('/kalamkari/ikat-strip.webp') center / 288px 16px repeat-x;
+	-webkit-mask: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent); mask: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+}
+:global(html[data-edition='bw']) :is(.stories, .briefs)::before { filter: grayscale(1); }
 
 /* ---------- Words ---------- */
 
@@ -46,9 +54,10 @@
 
 .letters, .headphones { overflow-x: visible; overflow-y: clip; }
 .letters { position: relative; width: 100%; height: 100%; }
-.letters > img { position: absolute; top: 0; right: 7%; width: 15.5rem; clip-path: inset(1px 1px 0 round 20px 20px 0 0); }
+/* The envelope stops short of the diary on the sill, which is the point of that screen. */
+.letters > img { position: absolute; top: 0; right: 3%; width: 14rem; clip-path: inset(1px 1px 0 round 20px 20px 0 0); }
 .envelope img { width: 100%; clip-path: inset(1px round 8px); }
-.letters .envelope { position: absolute; bottom: 1.1rem; left: 4%; width: 19.5rem; perspective: 700px; filter: drop-shadow(0 10px 14px rgba(40, 30, 18, 0.35)); }
+.letters .envelope { position: absolute; bottom: 1.1rem; left: 0; width: min(20.5rem, 97% - 14rem + 1.25rem); perspective: 700px; filter: drop-shadow(0 10px 14px rgba(40, 30, 18, 0.35)); }
 
 .phones { display: flex; gap: 1.5rem; height: 100%; }
 .phones figure { display: flex; flex-direction: column; gap: 0.5rem; height: 100%; margin: 0; }
@@ -95,7 +104,7 @@
 
 /* ---------- In brief: one line each, the whole line is the link ---------- */
 
-.briefs { margin-top: 3rem; padding-top: 1.5rem; border-top: 2px solid var(--np-ink); }
+.briefs { margin-top: 3rem; padding-top: 1.5rem; border-top: 2px solid transparent; }
 .briefs h3 { margin: 0 0 0.5rem; font-family: var(--np-headline); font-size: 1.5rem; font-weight: 900; line-height: 1.12; color: var(--np-ink); }
 .briefs ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3.25rem; margin: 0; padding: 0; list-style: none; }
 .brief { display: grid; border-bottom: 1px solid var(--np-hairline); }
@@ -119,7 +128,7 @@
 	.lead .picture { height: 17rem; }
 	.lead .chart text:not(.big) { font-size: 19px; }
 	.letters > img { right: 0; width: 12rem; }
-	.letters .envelope { left: 0; width: 14.5rem; }
+	.letters .envelope { width: min(14.5rem, 100% - 12rem + 1.1rem); }
 	.briefs ul { column-gap: 2.25rem; }
 }
 
@@ -136,8 +145,8 @@
 	.lead .picture { height: 17.5rem; }
 	.lead .picture:has(.chart) { height: auto; }
 	.lead .chart text:not(.big) { font-size: 19px; }
-	.letters > img { width: 12.5rem; }
-	.letters .envelope { width: 14.5rem; }
+	.letters > img { right: 0; width: 11.5rem; }
+	.letters .envelope { width: min(14.5rem, 100% - 11.5rem + 1rem); }
 	.label { margin-top: 1rem; }
 	/* One picture, one sentence, one next step. The result and the code are on the project's page. */
 	.result, .code { display: none !important; }

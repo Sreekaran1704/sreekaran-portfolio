@@ -8,7 +8,7 @@ import s from './ProjectCards.module.css';
 function Letters() {
 	return (
 		<div className={s.letters}>
-			<Image src="/images/design/shelf-2.webp" alt="The Years screen in Lettersplus: a wooden shelf with one book for each year" width={660} height={1100} sizes="260px" />
+			<Image src="/images/design/shelf-4.webp" alt="The Flashback screen in Lettersplus: a window with a bare tree outside and the 2026 diary on the sill" width={660} height={1100} sizes="260px" />
 			<div className={s.envelope}>
 				<Image src="/images/hook/envelope.webp" alt="A sealed letter, to open on 26 December 2026" width={926} height={592} sizes="340px" />
 			</div>

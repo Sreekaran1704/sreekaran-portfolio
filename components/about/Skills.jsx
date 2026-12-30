@@ -4,7 +4,7 @@ import SectionHead from '../shared/SectionHead';
 import { skillGroups } from '../../data/skillsData';
 import s from './Skills.module.css';
 
-// A page of words and a highlighter: the marked ones can be seen at work.
+// A page of words. The ones on marigold cloth can be seen at work.
 function Skills() {
 	const [all, setAll] = useState(false);
 
@@ -18,15 +18,8 @@ function Skills() {
 			/>
 
 			<p className={s.key}>
-				<svg viewBox="0 0 250 64" className={s.pen} aria-hidden="true">
-					<path d="M4 50H92" className={s.stroke} />
-					<g transform="rotate(-9 90 46)">
-						<path d="M92 38l20-8v28l-20-6z" className={s.tip} />
-						<path d="M112 26h22v36h-22z" className={s.neck} />
-						<rect x="134" y="22" width="104" height="44" rx="6" className={s.body} />
-						<path d="M150 34H222M150 42H196" className={s.shine} />
-					</g>
-				</svg>
+				{/* eslint-disable-next-line @next/next/no-img-element -- drawn at size by design/ikat.js */}
+				<img src="/kalamkari/ikat-key.webp" width={528} height={136} alt="" className={s.cloth} />
 				<span>Marked? You can see it at work.</span>
 			</p>
 

@@ -1,16 +1,17 @@
 import Link from 'next/link';
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { FiArrowLeft, FiArrowRight, FiMail } from 'react-icons/fi';
 import { journey } from '../../data/journeyData';
-import { Pen } from './Buildings';
-import { ART } from './JourneyArt';
 import s from './Journey.module.css';
 
-// A drawn panel. Its one small move plays the first time it is seen.
-function Panel({ art, alt, open }) {
+// The parts of a picture that move, in the order they lie on it. Pictures and
+// parts are painted by design/comic.js, all on the same 800 by 270 sheet.
+const PARTS = { script: ['fly'], school: ['hop', 'later', 'front'], look: ['peel', 'hand'], rock: ['wave', 'pop'], letter: ['glide'] };
+const Sheet = ({ name }) => <image href={`/comic/${name}.webp`} width="800" height="270" />;
+
+// One panel. Its one small move plays the first time it is seen.
+function Panel({ art, alt, open, near }) {
 	const ref = useRef(null);
-	const pen = useId();
-	const Art = ART[art];
 	useEffect(() => {
 		const el = ref.current;
 		if (!el || typeof IntersectionObserver === 'undefined') return undefined;
@@ -21,8 +22,8 @@ function Panel({ art, alt, open }) {
 	return (
 		<div ref={ref} className={`${s.art} ${open ? s.open : ''}`}>
 			<svg viewBox="0 0 800 270" preserveAspectRatio="xMidYMid slice" role="img" aria-label={alt}>
-				<defs><Pen id={pen} /></defs>
-				<g filter={`url(#${pen})`}><Art /></g>
+				{near && <Sheet name={art} />}
+				{near && PARTS[art]?.map((part) => <g key={part} className={s[part]}><Sheet name={`${art}-${part}`} /></g>)}
 			</svg>
 		</div>
 	);
@@ -34,6 +35,13 @@ export default function Journey() {
 	const strip = useRef(null);
 	const [at, setAt] = useState(0);
 	const last = journey.length - 1;
+	// The pictures load together, a little before the strip comes into view.
+	const [near, setNear] = useState(false);
+	useEffect(() => {
+		const watch = new IntersectionObserver(([seen]) => { if (seen.isIntersecting) { setNear(true); watch.disconnect(); } }, { rootMargin: '1200px 0px' });
+		watch.observe(strip.current);
+		return () => watch.disconnect();
+	}, []);
 	const step = () => strip.current.children[1].offsetLeft - strip.current.children[0].offsetLeft;
 	const turn = (to) => {
 		if (to < 0 || to > last) return;
@@ -47,7 +55,7 @@ export default function Journey() {
 			<ol ref={strip} className={s.strip} onScroll={() => setAt(Math.min(last, Math.round(strip.current.scrollLeft / step())))}>
 				{journey.map(({ art, size, when, title, text, link, alt }) => (
 					<li key={art} className={s[size]}>
-						<Panel art={art} alt={alt} />
+						<Panel art={art} alt={alt} near={near} />
 						<p className={s.when}>{when}</p>
 						<h4>{title}</h4>
 						<p className={s.text}>{text}</p>
@@ -62,7 +70,7 @@ export default function Journey() {
 			</div>
 			</div>
 			<div className={s.next}>
-				<Panel art="next" open alt="Me next to four dashed outlines of people who aren’t drawn yet" />
+				<Panel art="next" open near={near} alt="Me at a laid table with four empty chairs, still only pen lines" />
 				<div>
 					<p className={s.when}>Next</p>
 					<h4>This panel is still <em>empty</em></h4>

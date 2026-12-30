@@ -44,11 +44,11 @@ function ProjectSingle({ card, url, category, githubUrl, liveUrl }) {
 			<p className={s.result} dangerouslySetInnerHTML={{ __html: card.result }} />
 
 			<p className={s.links}>
-				<Link href={href} className={`np-btn ${lead ? '' : 'is-get'}`} aria-label={`${card.action}: ${card.title}`}>
+				<Link href={href} className={`np-btn ${lead ? 'pen pen-lead' : 'is-get'}`} aria-label={`${card.action}: ${card.title}`}>
 					{card.action} <FiArrowRight aria-hidden="true" />
 				</Link>
 				{lead && real(liveUrl) && (
-					<a href={liveUrl} className="np-btn is-get" target="_blank" rel="noopener noreferrer" aria-label={`${card.live} (opens in a new tab)`}>
+					<a href={liveUrl} className="np-btn is-get pen" target="_blank" rel="noopener noreferrer" aria-label={`${card.live} (opens in a new tab)`}>
 						{card.live} <FiArrowUpRight aria-hidden="true" />
 					</a>
 				)}

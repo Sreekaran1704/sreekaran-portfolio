@@ -4,7 +4,7 @@ import { useRouter } from 'next/router';
 // Link previews (LinkedIn, WhatsApp, iMessage, X…) need absolute URLs.
 const SITE_URL = 'https://sreekaran-portfolio.vercel.app';
 // Apps remember a share picture by its address. Raise this after running design/share.js.
-const SHARE_VERSION = 2;
+const SHARE_VERSION = 3;
 const SITE_NAME = 'Sreekaran Reddy Portfolio';
 
 const DEFAULTS = {

@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { FiArrowRight, FiCheck, FiRotateCcw } from 'react-icons/fi';
-import { F } from './Buildings';
 import s from './MidnightText.module.css';
 
 // The contest that got me into code, playable: send the birthday text at
@@ -25,6 +24,8 @@ function verdict({ at, by }) {
 	return { won: 1, head: `${seconds(at)} seconds late.`, line: 'Someone beat you to it. You get one chocolate.' };
 }
 
+const INK = { dark: '#96523f', steel: '#f1e6d0', yellow: '#edc04a', pale: '#fffaf0' };
+const F = ({ d, c = 'pale', thin }) => <path d={d} fill={INK[c]} stroke="#161412" strokeWidth={thin ? 1.4 : 2.4} strokeLinejoin="round" />;
 const Chocolate = ({ gone }) => (
 	<svg viewBox="0 0 70 104" aria-hidden="true">
 		{gone ? <path d="M8 6h54v92H8z" className={s.outline} /> : (
@@ -78,7 +79,7 @@ export default function MidnightText() {
 				<p>As a kid, my friends and I had a contest. Whoever texted “Happy Birthday” first at midnight won two chocolates. Everyone else got one.</p>
 				<p className={s.dare}>Go on, try to win. Send the text at exactly 12:00.</p>
 				<p className={s.buttons}>
-					<button type="button" className="np-btn" aria-disabled={run === 'script'} onClick={press}>{label} {run !== 'script' && <FiArrowRight aria-hidden="true" />}</button>
+					<button type="button" className="np-btn is-wide" aria-disabled={run === 'script'} onClick={press}>{label} {run !== 'script' && <FiArrowRight aria-hidden="true" />}</button>
 					{sent && sent.by !== 'script' && <button type="button" className="np-btn is-get" onClick={() => start('you')}>Try again <FiRotateCcw aria-hidden="true" /></button>}
 				</p>
 			</div>

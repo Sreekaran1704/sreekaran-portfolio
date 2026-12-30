@@ -22,11 +22,8 @@ function LetterToMe({ email }) {
 
 	return (
 		<div className={s.letter}>
-			<svg viewBox="0 0 92 108" className={s.stamp} aria-hidden="true">
-				<rect x="4" y="4" width="84" height="100" className={s.perf} />
-				<rect x="12" y="12" width="68" height="84" className={s.face} />
-				<path d="M20 56L72 30 56 78 45 63zM45 63L72 30M45 63l-1 14 6-7" className={s.plane} />
-			</svg>
+			{/* eslint-disable-next-line @next/next/no-img-element -- drawn at size by design/kalamkari-type.js */}
+			<img src="/kalamkari/letter-stamp.webp" width={276} height={324} alt="" className={s.stamp} loading="lazy" />
 			<p className={s.dear}>Dear Sreekaran,</p>
 			<p>
 				My name is <input {...fill('name')} aria-label="Your name" placeholder="your name" autoComplete="name" maxLength={80} className={s.blank} />,
@@ -41,6 +38,7 @@ function LetterToMe({ email }) {
 			<label>
 				What we’re trying to figure out:
 				<textarea {...fill('question')} placeholder="the question nobody has answered yet" rows={2} maxLength={600} className={s.blank} />
+				<span className={s.vine} aria-hidden="true" />
 			</label>
 			<p className={s.send}>
 				<a className="np-btn" href={`mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(letter)}`}>

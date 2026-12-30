@@ -1,13 +1,15 @@
 .desk { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); align-items: start; gap: 3.5rem; margin-bottom: 3.5rem; }
 /* One sheet of writing paper on the page. */
-.letter { position: relative; padding: 2.75rem 3rem 2.25rem; background: var(--np-sheet); box-shadow: 0 1px 0 rgba(22, 20, 18, 0.25), 0 14px 30px -18px rgba(22, 20, 18, 0.55); font-family: var(--np-body); font-size: 1.25rem; line-height: 2.1; color: var(--np-ink); }
+.letter { position: relative; padding: 2.75rem 3rem 2.75rem; background: var(--np-sheet); box-shadow: 0 1px 0 rgba(22, 20, 18, 0.25), 0 14px 30px -18px rgba(22, 20, 18, 0.55); font-family: var(--np-body); font-size: 1.25rem; line-height: 2.1; color: var(--np-ink); }
 .letter > p { margin: 0 0 0.6rem; }
 .letter .dear { margin-bottom: 1rem; font-family: var(--np-headline); font-size: 2rem; font-weight: 900; line-height: 1.2; }
-.letter label { display: block; }
+.letter label { position: relative; display: block; }
 .stamp { position: absolute; top: 1.75rem; right: 2rem; width: 4.75rem; height: auto; transform: rotate(4deg); }
-.perf { fill: #fff; stroke: #9a9088; stroke-width: 2; stroke-dasharray: 5 4; }
-.face { fill: #8b1a35; }
-.plane { fill: none; stroke: #fff; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+/* The last writing line runs on past its end as a vine, down into the empty corner. It hangs from the line, so it
+   follows when the box is made taller. */
+.vine { position: absolute; z-index: 1; top: calc(100% - 2px); right: -20px; width: 250px; aspect-ratio: 750 / 390; background: url('/kalamkari/letter-vine.webp') 0 0 / 100% 100%; pointer-events: none; }
+/* The hem of the sheet, a strip of saree border. */
+.letter::after { content: ''; position: absolute; right: 0; bottom: 0; left: 0; height: 16px; background: url('/kalamkari/ikat-strip.webp') center / 288px 16px repeat-x; pointer-events: none; }
 .blank { width: 11.5rem; max-width: 100%; min-height: 44px; padding: 0 0.35rem; background: none; border: 0; border-bottom: 2px solid var(--np-ink); border-radius: 0; font-family: var(--np-body); font-size: 1.125rem; font-style: italic; line-height: 1.5; color: var(--np-ink); }
 .blank::placeholder { color: var(--np-muted); opacity: 1; }
 .blank:focus { background: #f3cf7355; }
@@ -23,10 +25,14 @@ textarea.blank { display: block; width: 100%; padding: 0.35rem; resize: vertical
 .ways p { margin: 0.4rem 0 0.9rem; font-family: var(--np-body); font-size: var(--t-body); line-height: 1.55; color: var(--np-ink-soft); }
 .ways .address { display: block; margin-top: 0.4rem; font-family: var(--np-label); font-weight: 700; color: var(--c-action); overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: 3px; }
 
-:global(html[data-edition='bw']) .face { fill: #161616; }
+:global(html[data-edition='bw']) :is(.stamp, .vine), :global(html[data-edition='bw']) .letter::after { filter: grayscale(1); }
 :global(html[data-edition='bw']) .letter { box-shadow: 0 0 0 1px #161616; }
 :global(html[data-edition='bw']) .blank:focus { background: #ececec; }
 
+@media (min-width: 1020px) and (max-width: 1319px) {
+	.vine { right: -15px; width: 115px; aspect-ratio: 345 / 390; background-image: url('/kalamkari/letter-sprig.webp'); }
+	.letter .note { padding-right: 8rem; }
+}
 @media (max-width: 1019px) {
 	.desk { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
 	.ways { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
@@ -34,9 +40,11 @@ textarea.blank { display: block; width: 100%; padding: 0.35rem; resize: vertical
 	.ways .address { font-size: var(--t-small); }
 }
 @media (max-width: 719px) {
-	.letter { padding: 1.75rem 1.25rem 1.5rem; font-size: 1.125rem; }
+	.letter { padding: 1.75rem 1.25rem 2.25rem; font-size: 1.125rem; }
 	.letter .dear { font-size: 1.625rem; padding-right: 4.5rem; min-height: 4rem; }
 	.stamp { top: 1.25rem; right: 1.1rem; width: 3.75rem; }
+	.vine { right: -12px; width: 92px; aspect-ratio: 345 / 555; background-image: url('/kalamkari/letter-sprig-long.webp'); }
+	.letter .note { padding-right: 8rem; }
 	/* The other ways in, as one row of buttons with the address above it. */
 	.ways { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 	.ways > div { display: contents; }

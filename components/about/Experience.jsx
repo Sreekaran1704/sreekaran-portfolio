@@ -3,7 +3,7 @@ import { FiArrowRight, FiMinus, FiPlus } from 'react-icons/fi';
 import { places } from '../../data/experienceData';
 import Reveal from '../shared/Reveal';
 import SectionHead from '../shared/SectionHead';
-import Building, { BUILDINGS, SLAB } from './Buildings';
+import Building, { BUILDINGS, SLAB, placed } from './Buildings';
 import WorkStory from './WorkStory';
 import s from './Experience.module.css';
 
@@ -16,7 +16,7 @@ function Place({ place, column, open, setOpen }) {
 	const story = useId();
 	const opener = useRef(null);
 	const panel = useRef(null);
-	const { plan, box: [left, top, width, height] } = BUILDINGS[place.id];
+	const { plan, box } = BUILDINGS[place.id];
 	const rooms = place.rooms;
 	const next = (at + 1) % rooms.length;
 
@@ -46,7 +46,7 @@ function Place({ place, column, open, setOpen }) {
 							key={rooms[i].sign}
 							type="button"
 							className={s.door}
-							style={{ left: `${((x - left) / width) * 100}%`, top: `${((y - top) / height) * 100}%`, width: `${(w / width) * 100}%`, height: `${((h + SLAB) / height) * 100}%` }}
+							style={placed(box, [x, y, w, h + SLAB])}
 							aria-pressed={i === at}
 							aria-controls={words}
 							onClick={() => setAt(i)}

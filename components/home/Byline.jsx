@@ -61,10 +61,10 @@ export default function Byline() {
 						</div>
 					</dl>
 					<span className="np-cta-split">
-						<a href="/resume" target="_blank" rel="noopener" className="np-cta np-cta-primary" aria-label="View Resume (opens in a new tab)">
+						<a href="/resume" target="_blank" rel="noopener" className="np-cta np-cta-primary pen pen-lead" aria-label="View Resume (opens in a new tab)">
 							View Resume <FiArrowUpRight aria-hidden="true" />
 						</a>
-						<a href={resumePdfDownloadUrl} className="np-cta np-cta-pdf" aria-label="Download resume as PDF">
+						<a href={resumePdfDownloadUrl} className="np-cta np-cta-pdf pen" aria-label="Download resume as PDF">
 							PDF <FiDownload aria-hidden="true" />
 						</a>
 					</span>
