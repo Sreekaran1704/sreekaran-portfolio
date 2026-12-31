@@ -285,7 +285,6 @@ html {
 		grid-column: 1 / -1;
 		margin-bottom: 1rem;
 		font-size: var(--t-small);
-		letter-spacing: 0.04em;
 		white-space: nowrap;
 	}
 
@@ -884,7 +883,6 @@ html {
 		box-shadow: none;
 		font-size: var(--t-small);
 		font-weight: 600;
-		letter-spacing: 0.04em;
 		color: var(--np-muted);
 	}
 
@@ -977,7 +975,6 @@ html {
 		box-shadow: none;
 		font-size: var(--t-small);
 		font-weight: 600;
-		letter-spacing: 0.04em;
 		color: var(--np-muted);
 	}
 
@@ -1041,7 +1038,6 @@ html {
 		border-top: 0;
 		font-size: var(--t-small);
 		font-weight: 600;
-		letter-spacing: 0.04em;
 		color: var(--np-muted);
 	}
 
@@ -1143,7 +1139,6 @@ html {
 		box-shadow: none;
 		font-size: var(--t-small);
 		font-weight: 600;
-		letter-spacing: 0.04em;
 		color: var(--np-muted);
 	}
 
@@ -1176,7 +1171,6 @@ html {
 		align-items: center;
 		min-height: 44px;
 		font-size: var(--t-label);
-		letter-spacing: 0.04em;
 		white-space: nowrap;
 	}
 

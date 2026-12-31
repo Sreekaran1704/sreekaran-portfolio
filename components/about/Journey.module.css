@@ -7,6 +7,9 @@
 .turn { display: none; }
 .art { height: 270px; border: 3px solid var(--np-ink); background: var(--np-ink); overflow: hidden; }
 .art svg { display: block; width: 100%; height: 100%; }
+.art { position: relative; isolation: isolate; }
+/* Printed, not pasted: the paper's own colour and speckle come through the ink. */
+:global(html:not([data-edition='bw'])) .art:not(.open)::after { content: ''; position: absolute; inset: 0; background: var(--np-pulp), var(--np-paper); mix-blend-mode: multiply; pointer-events: none; }
 .open { border-style: dashed; background: none; }
 .when { margin: 0.9rem 0 0; font-family: var(--np-label); font-size: var(--t-small); font-weight: 700; line-height: 1.4; color: var(--np-muted); }
 .strip h4, .next h4 { margin: 0.15rem 0 0.4rem; font-family: var(--np-headline); font-size: 1.625rem; font-weight: 900; line-height: 1.12; color: var(--np-ink); text-wrap: balance; }
@@ -16,7 +19,7 @@
 .next { display: grid; grid-template-columns: 7fr 5fr; align-items: center; gap: 1.5rem 2.5rem; margin-top: 3.25rem; }
 .next .when { margin-top: 0; }
 .next h4 { font-size: clamp(1.875rem, 3.4vw, 2.5rem); line-height: 1.06; }
-.next h4 em { font-weight: 400; font-style: italic; background: var(--np-marker); }
+.next h4 em { font-style: normal; background: var(--np-marker); }
 .roles { display: grid; gap: 0.35rem; margin: 1rem 0 0; font-family: var(--np-label); font-size: var(--t-small); line-height: 1.5; }
 .roles div { display: grid; grid-template-columns: 6.25rem 1fr; }
 .roles dt { font-weight: 700; color: var(--np-ink); }

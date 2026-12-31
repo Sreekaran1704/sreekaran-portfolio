@@ -58,7 +58,7 @@ function PagesMetaHead({
 			<link key="icon-16" rel="icon" href="/icon-16.png?v=11" type="image/png" sizes="16x16" />
 			<link key="apple-touch-icon" rel="apple-touch-icon" href="/apple-touch-icon.png?v=11" />
 			<link key="manifest" rel="manifest" href="/site.webmanifest" />
-			<meta key="theme-color" name="theme-color" content="#e6dfd6" />
+			<meta key="theme-color" name="theme-color" content="#ece8e0" />
 		</Head>
 	);
 }

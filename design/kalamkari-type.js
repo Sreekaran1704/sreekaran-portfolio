@@ -257,7 +257,7 @@ function letterSprig(drop = 0) {
 function stamp() {
 	const edge = []; for (let i = 0; i < 9; i += 1) edge.push([12 + 28 * (i + 0.5), 12], [12 + 28 * (i + 0.5), 312]); for (let i = 0; i < 11; i += 1) edge.push([12, 12 + 27.27 * (i + 0.5)], [264, 12 + 27.27 * (i + 0.5)]);
 	edge.forEach(([x, y]) => out.push(`<circle cx="${f(x)}" cy="${f(y)}" r="10.5" fill="#fffaf0" stroke="${INK}" stroke-width="2.4"/>`));
-	out.push('<rect x="12" y="12" width="252" height="300" fill="#fffaf0"/>', `<rect x="38" y="38" width="200" height="248" fill="#f1e6d0" stroke="${INK}" stroke-width="4"/>`);
+	out.push('<rect x="12" y="12" width="252" height="300" fill="#fffaf0"/>', `<rect x="38" y="38" width="200" height="248" fill="#efe6d3" stroke="${INK}" stroke-width="4"/>`);
 	const up = stroke([[128, 284], [150, 236], [126, 190], [138, 150]], 15, { land: 1, lift: 0.7, floor: 5.5 });
 	foliage(up, [[0.2, 1, 78, 0.8], [0.42, -1, 82, 0.8], [0.68, 1, 58, 0.75]]); lotus(...along(up, 1), 0.92);
 	return [276, 324];
@@ -267,7 +267,7 @@ function stamp() {
 const CLOTH = `<filter id="dye" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="4" seed="7"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.7 0 0 0 -0.12"/><feComposite in="SourceGraphic" operator="in"/></filter>
 <filter id="hand" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>`;
 const EDITIONS = [
-	['', { PAPER: '#e3dbd1', BAND: '#d8d0c7', MADDER: '#bd705a', GOLD: '#edc04a', GREEN: '#979b75', INK }],
+	['', { PAPER: '#ece8e0', BAND: '#ece8e0', MADDER: '#bc5164', GOLD: '#edb93f', GREEN: '#6a9f60', INK }],
 	['-bw', { PAPER: '#ffffff', BAND: '#f5f5f5', MADDER: '#a8a8a8', GOLD: '#d0d0d0', GREEN: '#c4c4c4', INK: '#0d0d0d' }],
 ];
 (async () => {
@@ -290,7 +290,7 @@ const EDITIONS = [
 		const buf = await sharp(Buffer.from(svg)).webp({ quality: 90, alphaQuality: 95, effort: 6 }).toBuffer();
 		fs.writeFileSync(`${dir}/${name}${edition}.webp`, buf); console.log(`${name}${edition}.webp`, Math.round(buf.length / 1024), 'KB');
 	}
-	for (const [name, draw, paper] of buttons ? [] : [['letter-vine', letterVine, '#efe9e1'], ['letter-sprig', () => letterSprig(), '#efe9e1'], ['letter-sprig-long', () => letterSprig(165), '#efe9e1'], ['letter-stamp', stamp, '#f1e6d0']]) {
+	for (const [name, draw, paper] of buttons ? [] : [['letter-vine', letterVine, '#ece8e0'], ['letter-sprig', () => letterSprig(), '#ece8e0'], ['letter-sprig-long', () => letterSprig(165), '#ece8e0'], ['letter-stamp', stamp, '#efe6d3']]) {
 		out = []; const [W, H] = draw(); const dyes = EDITIONS[0][1];
 		const body = out.map((p) => p.replace(/"(MADDER|GOLD|GREEN)"/, (_, d) => `"${dyes[d]}" filter="url(#dye)" transform="translate(2 2)"`).replace('PAPER', paper)).join('');
 		const shade = `<linearGradient id="shade" gradientUnits="userSpaceOnUse" x1="0" y1="${H}" x2="${W}" y2="0"><stop offset="35%" stop-color="${dyes.MADDER}"/><stop offset="82%" stop-color="${INK}"/></linearGradient>`;

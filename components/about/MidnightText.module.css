@@ -1,11 +1,11 @@
 .game { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 2rem 3.5rem; }
 .words h3 { margin: 0 0 1rem; font-family: var(--np-headline); font-size: clamp(2.125rem, 4.4vw, 3.25rem); font-weight: 900; line-height: 1.04; letter-spacing: -0.01em; color: var(--np-ink); text-wrap: balance; }
-.words h3 em { font-weight: 400; font-style: italic; background: var(--np-marker); }
+.words h3 em { font-style: normal; background: var(--np-marker); }
 .words p { margin: 0; max-width: 46ch; font-family: var(--np-body); font-size: 1.0625rem; line-height: 1.6; color: var(--np-ink-soft); text-wrap: pretty; }
 .words .dare { margin-top: 0.8rem; font-weight: 700; color: var(--np-ink); }
 .words .buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; max-width: none; min-height: 2.9rem; margin-top: 1.4rem; }
 .table { display: flex; align-items: center; justify-content: center; gap: 2.25rem; }
-.phone { display: flex; flex-direction: column; flex: none; width: 13.5rem; height: 21rem; padding: 2.6rem 1rem 1.5rem; border: 0.55rem solid #161412; border-radius: 2rem; background: #fffdf6; box-shadow: 0 1.1rem 1.8rem -1rem rgba(22, 20, 18, 0.55); transform: rotate(-3deg); }
+.phone { display: flex; flex-direction: column; flex: none; width: 13.5rem; height: 21rem; padding: 2.6rem 1rem 1.5rem; border: 0.55rem solid #161412; border-radius: 2rem; background: #fffefb; box-shadow: 0 1.1rem 1.8rem -1rem rgba(22, 20, 18, 0.55); transform: rotate(-3deg); }
 .phone p { margin: 0; font-family: var(--np-label); color: #161412; }
 .phone .time { font-size: 1.75rem; font-weight: 700; line-height: 1; letter-spacing: -0.02em; text-align: center; font-variant-numeric: tabular-nums; }
 .phone .text { align-self: flex-end; margin-top: auto; padding: 0.6rem 0.9rem; border: 2px dashed #7d746a; border-radius: 1.1rem 1.1rem 0.25rem 1.1rem; font-size: var(--t-body); font-weight: 600; white-space: nowrap; }

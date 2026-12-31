@@ -36,7 +36,7 @@
 }
 .reader .cs-brief > div { padding: 0 1.4rem; }
 .reader .cs-brief > div + div { border-left: 1px solid var(--np-hairline); }
-.reader .cs-brief h2 { margin: 0 0 0.5rem; font-family: var(--np-label); font-size: var(--t-small); font-weight: 800; letter-spacing: 0.06em; line-height: 1.4; text-transform: uppercase; color: var(--rd-accent); }
+.reader .cs-brief h2 { margin: 0 0 0.5rem; font-family: var(--np-label); font-size: var(--t-small); font-weight: 800; line-height: 1.4; color: var(--rd-accent); }
 .reader .cs-brief p { margin: 0; font-size: var(--t-body); line-height: 1.6; color: var(--np-ink); }
 
 .reader .cs-board { margin: 2.75rem 0; }
@@ -69,8 +69,6 @@
 	font-family: var(--np-label);
 	font-size: var(--t-label);
 	font-weight: 800;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
 	color: var(--stamp);
 	transform: rotate(-2deg);
 }
@@ -81,7 +79,7 @@
 /* ---------- The person ---------- */
 
 .hw { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; margin-top: 3.25rem; }
-.hw-label { display: block; margin-bottom: 0.35rem; font-family: var(--np-label); font-size: var(--t-label); font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: var(--tone); }
+.hw-label { display: block; margin-bottom: 0.35rem; font-family: var(--np-label); font-size: var(--t-label); font-weight: 800; color: var(--tone); }
 .hw li { padding: 0.8rem 0; border-top: 1px solid var(--np-hairline); font-size: var(--t-body); line-height: 1.6; color: var(--np-ink-soft); }
 .hw li:first-child { padding-top: 0; border-top: 0; }
 .hw li a { font-weight: 700; color: var(--tone); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }

@@ -2,7 +2,7 @@
 //
 // Pochampally ikat, made the way it is made: the pattern is dyed into the warp before weaving,
 // so every thread carries its own piece of it and slips a little up or down on the loom. That
-// slip is the feathered edge. One row of diamonds, in the madder and marigold of the vine below.
+// slip is the feathered edge. One row of diamonds, in the rose and marigold of the vine below, with indigo at the edge.
 // The picture repeats sideways and fades out towards the top, where the small print is.
 const fs = require('fs');
 const sharp = require('sharp');
@@ -17,7 +17,7 @@ const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647
 const clamp = (n) => Math.max(0, Math.min(1, n));
 const ease = (a, b, n) => { const t = clamp((n - a) / (b - a)); return t * t * (3 - 2 * t); };
 
-// Which dye the pattern asks for at a point: 0 none, 1 madder, 2 marigold, 3 pale madder
+// Which dye the pattern asks for at a point: 0 none, 1 madder, 2 marigold, 3 indigo
 function motif(x, y) {
 	const u = Math.abs((((x + PITCH / 2) % PITCH) + PITCH) % PITCH - PITCH / 2) / (PITCH / 2); const v = Math.abs(y - MIDDLE) / 140;
 	const d = u + v;
@@ -61,7 +61,7 @@ async function border() {
 	const BW = 928, BH = 1016, B = 80; const px = Buffer.alloc(BW * BH * 4); seed = 41;
 	const slips = []; for (let i = 0, b = 0; i < BW / 4; i += 1) { if (i % 3 === 0) b = (rnd() - 0.5) * 9; slips.push(b + (rnd() - 0.5) * 8); }
 	const warp = slips.map(() => 0.9 + rnd() * 0.18); const weft = Array.from({ length: BH / 4 }, () => 0.93 + rnd() * 0.12);
-	const PAPER = [222, 213, 203], INK = [22, 20, 18], MADDER = [194, 125, 104], GOLD = [237, 192, 74];
+	const PAPER = [236, 232, 224], INK = [22, 20, 18], MADDER = [192, 92, 110], GOLD = [237, 185, 63];
 	const diamond = (d) => (d < 0.2 ? GOLD : d < 0.34 ? PAPER : d < 0.8 ? MADDER : PAPER);
 	const dyeAt = (x, y) => {
 		const ex = Math.min(x, BW - x), ey = Math.min(y, BH - y);
@@ -90,7 +90,7 @@ async function strip() {
 	for (let x = 0; x < SW; x += 1) for (let y = 0; y < SH; y += 1) {
 		const i = (y * SW + x) * 4; const k = Math.floor(x / 4); const line = y < 5 || y >= SH - 5;
 		const d = Math.abs(((k * 4 + 2) % 144) - 72) / 72 + Math.abs(y + slips[k] - SH / 2) / 25;
-		const c = line ? [22, 20, 18] : d < 0.24 ? [237, 192, 74] : d >= 0.38 && d < 0.86 ? [189, 112, 90] : null;
+		const c = line ? [22, 20, 18] : d < 0.24 ? [237, 185, 63] : d >= 0.38 && d < 0.86 ? [188, 81, 100] : null;
 		if (c) { c.forEach((q, j) => { px[i + j] = q; }); px[i + 3] = Math.round(255 * (line ? 0.95 : warp[k] * (x % 4 === 3 ? 0.8 : 1))); }
 	}
 	const buf = await sharp(px, { raw: { width: SW, height: SH, channels: 4 } }).webp({ quality: 80, alphaQuality: 80, effort: 6 }).toBuffer();
@@ -105,7 +105,7 @@ async function cloth(name, CW, CH, diamonds) {
 	for (let x = 0; x < CW; x += 1) for (let y = 0; y < CH; y += 1) {
 		const r = Math.floor(y / 4); const k = Math.floor(x / 4); if (x < ends[0][r] || x >= CW - ends[1][r]) continue;
 		const d = diamonds && x > 36 && x < CW - 36 ? Math.abs(((k * 4 + 2 - 36) % 76) - 38) / 38 + Math.abs(y + slips[k] - CH / 2) / 46 : 9;
-		const c = d < 0.24 ? [22, 20, 18] : d >= 0.4 && d < 0.88 ? [189, 112, 90] : [243, 207, 115]; const g = (y % 4 === 3 ? 0.965 : 1) * (diamonds && x % 4 === 3 ? 0.96 : 1); const i = (y * CW + x) * 4;
+		const c = d < 0.24 ? [22, 20, 18] : d >= 0.4 && d < 0.88 ? [188, 81, 100] : [243, 207, 115]; const g = (y % 4 === 3 ? 0.965 : 1) * (diamonds && x % 4 === 3 ? 0.96 : 1); const i = (y * CW + x) * 4;
 		c.forEach((q, j) => { px[i + j] = q * g; }); px[i + 3] = 255;
 	}
 	const buf = await sharp(px, { raw: { width: CW, height: CH, channels: 4 } }).webp({ quality: 90, alphaQuality: 90, effort: 6 }).toBuffer();
@@ -118,7 +118,7 @@ async function cloth(name, CW, CH, diamonds) {
 const LABEL = 176;
 async function label(name, LW, end) {
 	const px = Buffer.alloc(LW * LABEL * 4); seed = 61; const m = LABEL / 2; const TOP = m - 5;
-	const CLOTH = [241, 230, 208], INK = [22, 20, 18], MADDER = [189, 112, 90], PALE = [212, 158, 138], GOLD = [237, 192, 74];
+	const CLOTH = [241, 234, 218], INK = [22, 20, 18], MADDER = [188, 81, 100], PALE = [143, 169, 214], GOLD = [237, 185, 63];
 	const edge = [[4, 0], [16, 5], [30, 13], [44, 25], [56, 41], [64, 58], [68, TOP]]; // the shoulder: x, half height
 	const half = (x) => { if (!end || x >= 68) return TOP; if (x < 4) return -1; const q = edge.findIndex(([a]) => a > x); const [a, b] = [edge[q - 1], edge[q]]; return a[1] + ((b[1] - a[1]) * (x - a[0])) / (b[0] - a[0]); };
 	const near = (x, v) => Math.min(...edge.slice(1).map((b, q) => { const a = edge[q]; const [dx, dy] = [b[0] - a[0], b[1] - a[1]]; const s = clamp(((x - a[0]) * dx + (v - a[1]) * dy) / (dx * dx + dy * dy)); return Math.hypot(x - a[0] - dx * s, v - a[1] - dy * s); }));
@@ -150,6 +150,6 @@ else (async () => {
 	await labels();
 	await strip();
 	await border();
-	await weave('ikat', { 1: [178, 92, 70], 2: [226, 172, 50], 3: [196, 130, 110] }, 0.5);
+	await weave('ikat', { 1: [188, 81, 100], 2: [237, 185, 63], 3: [119, 150, 204] }, 0.5);
 	await weave('ikat-bw', { 1: [120, 120, 120], 2: [165, 165, 165], 3: [150, 150, 150] }, 0.4);
 })();

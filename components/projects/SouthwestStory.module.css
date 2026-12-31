@@ -96,7 +96,7 @@
 
 .verdict { display: grid; grid-template-columns: 1fr 1.1fr; gap: 4rem; }
 .big { margin: 0 0 1.25rem; font-family: var(--np-headline); font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 900; line-height: 1.15; color: var(--np-ink); text-wrap: balance; }
-.big em { font-weight: 400; background: var(--np-marker); }
+.big em { font-style: normal; background: var(--np-marker); }
 .cant { margin: 0; padding: 0; list-style: none; }
 .cant li { padding: 0.9rem 0; border-top: 1px solid var(--np-hairline); text-wrap: pretty; }
 .cant li:first-child { padding-top: 0; border-top: 0; }

@@ -20,8 +20,8 @@
 	   drop caps. Merriweather Sans points at it: labels, buttons, captions and
 	   figures in charts. Size and weight do the rest; never add a third.
 	   Weights: 400 reading, 600 links and small titles, 700 labels, 800 headlines.
-	   Spacing: capitals 0.07em (0.04em where space is tight), big headlines -0.02em,
-	   small ones -0.01em, everything else 0. The only
+	   Labels are written in sentence case, never small spaced capitals.
+	   Spacing: big headlines -0.02em, small ones -0.01em, everything else 0. The only
 	   other type on the site sits inside the working app demos (see lib/fonts.js),
 	   which show each app in its own. */
 	--np-display: 'Merriweather', Georgia, 'Times New Roman', serif;
@@ -99,8 +99,6 @@ section[id] {
 	font-family: var(--np-label);
 	font-size: var(--t-label);
 	font-weight: 600;
-	letter-spacing: 0.07em;
-	text-transform: uppercase;
 	color: var(--np-accent);
 }
 
@@ -131,8 +129,6 @@ section[id] {
 	margin: 0.8rem 0 0;
 	font-family: var(--np-label);
 	font-size: var(--t-label);
-	letter-spacing: 0.07em;
-	text-transform: uppercase;
 	line-height: 1.6;
 	color: var(--np-ink-soft);
 }
@@ -152,8 +148,6 @@ section[id] {
 	border: 0;
 	font-family: var(--np-label);
 	font-size: var(--t-label);
-	letter-spacing: 0.07em;
-	text-transform: uppercase;
 	color: var(--np-muted);
 	text-decoration: underline;
 	text-underline-offset: 3px;
@@ -204,8 +198,6 @@ input:focus-visible {
 	font-family: var(--np-label);
 	font-size: var(--t-label);
 	font-weight: 600;
-	letter-spacing: 0.07em;
-	text-transform: uppercase;
 	color: var(--np-ink);
 	transition: background-color 0.18s ease, color 0.18s ease;
 }
@@ -250,8 +242,6 @@ input:focus-visible {
 	border: 1px solid var(--np-ink);
 	font-family: var(--np-label);
 	font-size: var(--t-label);
-	letter-spacing: 0.07em;
-	text-transform: uppercase;
 	line-height: 1.35;
 	color: var(--np-ink-soft);
 }
@@ -259,7 +249,6 @@ input:focus-visible {
 .np-ear strong {
 	font-weight: 600;
 	font-size: var(--t-label);
-	letter-spacing: 0.07em;
 	color: var(--np-ink);
 }
 
@@ -369,8 +358,6 @@ input:focus-visible {
 	font-family: var(--np-label);
 	font-size: var(--t-small);
 	font-weight: 600;
-	letter-spacing: 0.07em;
-	text-transform: uppercase;
 	white-space: nowrap;
 	color: var(--np-ink-soft);
 	transition: color 0.15s ease;
@@ -439,8 +426,6 @@ input:focus-visible {
 	font-family: var(--np-label);
 	font-size: var(--t-body);
 	font-weight: 600;
-	letter-spacing: 0.07em;
-	text-transform: uppercase;
 	color: var(--np-paper);
 }
 
@@ -528,8 +513,6 @@ input:focus-visible {
 	font-size: var(--t-label);
 	font-style: normal;
 	font-weight: 600;
-	letter-spacing: 0.07em;
-	text-transform: uppercase;
 	color: var(--np-muted);
 }
 
@@ -563,7 +546,6 @@ input:focus-visible {
 	font-size: var(--t-label);
 	font-style: normal;
 	font-weight: 600;
-	letter-spacing: 0.07em;
 	color: var(--np-accent);
 }
 
@@ -597,8 +579,6 @@ input:focus-visible {
 	font-size: var(--t-label);
 	font-style: normal;
 	font-weight: 600;
-	letter-spacing: 0.07em;
-	text-transform: uppercase;
 	color: var(--np-accent);
 }
 
@@ -693,8 +673,6 @@ input:focus-visible {
 	border-bottom: 1px solid var(--np-rule);
 	font-family: var(--np-label);
 	font-size: var(--t-label);
-	letter-spacing: 0.07em;
-	text-transform: uppercase;
 	color: var(--np-ink-soft);
 }
 
@@ -741,8 +719,6 @@ input:focus-visible {
 	font-family: var(--np-label);
 	font-size: var(--t-label);
 	font-weight: 600;
-	letter-spacing: 0.07em;
-	text-transform: uppercase;
 	color: var(--np-ink);
 	text-decoration: underline;
 	text-decoration-color: var(--np-hairline);
@@ -789,8 +765,6 @@ input:focus-visible {
 	font-family: var(--np-label);
 	font-size: var(--t-label);
 	font-weight: 600;
-	letter-spacing: 0.07em;
-	text-transform: uppercase;
 	color: var(--np-ink-soft);
 	cursor: pointer;
 	transition: background-color 0.15s ease, color 0.15s ease;
@@ -819,7 +793,6 @@ input:focus-visible {
 		gap: 0.35rem;
 		padding: 0.5rem 0.4rem;
 		font-size: var(--t-label);
-		letter-spacing: 0.07em;
 		white-space: nowrap;
 	}
 }
@@ -969,9 +942,7 @@ input:focus-visible {
 	font-family: var(--np-label);
 	font-size: var(--t-small);
 	font-weight: 600;
-	letter-spacing: 0.07em;
 	line-height: 1.3;
-	text-transform: uppercase;
 	color: var(--np-paper);
 }
 
@@ -1042,8 +1013,6 @@ input:focus-visible {
 	margin: 0;
 	font-family: var(--np-label);
 	font-size: var(--t-label);
-	letter-spacing: 0.07em;
-	text-transform: uppercase;
 	color: var(--np-muted);
 }
 
@@ -1188,8 +1157,6 @@ input:focus-visible {
 	font-family: var(--np-label);
 	font-style: normal;
 	font-weight: 600;
-	letter-spacing: 0.07em;
-	text-transform: uppercase;
 	color: var(--np-ink-soft);
 }
 
@@ -1244,8 +1211,6 @@ input:focus-visible {
 	font-family: var(--np-label);
 	font-style: normal;
 	font-weight: 600;
-	letter-spacing: 0.07em;
-	text-transform: uppercase;
 	background: var(--np-ink);
 	color: var(--np-paper);
 }
@@ -1305,7 +1270,6 @@ input:focus-visible {
 .fh-interactive button {
 	font-family: var(--np-label);
 	font-style: normal;
-	letter-spacing: 0.07em;
 	background: var(--np-paper);
 	border-color: var(--np-ink);
 	border-radius: 0;
@@ -1381,7 +1345,7 @@ input:focus-visible {
      --c-highlight  the marker pen: the words worth remembering
      --c-status     good: kept, live, passed. With a tick or its word
      --c-worse      got worse: later, less. Burnt orange, the only warm warning
-     --np-band      deeper paper: the parts about me, not the work
+     --np-band      the band behind the parts about me: only the black & white edition tints it
      --d-*          charts: blue is the subject, gray what it is compared with,
                     amber a period in between
      --p-*          people in a story, always beside a face and a name
@@ -1389,9 +1353,12 @@ input:focus-visible {
    ========================================================================== */
 
 :root {
-	--np-paper: #e6dfd6; /* newsprint: ISO 12647-3 paper hue (a* 1, b* 5), lifted to L* 89 for a lit screen */
-	--np-muted: #4f545b; /* a cool gray on warm paper: it sits back, so the words that matter come forward */
-	--np-paper-deep: #dad3cb; /* the spec value itself, L* 85 */
+	--np-ink: #24201c; /* thin paper drinks the ink, so a newspaper's black is never a deep one */
+	--np-rule: #24201c;
+	--np-paper: #ece8e0; /* the same paper, for small things that take one flat colour */
+	--np-ground: linear-gradient(#ece8e0, #ece8e0); /* the paper itself: one even newsprint, no fade (a fade tired the eyes) */
+	--np-muted: #4f545b; /* a cool gray: it sits back, so the words that matter come forward */
+	--np-paper-deep: #dfd9ce;
 
 	--c-front: #161412;
 	--c-about: #161412;
@@ -1404,14 +1371,14 @@ input:focus-visible {
 	--c-action: #0e4a57;
 	--c-status: #1c5f4a;
 	--c-worse: #a33d05;
-	--np-band: rgba(22, 20, 18, 0.055);
+	--np-band: transparent; /* one sheet throughout: the black rules part the sections */
 
 	--d-blue: #1a5aa6;
 	--d-amber: #d98a00;
 	--d-compare: #757575; /* true gray: a warm one turns brown beside the blue */
 	--d-compare-2: #a9a8a6;
-	--d-quiet: #bfb5a9; /* bars to compare with: a gray mixed from the paper, so the one strong bar wins */
-	--d-quiet-edge: #7d746a; /* where a quiet bar ends, 3:1 on the paper */
+	--d-quiet: #bbb8b0; /* bars to compare with: a gray mixed from the paper, so the one strong bar wins */
+	--d-quiet-edge: #72706b; /* where a quiet bar ends, 3:1 on the paper */
 	--p-ochre: #7d4a00;
 	--p-plum: #87407d;
 
@@ -1685,8 +1652,6 @@ input:focus-visible {
 	padding: 0.65rem 1.1rem;
 	background: var(--c-projects);
 	font-weight: 700;
-	letter-spacing: 0.07em;
-	text-transform: uppercase;
 }
 
 .np-ticker-label i {
@@ -1783,8 +1748,6 @@ input:focus-visible {
 	font-family: var(--np-label);
 	font-size: var(--t-small);
 	font-weight: 700;
-	letter-spacing: 0.07em;
-	text-transform: uppercase;
 	color: var(--np-ink-soft);
 }
 
@@ -1883,8 +1846,6 @@ input:focus-visible {
 	font-family: var(--np-label);
 	font-size: var(--t-small);
 	font-weight: 700;
-	letter-spacing: 0.07em;
-	text-transform: uppercase;
 	color: var(--np-ink);
 	transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
@@ -1979,7 +1940,6 @@ input:focus-visible {
 	box-shadow: 4px 4px 0 var(--np-ink);
 	font-family: var(--np-label);
 	font-weight: 800;
-	text-transform: uppercase;
 	color: #fff;
 }
 
@@ -1989,7 +1949,6 @@ input:focus-visible {
 	padding: 0.55rem 0.95rem;
 	background: var(--c-status);
 	font-size: var(--t-small);
-	letter-spacing: 0.07em;
 }
 
 /* ---------- Question box beside the top stories ---------- */
@@ -2027,8 +1986,6 @@ input:focus-visible {
 	font-family: var(--np-label);
 	font-size: var(--t-body);
 	font-weight: 800;
-	letter-spacing: 0.07em;
-	text-transform: uppercase;
 	color: var(--np-ink);
 }
 
@@ -2078,8 +2035,6 @@ input:focus-visible {
 	font-family: var(--np-label);
 	font-size: var(--t-label);
 	font-weight: 700;
-	letter-spacing: 0.07em;
-	text-transform: uppercase;
 	color: var(--tone);
 }
 
@@ -2099,8 +2054,6 @@ input:focus-visible {
 	font-family: var(--np-label);
 	font-size: var(--t-small);
 	font-weight: 700;
-	letter-spacing: 0.07em;
-	text-transform: uppercase;
 	color: var(--np-ink);
 }
 
@@ -2121,8 +2074,6 @@ input:focus-visible {
 	font-family: var(--np-label);
 	font-size: var(--t-small);
 	font-weight: 700;
-	letter-spacing: 0.07em;
-	text-transform: uppercase;
 	color: var(--c-front);
 	border-bottom: 2px solid currentColor;
 }
@@ -2380,8 +2331,6 @@ input:focus-visible {
 	font-family: var(--np-label);
 	font-size: var(--t-small);
 	font-weight: 700;
-	letter-spacing: 0.07em;
-	text-transform: uppercase;
 	color: #fff;
 }
 
@@ -2402,8 +2351,6 @@ input:focus-visible {
 	font-family: var(--np-label);
 	font-size: var(--t-label);
 	font-weight: 700;
-	letter-spacing: 0.07em;
-	text-transform: uppercase;
 	color: var(--tone);
 }
 
@@ -2446,7 +2393,7 @@ input:focus-visible {
    ========================================================================== */
 
 :root {
-	--np-sheet: #efe9e1;
+	--np-sheet: #faf8f2;
 	--np-soft-shadow: 0 1px 0 rgba(22, 20, 18, 0.06), 0 10px 24px -18px rgba(22, 20, 18, 0.35);
 }
 
@@ -2562,8 +2509,6 @@ input:focus-visible {
 	font-family: var(--np-label);
 	font-size: var(--t-label);
 	font-weight: 700;
-	letter-spacing: 0.07em;
-	text-transform: uppercase;
 	color: var(--np-ink);
 }
 
@@ -2850,8 +2795,6 @@ input:focus-visible {
 	font-family: var(--np-label);
 	font-size: var(--t-label);
 	font-weight: 700;
-	letter-spacing: 0.07em;
-	text-transform: uppercase;
 	color: var(--np-ink);
 }
 
@@ -2860,8 +2803,6 @@ input:focus-visible {
 	font-family: var(--np-label);
 	font-size: var(--t-label);
 	font-weight: 800;
-	letter-spacing: 0.07em;
-	text-transform: uppercase;
 	color: var(--tone);
 }
 
@@ -2975,8 +2916,6 @@ input:focus-visible {
 	font-family: var(--np-label);
 	font-size: var(--t-label);
 	font-weight: 800;
-	letter-spacing: 0.07em;
-	text-transform: uppercase;
 	color: var(--tone);
 }
 
@@ -3343,8 +3282,6 @@ html[data-edition='bw'] .np-rec-numbers {
 	font-family: var(--np-label);
 	font-size: var(--t-label);
 	font-weight: 800;
-	letter-spacing: 0.07em;
-	text-transform: uppercase;
 	color: var(--tone);
 }
 
@@ -3401,7 +3338,6 @@ html[data-edition='bw'] .np-rec-numbers {
 	background: transparent;
 	border-bottom: 3px solid var(--np-ink);
 	font-size: var(--t-label);
-	letter-spacing: 0.07em;
 	color: var(--np-ink);
 }
 
@@ -3472,7 +3408,6 @@ html[data-edition='bw'] .np-ab-stats {
 	border: 1px solid var(--np-hairline);
 	font-size: var(--t-label);
 	font-weight: 600;
-	letter-spacing: 0.07em;
 	color: var(--np-ink-soft);
 }
 
@@ -3594,7 +3529,6 @@ html[data-edition='bw'] .np-ab-stats {
 	border: 0;
 	font-size: var(--t-label);
 	font-weight: 800;
-	letter-spacing: 0.07em;
 	color: var(--box, var(--np-ink));
 }
 
@@ -3739,8 +3673,6 @@ html[data-edition='bw'] .np-ab-stats {
 }
 
 .np-letter-detail span {
-	text-transform: uppercase;
-	letter-spacing: 0.07em;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3772,7 +3704,6 @@ html[data-edition='bw'] .np-letter::before {
 	list-style: none;
 	font-family: var(--np-label);
 	font-size: var(--t-small);
-	letter-spacing: 0.04em;
 	color: var(--np-ink-soft);
 }
 
@@ -3812,8 +3743,6 @@ html[data-edition='bw'] .np-letter::before {
 	font-family: var(--np-label);
 	font-size: var(--t-small);
 	font-weight: 700;
-	letter-spacing: 0.07em;
-	text-transform: uppercase;
 	color: var(--tone);
 }
 
@@ -3902,8 +3831,6 @@ html[data-edition='bw'] .np-letter::before {
 	font-family: var(--np-label);
 	font-size: var(--t-label);
 	font-weight: 600;
-	letter-spacing: 0.07em;
-	text-transform: uppercase;
 	color: var(--tone);
 }
 
@@ -3952,8 +3879,6 @@ html[data-edition='bw'] .np-letter::before {
 	margin: -0.4rem 0 0.9rem;
 	font-family: var(--np-label);
 	font-size: var(--t-label);
-	letter-spacing: 0.07em;
-	text-transform: uppercase;
 	color: var(--np-muted);
 }
 
@@ -3977,8 +3902,6 @@ html[data-edition='bw'] .np-letter::before {
 	font-family: var(--np-label);
 	font-size: var(--t-label);
 	font-weight: 600;
-	letter-spacing: 0.07em;
-	text-transform: uppercase;
 	color: var(--np-muted);
 }
 
@@ -3987,8 +3910,6 @@ html[data-edition='bw'] .np-letter::before {
 	font-family: var(--np-label);
 	font-size: var(--t-label);
 	font-weight: 700;
-	letter-spacing: 0.07em;
-	text-transform: uppercase;
 	color: var(--tone);
 }
 
@@ -4067,7 +3988,6 @@ html[data-edition='bw'] .np-letter::before {
 
 	.np-resume-contacts {
 		font-size: 7.4pt;
-		letter-spacing: 0.02em;
 	}
 
 	.np-resume-contacts li + li::before {
@@ -4267,7 +4187,6 @@ html[data-edition='bw'] .np-letter::before {
 		font-family: var(--np-label);
 		font-size: 7pt;
 		font-weight: 600;
-		letter-spacing: 0.07em;
 		color: var(--np-muted);
 	}
 
@@ -4431,8 +4350,6 @@ html[data-edition='bw'] .np-intro-fx {
 	font-size: 12px;
 	font-weight: 700;
 	line-height: 1;
-	letter-spacing: 0.07em;
-	text-transform: uppercase;
 	color: var(--np-muted);
 }
 
@@ -4538,8 +4455,6 @@ html[data-edition='bw'] .np-intro-fx {
 	font-size: 12px;
 	font-weight: 700;
 	line-height: 1;
-	letter-spacing: 0.07em;
-	text-transform: uppercase;
 	cursor: pointer;
 }
 
@@ -4754,8 +4669,6 @@ html[data-edition='bw'] .np-intro-fx {
 	font-family: var(--np-label);
 	font-size: var(--t-label);
 	font-weight: 800;
-	letter-spacing: 0.07em;
-	text-transform: uppercase;
 	color: var(--np-ink);
 	white-space: nowrap;
 	cursor: pointer;
@@ -4819,7 +4732,6 @@ html[data-edition='bw'] .np-intro-fx {
 	flex-shrink: 0;
 	font-size: var(--t-label);
 	font-weight: 700;
-	letter-spacing: 0.07em;
 	font-variant-numeric: tabular-nums;
 }
 
@@ -4916,19 +4828,24 @@ html[data-edition='bw'] .pj-video-seek {
 	}
 }
 
-/* ---------- Newsprint grain ----------
-   A faint fibre noise over the paper colour so the page reads as printed
-   stock rather than a flat screen fill. The B&W edition stays clean white. */
+/* ---------- The sheet ----------
+   Newsprint. Mills measure theirs at lightness 82 to 83 with a slight yellow
+   lean (b* 3.5 to 5). Held in the hand your eye calls that white, but beside a
+   screen's white it looks dirty, so this keeps the lean and sits lighter.
+   Over it: the speckle of the pulp and a few short hairs of fibre, as uncoated
+   paper has. The B&W edition stays clean white. */
 :root {
-	--np-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.26 0 0 0 0 0.2 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+	--np-pulp: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .27 0 0 0 0 .22 .5 .5 0 0 -.42'/%3E%3C/filter%3E%3Crect width='420' height='420' filter='url(%23p)' opacity='.3'/%3E%3Cg fill='none' stroke-width='.7' stroke-linecap='round'%3E%3Cpath stroke='%235a4a3a' stroke-opacity='.13' d='M141 73q-1.1 -2.0 -2.6 -3.7M157 37q-2.1 0.3 -4.3 -0.2M41 50q-3.3 4.2 -8.7 4.5M102 260q3.6 -1.9 7.6 -2.6M397 32q0.2 -3.7 3.8 -4.7M60 135q1.5 -2.2 2.1 -4.8M264 160q-2.9 1.9 -4.2 -1.3M95 281q-3.0 0.9 -5.6 2.7M192 132q-0.3 -4.7 2.4 -8.5M239 220q2.3 -4.1 6.4 -6.4M398 60q-3.0 4.1 -8.1 4.6M206 29q-1.9 -4.3 -4.6 -8.1M357 137q-0.9 -4.0 -2.8 -7.7M193 343q3.8 -0.3 6.9 -2.5M38 289q-1.8 -5.5 -6.6 -8.7M126 165q-1.2 -1.7 -2.0 -3.6M80 60q5.2 -0.4 8.7 3.4M111 167q1.4 -1.9 3.2 -3.3M229 360q0.9 -5.1 4.2 -9.1M177 155q2.6 -5.1 8.0 -7.1M83 105q-0.1 3.7 0.8 7.4M117 16q-3.1 1.3 -5.7 3.2M388 285q-4.0 -1.5 -8.3 -0.8M35 367q2.7 -4.6 1.9 -9.9M168 170q4.9 0.5 6.7 5.1M40 96q4.0 1.3 3.3 5.4M14 73q4.3 -0.3 5.3 3.9M357 255q2.5 1.8 3.4 4.6M157 62q3.0 -4.6 6.4 -8.9M204 48q3.4 0.8 5.1 3.8M339 77q5.2 0.9 10.5 1.5M71 227q3.3 3.5 7.6 1.3M352 287q1.8 3.4 -0.5 6.6M317 223q-1.1 -3.4 1.1 -6.2'/%3E%3Cpath stroke='%23fff' stroke-opacity='.35' d='M332 400q4.4 -2.7 5.8 -7.7M304 103q-3.5 2.4 -6.4 -0.7M25 124q-3.0 4.3 -0.5 8.8M189 381q5.3 -1.2 10.7 -0.8M100 103q0.2 2.8 1.8 5.1M367 343q-4.5 -1.2 -8.5 1.1M47 273q4.8 -1.3 8.0 -5.1M201 84q2.5 -2.6 1.5 -6.1M395 169q-5.1 2.0 -8.7 6.2M81 64q1.5 5.3 6.0 8.4M71 338q4.2 -1.4 8.5 -1.1M229 65q5.3 1.4 10.8 1.0M220 380q-5.4 0.3 -9.2 4.1M97 113q-1.3 2.6 -1.5 5.5M116 178q4.2 3.2 7.0 7.6M194 243q4.3 0.1 5.7 -3.9M211 222q-2.1 0.1 -4.1 -0.6M86 16q0.6 -2.5 1.6 -5.0M298 232q-2.0 3.2 -3.5 6.8M321 56q-3.2 0.2 -5.3 -2.1M317 213q-3.4 -4.1 -8.6 -3.5M188 254q-3.7 -1.3 -7.6 -0.3M191 223q-5.4 -0.5 -10.5 1.5M358 383q-2.9 3.8 -0.5 7.9M343 68q4.3 0.6 5.1 4.9M108 43q-0.2 -5.3 -4.6 -8.3'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 html:not([data-edition='bw']) body,
 html:not([data-edition='bw']) .app-paper-bg,
 html:not([data-edition='bw']) .np-sections {
-	background-image: var(--np-grain) !important;
-	background-repeat: repeat !important;
+	background-image: var(--np-pulp), var(--np-ground) !important;
 }
+
+/* Ink spreads a hair into soft paper, so big letters lose their razor edge. */
+html:not([data-edition='bw']) :is(h1, h2, h3, h4) { text-shadow: 0 0 0.7px rgba(36, 32, 28, 0.45); }
 
 /* ---------- Before / after screen comparisons (Nothing X redesign) ----------
    The redesigned screen sits on top of the old one and is clipped from the
@@ -5021,8 +4938,6 @@ html:not([data-edition='bw']) .np-sections {
 	padding: 3px 9px;
 	border-radius: 999px;
 	font: 600 var(--t-label)/1.4 var(--np-label);
-	letter-spacing: 0.07em;
-	text-transform: uppercase;
 	pointer-events: none;
 }
 

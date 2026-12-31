@@ -350,7 +350,6 @@
 		margin: 0.3rem 0;
 		padding: 0.35rem 0.4rem;
 		font-size: var(--t-label);
-		letter-spacing: 0.04em;
 	}
 }
 
@@ -645,8 +644,6 @@
 
 	.np-classified-title {
 		color: var(--box, var(--np-ink));
-		text-transform: uppercase;
-		letter-spacing: 0.07em;
 		font-size: var(--t-label);
 	}
 

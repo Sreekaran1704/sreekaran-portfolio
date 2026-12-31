@@ -43,7 +43,8 @@
 	letter-spacing: -0.005em;
 }
 
-/* The light italic is the one accent each headline may carry. */
+/* Quotes and film titles only. A headline's key words stay upright and take the
+   yellow marker: one italic word in a headline is what everyone's template does. */
 .np-hero-copy .np-promise em,
 .np-ab-headline span,
 .sr-banner-title,
@@ -52,6 +53,8 @@
 	font-style: italic;
 	font-weight: 400;
 }
+
+.reader :is(h1, h2, h3, h4) em { background: var(--np-marker); font-style: normal; }
 
 /* ---------- The menu: one ruled strip, like the index under a nameplate ---------- */
 

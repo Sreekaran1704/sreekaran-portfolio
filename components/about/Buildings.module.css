@@ -1,6 +1,8 @@
 /* The buildings of the Experience section. The open room is painted, with a
    person in it and an ink sign; the rest are pen lines on cloth. */
 .building { position: relative; }
+/* Printed, not pasted: the paper shows through the ink. */
+:global(html:not([data-edition='bw'])) :is(.building, .room) { mix-blend-mode: multiply; }
 .whole, .room { display: block; width: 100%; height: auto; }
 .building svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .painted { position: absolute; opacity: 0; }
@@ -9,6 +11,6 @@
 .frame { fill: none; stroke: #161412; stroke-width: 2.4; }
 .slab { fill: #161412; }
 .sign, .signLit { font-family: var(--np-label); font-size: 15px; font-weight: 700; fill: #161412; }
-.signLit { fill: #fffaf0; }
+.signLit { fill: #ffffff; }
 :global(html[data-edition='bw']) :is(.building, .room) { filter: grayscale(1) contrast(1.05); }
 @media (prefers-reduced-motion: reduce) { .open { transition: none; } }

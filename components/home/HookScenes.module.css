@@ -4,25 +4,25 @@
 	position: relative; overflow: hidden; margin-top: -1px; overflow-anchor: none;
 	--full: calc(100svh - var(--bar-top, 48px) - var(--bar-bottom, 0px));
 	height: max(470px, calc(100svh - var(--fold, 264px) - var(--bar-bottom, 0px)));
-	--paper: #e3dbd1; /* the site's paper with its grain averaged in, so the two meet without a seam */
-	background: var(--paper); font-family: var(--np-sans, 'Merriweather Sans', sans-serif);
+	--paper: #ece8e0; --sheet: var(--np-pulp), var(--np-ground); /* the same sheet as the page, so the two meet without a seam */
+	background: var(--sheet); font-family: var(--np-sans, 'Merriweather Sans', sans-serif);
 }
 .frame[data-open='true'] { height: var(--full); }
 .frame[data-still='true'] { height: auto; }
 .stage {
-	--ink: #161412;
+	--ink: var(--np-ink);
 	position: relative;
 	height: calc(100vh - var(--bar-top, 48px) - var(--bar-bottom, 0px));
 	height: calc(100svh - var(--bar-top, 48px) - var(--bar-bottom, 0px));
 	overflow: hidden;
 	color: var(--ink);
-	background: var(--paper);
+	background: var(--sheet);
 	font-family: var(--np-sans, 'Merriweather Sans', sans-serif);
 	overflow-anchor: none;
 }
 .wrap { width: min(1176px, 100% - 200px); margin: 0 auto; }
 .page, .two, .fin, .under, .mid, .over { position: absolute; inset: 0; width: 100%; height: 100%; }
-.page, .two { background: var(--paper); }
+.page, .two { background: var(--sheet); }
 .page { will-change: transform, opacity; } /* painted once at its own size, then moved as one picture */
 .still .page { will-change: auto; }
 .two, .under, .mid { visibility: hidden; }
@@ -33,7 +33,7 @@
    One phrase in each headline breaks the pattern (light, slanted, under the marker), so that is
    the one that stays with you. Gaps grow between ideas and shrink inside them. */
 .stage h2 { margin: 0; font-family: 'Merriweather Headline', Merriweather, Georgia, serif; font-weight: 900; letter-spacing: -0.022em; line-height: 1.04; text-wrap: balance; }
-.stage h2 em { background: var(--np-marker); font-weight: 400; font-style: italic; letter-spacing: -0.03em; white-space: nowrap; }
+.stage h2 em { background: var(--np-marker); font-style: normal; white-space: nowrap; }
 .stage p { margin: 0; max-width: 60ch; font-family: Merriweather, serif; font-size: 1.0625rem; line-height: 1.55; text-wrap: pretty; }
 .stage strong { font-weight: 700; }
 .stage .deck { margin-bottom: 6px; font-size: clamp(1.25rem, 1.65vw, 1.5rem); font-weight: 700; line-height: 1.35; letter-spacing: -0.008em; text-wrap: balance; }
@@ -271,7 +271,7 @@
 .letter { position: absolute; width: auto; max-width: none; transform: translate(-50%, -50%) rotate(-1.5deg); box-shadow: 0 1px 2px rgba(40, 30, 18, 0.35), 0 10px 18px rgba(40, 30, 18, 0.28); }
 
 /* ---------- black & white edition ---------- */
-:global(html[data-edition='bw']) .frame { --paper: var(--np-paper); }
+:global(html[data-edition='bw']) .frame { --paper: var(--np-paper); --sheet: var(--np-paper); }
 :global(html[data-edition='bw']) .stage { --ink: #0d0d0d; }
 :global(html[data-edition='bw']) .stamp { --tone: #d6d6d6; --line: #0d0d0d; }
 :global(html[data-edition='bw']) .next .stamp { --tone: #0d0d0d; --line: #fff; }

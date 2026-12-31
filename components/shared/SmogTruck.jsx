@@ -78,17 +78,17 @@ function SmogTruck() {
 						<rect x="107" y="1" width="20" height="6" rx="2" fill="#17161a" stroke={OUTLINE} strokeWidth="2" />
 
 						{/* Rusty cargo box */}
-						<path d="M8 34 L126 34 L126 90 L8 90 Z" fill="#a9552f" stroke={OUTLINE} strokeWidth="3" strokeLinejoin="round" />
-						<path d="M29 34 V90 M50 34 V90 M71 34 V90 M92 34 V90 M113 34 V90" stroke="#8a4324" strokeWidth="2" />
-						<path d="M14 60 C22 54 32 66 40 58 C44 72 26 76 14 70 Z" fill="#7d3b20" />
-						<path d="M78 40 C90 37 98 46 106 42 C104 56 88 56 78 50 Z" fill="#c9733f" />
+						<path d="M8 34 L126 34 L126 90 L8 90 Z" fill="#bc5164" stroke={OUTLINE} strokeWidth="3" strokeLinejoin="round" />
+						<path d="M29 34 V90 M50 34 V90 M71 34 V90 M92 34 V90 M113 34 V90" stroke="#8a3a49" strokeWidth="2" />
+						<path d="M14 60 C22 54 32 66 40 58 C44 72 26 76 14 70 Z" fill="#74404c" />
+						<path d="M78 40 C90 37 98 46 106 42 C104 56 88 56 78 50 Z" fill="#cf7583" />
 						<path d="M8 34 C30 42 48 30 66 37 C86 44 106 32 126 36 L126 34 L8 34 Z" fill="#2b2a2d" />
-						<circle cx="18" cy="44" r="1.8" fill="#4d2615" />
-						<circle cx="58" cy="80" r="1.8" fill="#4d2615" />
-						<circle cx="100" cy="72" r="1.8" fill="#4d2615" />
+						<circle cx="18" cy="44" r="1.8" fill="#4a2530" />
+						<circle cx="58" cy="80" r="1.8" fill="#4a2530" />
+						<circle cx="100" cy="72" r="1.8" fill="#4a2530" />
 
 						{/* Grumpy cab */}
-						<path d="M128 44 L170 44 L190 66 L208 70 C212 71 214 74 214 78 L214 92 L128 92 Z" fill="#d9a441" stroke={OUTLINE} strokeWidth="3" strokeLinejoin="round" />
+						<path d="M128 44 L170 44 L190 66 L208 70 C212 71 214 74 214 78 L214 92 L128 92 Z" fill="#f0b83c" stroke={OUTLINE} strokeWidth="3" strokeLinejoin="round" />
 						<path d="M138 51 L167 51 L182 67 L138 67 Z" fill="#e8f2f2" stroke={OUTLINE} strokeWidth="2.5" strokeLinejoin="round" />
 						<path d="M144 56 L155 60" stroke={OUTLINE} strokeWidth="2.6" strokeLinecap="round" />
 						<path d="M172 60 L161 60" stroke={OUTLINE} strokeWidth="2.6" strokeLinecap="round" />
@@ -96,7 +96,7 @@ function SmogTruck() {
 						<circle cx="166" cy="63" r="2.4" fill={OUTLINE} />
 						<path d="M196 78 H214 M196 84 H214" stroke={OUTLINE} strokeWidth="2.2" />
 						<circle cx="207" cy="72" r="3.4" fill="#fff6c9" stroke={OUTLINE} strokeWidth="1.8" />
-						<path d="M138 74 C148 71 160 79 170 74" fill="none" stroke="#a97c2a" strokeWidth="2" strokeLinecap="round" />
+						<path d="M138 74 C148 71 160 79 170 74" fill="none" stroke="#a9771c" strokeWidth="2" strokeLinecap="round" />
 						<rect x="4" y="88" width="212" height="8" rx="2" fill="#3b3a40" stroke={OUTLINE} strokeWidth="2.5" />
 					</g>
 

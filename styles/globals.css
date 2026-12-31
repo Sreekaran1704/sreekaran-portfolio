@@ -1214,8 +1214,6 @@ a {
 	font-style: italic;
 	font-weight: 700;
 	font-size: var(--t-small);
-	letter-spacing: 0.07em;
-	text-transform: uppercase;
 	color: var(--np-muted);
 }
 
@@ -1254,7 +1252,6 @@ a {
 	font-style: italic;
 	font-weight: 700;
 	font-size: var(--t-small);
-	letter-spacing: 0.04em;
 	color: var(--np-muted);
 }
 

@@ -8,8 +8,10 @@
 .story .picture { align-self: end; }
 .picture { display: block; color: inherit; text-decoration: none; }
 .scene { display: block; width: 100%; height: auto; }
+/* Printed, not pasted: the paper shows through the ink. */
+:global(html:not([data-edition='bw'])) .scene { mix-blend-mode: multiply; }
 :global(html[data-edition='bw']) .scene { filter: grayscale(1) contrast(1.05); }
-.label { display: flex; justify-content: space-between; gap: 1rem; margin: 1.25rem 0 0; font-family: var(--np-label); font-size: var(--t-label); font-weight: 700; letter-spacing: 0.06em; line-height: 1.4; text-transform: uppercase; color: var(--np-ink); }
+.label { display: flex; justify-content: space-between; gap: 1rem; margin: 1.25rem 0 0; font-family: var(--np-label); font-size: var(--t-label); font-weight: 700; line-height: 1.4; color: var(--np-ink); }
 .label span + span { font-weight: 400; letter-spacing: 0.02em; text-transform: none; color: var(--np-muted); white-space: nowrap; }
 .lead .label { margin-top: 0; }
 .words h3 { margin: 0.4rem 0 0; font-family: var(--np-headline); font-size: 1.5rem; font-weight: 900; line-height: 1.12; letter-spacing: -0.005em; color: var(--np-ink); text-wrap: balance; }

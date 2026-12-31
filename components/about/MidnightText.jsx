@@ -24,7 +24,7 @@ function verdict({ at, by }) {
 	return { won: 1, head: `${seconds(at)} seconds late.`, line: 'Someone beat you to it. You get one chocolate.' };
 }
 
-const INK = { dark: '#96523f', steel: '#f1e6d0', yellow: '#edc04a', pale: '#fffaf0' };
+const INK = { dark: '#74404c', steel: '#f5e9d0', yellow: '#f0b83c', pale: '#fbf9f3' };
 const F = ({ d, c = 'pale', thin }) => <path d={d} fill={INK[c]} stroke="#161412" strokeWidth={thin ? 1.4 : 2.4} strokeLinejoin="round" />;
 const Chocolate = ({ gone }) => (
 	<svg viewBox="0 0 70 104" aria-hidden="true">
