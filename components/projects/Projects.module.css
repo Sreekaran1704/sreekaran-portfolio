@@ -20,6 +20,8 @@
 .head a:hover { text-decoration-thickness: 2px; }
 .seats .words { width: 32.6vw; }
 .projects .words h3 { font-size: 4.3vw; letter-spacing: -0.03em; line-height: 1.04; text-wrap: balance; }
+/* On a wide, short window the letter stands higher: keep the title off it. */
+@media (min-width: 761px) and (min-aspect-ratio: 8/5) { .projects .letter .words h3 { font-size: 3.95vw; } }
 .words p { max-width: 35vw; margin-top: 1.5vw; font-size: var(--f-read); line-height: 1.5; text-wrap: pretty; }
 .letter .words p { max-width: 31vw; }
 .projects .words .links { display: flex; max-width: none; margin-top: 0.7vw; gap: max(22px, 2.1vw); font-size: var(--f-read); }

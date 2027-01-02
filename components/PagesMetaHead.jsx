@@ -4,15 +4,15 @@ import { useRouter } from 'next/router';
 // Link previews (LinkedIn, WhatsApp, iMessage, X…) need absolute URLs.
 const SITE_URL = 'https://sreekaran-portfolio.vercel.app';
 // Apps remember a share picture by its address. Raise this after running design/share.js.
-const SHARE_VERSION = 4;
+const SHARE_VERSION = 5;
 const SITE_NAME = 'Sreekaran Reddy Portfolio';
 
 const DEFAULTS = {
 	title: 'Sreekaran Reddy',
 	keywords: 'data analyst, data scientist, SQL, Python, Tableau, causal inference, forecasting, machine learning, portfolio',
 	description: 'I’m Sreekaran Reddy, a data analyst and data scientist who also designs. See the app I built to write to your future self, and what 33 months of flights say about Southwest’s assigned seats.',
-	image: '/og-image.png',
-	imageAlt: 'Sreekaran Reddy Portfolio. Data scientist by training, designer by habit. Beside it, a sealed letter from Lettersplus, my diary app.',
+	image: '/og/home.jpg',
+	imageAlt: 'Sreekaran Reddy Portfolio. Data scientist by training, designer by habit. A letter folded into a paper plane flies past the moon, seen through a window at night.',
 };
 
 // The layout renders this with the defaults and each page renders it again

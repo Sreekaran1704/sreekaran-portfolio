@@ -23,7 +23,7 @@ const list = [
 			title: 'Lettersplus: A Letter to Yourself, Opened a Year Later',
 			description: 'Lettersplus is my Android diary app. Seal one short letter today, and it comes back on the same day next year.',
 			keywords: 'Lettersplus, diary app, Android, product design, React Native, on-device AI',
-			image: '/og/lettersplus.png', imageAlt: 'A letter to yourself, opened a year later. A sealed envelope in front of Lettersplus, my Android diary app.',
+			image: '/og/lettersplus.jpg', imageAlt: 'A letter to yourself, opened a year later. In a wine-red room, a sealed letter taller than the chair beside it is addressed “To me, in a year”.',
 		},
 	},
 	{
@@ -45,7 +45,7 @@ const list = [
 			title: 'Did Assigned Seats Slow Southwest Down?',
 			description: 'Southwest went from leaving 1.5 minutes later than its rivals to 7 minutes later, on the same routes. A causal study of 33 months of federal flight records.',
 			keywords: 'causal inference, difference-in-differences, event study, DuckDB, SQL, Southwest Airlines, BTS on-time data',
-			image: '/og/southwest.png', imageAlt: 'Did assigned seating slow Southwest down? Minutes later than its rivals: 1.5 before, 3.4 with bag fees, 7.0 with assigned seats.',
+			image: '/og/southwest.jpg', imageAlt: 'Did assigned seats slow Southwest down? Three blue airplane seats in a blue room. Only one is marked: 12A.',
 		},
 	},
 	{
@@ -67,7 +67,7 @@ const list = [
 			title: 'Members Spent More. Was It the Membership? | FanHouse',
 			description: 'Members spent 22.3% more, and it looked like a win. But they already spent 40.6% more before the membership existed. A matched difference-in-differences study on synthetic data.',
 			keywords: 'synthetic data, causal inference, matching, difference-in-differences',
-			image: '/og/fanhouse.png', imageAlt: 'Members spent more. Was it the membership? FanHouse, a study on synthetic data. What they bought went up; what they paid, I can’t tell.',
+			image: '/og/fanhouse.jpg', imageAlt: 'The members were already bigger spenders. Two giant till receipts from before the membership: future members 92¢ a day, everyone else 66¢.',
 		},
 	},
 	{
@@ -88,7 +88,7 @@ const list = [
 			title: 'Nothing X, Redesigned for One Thumb',
 			description: 'The buttons I tap most in the Nothing X app sat in the top corners, where my thumb has to stretch. So I reworked 12 screens to bring them down.',
 			keywords: 'UX design, one-handed use, interaction design, mobile navigation, Nothing X, redesign concept',
-			image: '/og/nothing-x.png', imageAlt: 'Nothing X, redesigned for one hand. The home screen before and after, with the buttons moved to the bottom.',
+			image: '/og/nothing-x.jpg', imageAlt: 'I shouldn’t need a ladder to reach a button. A phone as tall as the wall shows the Nothing X app, with a red ladder up to its top corner.',
 		},
 	},
 	{
@@ -110,7 +110,7 @@ const list = [
 			title: 'The Forecast That Was Too Good To Be True: Loan Delinquency Case Study',
 			description: 'One machine learning score was almost perfect, so I went looking for a mistake and found one. With it fixed, a classic forecast beat both newer models on five kinds of U.S. bank loan.',
 			keywords: 'time-series forecasting, ARIMA, XGBoost, LightGBM, data leakage, backtesting, loan delinquency',
-			image: '/og/loan.png', imageAlt: 'The forecast that was too good to be true. Five kinds of bank loan, three models, and one leak.',
+			image: '/og/loan.jpg', imageAlt: 'How many bank loans will run late? A little green bank that says LOANS, with a loan paper stamped LATE.',
 		},
 	},
 	{
@@ -132,7 +132,7 @@ const list = [
 			title: 'DialHack: An Earbuds Case That Controls My Mac',
 			description: 'The dial on my earbuds case only changed the volume. I measured what it really sends, then built a Mac app that lets it scroll, move through video and run shortcuts.',
 			keywords: 'CMF Buds Pro 2, Smart Dial, Swift, macOS, reverse engineering, product design',
-			image: '/og/dialhack.png', imageAlt: 'An earbuds case that controls my Mac. DialHack on screen, drawn like a comic.',
+			image: '/og/dialhack.jpg', imageAlt: 'An earbuds case that controls my Mac. A big gray earbuds case with a dial on its corner, beside its two earbuds.',
 		},
 	},
 	{
@@ -154,7 +154,7 @@ const list = [
 			title: 'PhotoCull: One Good Photo Out of Nine',
 			description: 'PhotoCull finds the near-twins in your camera roll and suggests which to keep. A smarter model found more of them, and I still chose the simple rule. Here is why.',
 			keywords: 'computer vision, perceptual hashing, near-duplicate detection, ranking, local ML, privacy, Streamlit',
-			image: '/og/photocull.png', imageAlt: 'One good photo out of nine. A contact sheet with one photo ringed to keep and eight crossed out.',
+			image: '/og/photocull.jpg', imageAlt: 'One good photo out of nine. Three giant instant photos of the same mountain lean on a blue wall.',
 		},
 	},
 	{
@@ -179,7 +179,7 @@ const list = [
 			title: 'Connect Head: My Own App for My Sony Headphones',
 			description: 'I wanted more bass and sat waiting for the headphone app to connect. So I designed my own, for Mac and Android, and taught the two to share one pair of headphones.',
 			keywords: 'Sony ULT WEAR, headphone app, product design, Swift, Kotlin, Bluetooth, macOS, Android',
-			image: '/og/connect-head.png', imageAlt: 'My own app for my Sony headphones. Connect Head on a Mac, with the headphones in front.',
+			image: '/og/connect-head.jpg', imageAlt: 'My own app for my headphones. Giant green-gray headphones against a pink wall.',
 		},
 	},
 	{
@@ -201,7 +201,7 @@ const list = [
 			title: 'Market Pulse: What the Jobs Ask For',
 			description: 'I was job hunting and wanted to know which skills employers ask for. So I built a live site that counts them every day.',
 			keywords: 'data pipeline, job market data, PostgreSQL, FastAPI, MCP server, GitHub Actions, data analytics',
-			image: '/og/market-pulse.png', imageAlt: 'What data analyst jobs ask for. New listings in 30 days: Power BI 308, Tableau 296, SQL 87, Python 19.',
+			image: '/og/market-pulse.jpg', imageAlt: 'What do the jobs ask for? A board that says “We’re hiring”.',
 		},
 	},
 	{
@@ -223,7 +223,7 @@ const list = [
 			title: 'Better Score, Worse Stories: Fine-Tuning a Small AI Writer',
 			description: 'I trained a small AI model to write fantasy, romance and sci-fi. Its test score got 40% better and its stories got worse.',
 			keywords: 'QLoRA, LLM fine-tuning, Gemma, story generation, LLM evaluation, perplexity, applied AI',
-			image: '/og/stories.png', imageAlt: 'Better score, worse stories. After training, the test score improved from 45.9 to 27.6 and the judge’s score fell from 3.8 to 3.0.',
+			image: '/og/stories.jpg', imageAlt: 'Better score, worse stories. Three giant books, one each for fantasy, romance and sci-fi.',
 		},
 	},
 	{
@@ -245,7 +245,7 @@ const list = [
 			title: 'MedPredicts: 87% Right, and Still Wrong',
 			description: 'My first hospital model was right 87% of the time and caught 7 of every 100 patients who came back. Here are the five mistakes behind it, and the version I built instead.',
 			keywords: 'hospital readmission, healthcare machine learning, LightGBM, SHAP, RAG, model evaluation, data leakage',
-			image: '/og/medpredicts.png', imageAlt: '87% right, and still wrong. Of 100 patients who came back, the first model caught 7.',
+			image: '/og/medpredicts.jpg', imageAlt: 'Who might be back in 30 days? A giant pill bottle whose label says “Come back in 30 days?”',
 		},
 	},
 	{
@@ -266,7 +266,7 @@ const list = [
 			title: 'Vehicle Insurance: A Model That Left the Notebook',
 			description: 'A model in a notebook can’t answer anyone. I turned mine into a working service, with checked inputs, versioned data and a live API on AWS.',
 			keywords: 'MLOps, FastAPI, DVC, AWS EC2, GitHub Actions, machine learning deployment',
-			image: '/og/insurance.png', imageAlt: 'Which customers should get an insurance offer? A model, and the working service around it.',
+			image: '/og/insurance.jpg', imageAlt: 'Should this customer get an offer? A red toy car under a big blue umbrella.',
 		},
 	},
 	{
@@ -288,7 +288,7 @@ const list = [
 			title: 'RecommenderX: Movies Picked by How You Rate Them',
 			description: 'Genre says what a film is, not whether you’d like it. RecommenderX is a movie site that suggests films from ratings instead.',
 			keywords: 'recommendation system, collaborative filtering, Django, PostgreSQL, Google Cloud, Railway',
-			image: '/og/recommenderx.png', imageAlt: 'Movies picked by how you rate them. RecommenderX, my movie recommender.',
+			image: '/og/recommenderx.jpg', imageAlt: 'Movies picked by how you rate them. A giant striped box of popcorn.',
 		},
 	},
 	{
@@ -310,7 +310,7 @@ const list = [
 			title: 'Could Records Flag a Dropout Sooner?',
 			description: 'A class project that compared five models at guessing which students would drop out, stay enrolled or graduate. The plainest one did best on students it had never seen.',
 			keywords: 'student success, classification, logistic regression, feature engineering, model evaluation',
-			image: '/og/students.png', imageAlt: 'Could records flag a dropout sooner? Coursework: five models, compared.',
+			image: '/og/students.jpg', imageAlt: 'Could records flag a dropout sooner? A graduation cap on a tall stack of papers.',
 		},
 	},
 ];

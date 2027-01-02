@@ -199,8 +199,6 @@ If anyone at Nothing thinks I could add something to one of your teams, a referr
 		type: 'Project',
 		ui: true,
 		// Link-preview card, rendered from design/share.js.
-		ogImage: '/og/lettersplus.png',
-		ogImageAlt: 'A letter to yourself, opened a year later. A sealed envelope in front of Lettersplus, my Android diary app.',
 		ProjectHeader: {
 			title: 'Lettersplus: Seal It Today. Open It in a Year.',
 			publishDate: '2026',
@@ -322,8 +320,6 @@ If anyone at Nothing thinks I could add something to one of your teams, a referr
 		type: 'Project',
 		ui: true,
 		// Link-preview card, rendered from design/share.js.
-		ogImage: '/og/connect-head.png',
-		ogImageAlt: 'My own app for my Sony headphones. Connect Head on a Mac, with the headphones in front.',
 		ProjectHeader: {
 			title: 'Connect Head: A Faster Companion App for Sony ULT WEAR Headphones',
 			publishDate: '2026',
@@ -434,8 +430,6 @@ If anyone at Nothing thinks I could add something to one of your teams, a referr
 		category: 'Hardware Hacking',
 		type: 'Project',
 		// Link-preview card, rendered from design/share.js.
-		ogImage: '/og/dialhack.png',
-		ogImageAlt: 'An earbuds case that controls my Mac. DialHack on screen, drawn like a comic.',
 		ProjectHeader: {
 			title: 'DialHack: Turning the CMF Buds Pro 2 Dial into a Mac Input Device',
 			publishDate: '2026',
@@ -1139,8 +1133,6 @@ If anyone at Nothing thinks I could add something to one of your teams, a referr
 		id: 3,
 		title: 'Vehicle Insurance Eligibility Prediction & MLOps Pipeline',
 		url: 'vehicle-insurance-eligibility-mlops-pipeline',
-		ogImage: '/og/insurance.png',
-		ogImageAlt: 'Which customers should get an insurance offer? A model, and the working service around it.',
 		githubUrl: '#',
 		category: 'MLOps',
 		type: 'Project',
@@ -1269,8 +1261,6 @@ If anyone at Nothing thinks I could add something to one of your teams, a referr
 		id: 4,
 		title: 'RecommenderX: Cloud-Based Movie Rating and Recommendation SaaS',
 		url: 'recommenderx-cloud-movie-recommendation-saas',
-		ogImage: '/og/recommenderx.png',
-		ogImageAlt: 'Movies picked by how you rate them. RecommenderX, my movie recommender.',
 		githubUrl: 'https://github.com/Sreekaran1704/recommenderx',
 		category: 'Cloud Application',
 		type: 'Project',
@@ -1413,8 +1403,6 @@ If anyone at Nothing thinks I could add something to one of your teams, a referr
 		id: 5,
 		title: 'Student Success Prediction',
 		url: 'student-success-prediction',
-		ogImage: '/og/students.png',
-		ogImageAlt: 'Could records flag a dropout sooner? Coursework: five models, compared.',
 		githubUrl: 'https://github.com/Sreekaran1704/Student_Success_prediction',
 		category: 'Data Analytics',
 		type: 'Project',

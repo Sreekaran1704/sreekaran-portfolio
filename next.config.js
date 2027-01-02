@@ -12,7 +12,10 @@ module.exports = (phase) => ({
   images: { formats: ['image/avif', 'image/webp'] },
   experimental: { agentUpgrade: 'security' },
   async redirects() {
-    return [{ source: '/resume', destination: resumePdf, permanent: false }, ...['nothing-x-one-handed-redesign', 'connect-head-sony-ult-wear'].map((project) => ({
+    return [{ source: '/resume', destination: resumePdf, permanent: false },
+      // Share pictures were .png until January 2027; links shared before then still ask for those.
+      { source: '/og-image.png', destination: '/og/home.jpg', permanent: false },
+      { source: '/og/:name.png', destination: '/og/:name.jpg', permanent: false }, ...['nothing-x-one-handed-redesign', 'connect-head-sony-ult-wear'].map((project) => ({
       source: `/projects/${project}/try`,
       destination: `/projects/${project}#demo`,
       permanent: false,

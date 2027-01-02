@@ -15,7 +15,6 @@ export default function LoanTechnical({ story }) {
 		meta: {
 			...story.meta,
 			keywords: 'time series forecasting, ARIMA, XGBoost, LightGBM, walk-forward backtesting, Diebold-Mariano, SHAP, portfolio project',
-			imageAlt: 'The loan forecast that was too good to be true. A chart shows the classic model with the smallest error on all five loan series.',
 		},
 	};
 	return (
