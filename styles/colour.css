@@ -56,28 +56,17 @@ input:focus-visible { outline-color: var(--c-action); }
 /* ---------- Quiet what used to shout ---------- */
 
 /* One rule under the nameplate, in ink. The seven-colour strip said nothing. */
-html:not([data-edition='bw']) .np-mast-rule,
-html:not([data-edition='bw']) .np-footer-inner::before { height: 3px; background: var(--np-ink); }
 
 /* The colour squares only repeated the section colours. */
-.np-sections li a::before { display: none; }
 
 /* Filled number blocks become numbers on paper: size already ranks them. */
-html:not([data-edition='bw']) .np-ab-stats .np-ab-stat,
-html:not([data-edition='bw']) .np-top-stories .np-teaser-figure { color: var(--np-ink); background: var(--np-sheet); }
-html:not([data-edition='bw']) .np-ab-stats .np-ab-stat * { color: var(--np-ink); }
-html:not([data-edition='bw']) .np-ab-quote::before { color: var(--np-ink); }
-html:not([data-edition='bw']) .np-ab-quote { border-top-color: var(--np-ink); }
 
 /* A line has to do something. These only sat under titles. */
 .np-section-title::after { display: none; }
 
 /* Later or longer selectors that still pulled these links back to ink. */
-html .reader .fh-synthetic-note a,
-html .reader .fh-synthetic-note a:hover { color: var(--c-action); }
 
 /* Small names in a person's own colour, a shade deeper so they read at 4.5:1. */
-html:not([data-edition='bw']) .reader .rd-cast em { color: color-mix(in srgb, var(--tone) 80%, #000); }
 
 /* ---------- Remember this: one marker, wherever a phrase is worth keeping ---------- */
 
@@ -91,10 +80,6 @@ html[data-edition='bw'] { --np-marker: linear-gradient(transparent 90%, #0d0d0d 
 #contact { background: var(--np-band); }
 
 /* ---------- Edges of things you can press or type in: 3:1 against the paper ---------- */
-
-.fh-interactive :is(input, select) { border-color: var(--np-muted); accent-color: var(--c-action); }
 .np-show-all { border: 1px solid var(--np-muted) !important; }
 
 /* Questions to try in the chat box: outlined like every other "also press". */
-html .np-ask .askme-recommended-grid { gap: 0.6rem; }
-html .np-ask .askme-suggestion { padding: 0.6rem 0.9rem; border: 1px solid var(--c-action); }

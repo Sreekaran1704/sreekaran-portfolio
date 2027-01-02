@@ -1,17 +1,12 @@
 import PagesMetaHead from '../../components/PagesMetaHead';
 import ProjectsGrid from '../../components/projects/ProjectsGrid';
-import { getProjectCards } from '../../lib/projectCards';
 
-export default function Projects({ projects }) {
+export default function Projects() {
 	return (
 		<div className="projects-page">
 			<PagesMetaHead title="Projects" />
 
-			<ProjectsGrid projects={projects} />
+			<ProjectsGrid />
 		</div>
 	);
-}
-
-export function getStaticProps() {
-	return { props: { projects: getProjectCards() } };
 }

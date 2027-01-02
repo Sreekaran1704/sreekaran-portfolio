@@ -1,0 +1,157 @@
+/* ==========================================================================
+   Buttons. The color says how much it matters, the state says where you are.
+
+     marigold  the best next step. Warm on paper, so it comes forward.
+               Filled, and one in a group
+     teal      also worth a press: more to read, take or try.
+               Cool, so it sits back. An edge, no fill
+     ink       a tool, or the way to reach me. Quiet
+
+     default   the family color
+     hover     brighter, and it lifts
+     pressed   deeper, and it sinks
+     disabled  drained and dashed, and it stays flat
+
+   Every family has the same five steps. Movement, edge and underline change as
+   well, so nothing is told by color alone. Hover only runs on devices that
+   really hover: a tap can leave it stuck. Loaded after colour.css and type.css.
+   ========================================================================== */
+
+:root {
+	--press: var(--c-action);
+	--press-hover: #17687a;
+	--press-deep: #072b33;
+	--press-wash: #cfdcdb;
+	--press-wash-deep: #afc7c7;
+	--press-off: #565d5f;
+
+	--lead: #f2b01e;
+	--lead-hover: #ffc848;
+	--lead-deep: #d08d0c;
+	--lead-ink: #161412; /* its words and its edge: the yellow alone is too faint against paper */
+}
+
+html:not([data-edition='bw']) :is(.np-btn.is-reach, .notice-link-outline, .pc-walk-tools button, .pc-demo-bar-actions button, .pj-video-bar button, .scrollToTop) {
+	--press: #161412;
+	--press-hover: #47413a;
+	--press-deep: #000;
+	--press-wash: #faf9f5;
+	--press-wash-deep: #c6bdb1;
+	--press-off: #5c584e;
+}
+
+html[data-edition='bw'] {
+	--press-hover: #444444;
+	--press-deep: #000000;
+	--press-wash: #f2f2f2;
+	--press-wash-deep: #d2d2d2;
+	--press-off: #666666;
+
+	--lead: #0d0d0d;
+	--lead-hover: #444444;
+	--lead-deep: #000000;
+	--lead-ink: #ffffff;
+}
+
+/* The button itself, for links that used to be underlined words. */
+
+/* The PDF beside the resume, and GitHub beside a demo on phones. */
+html body .reader .notice-link-outline { padding-inline: 1.1rem !important; border: 1.5px solid var(--press) !important; text-decoration: none; }
+
+/* In the contact columns, older rules still dress these as underlined links. */
+
+/* ---------- Main buttons: filled ---------- */
+
+html body :is(.np-btn:not(.is-reach, .is-get), .np-cta-primary, .np-ask .askme-send, .reader .notice-link-btn:not(.notice-link-outline), .reader .pc-walk-actions .pc-walk-primary):not(:disabled) {
+	color: var(--lead-ink);
+	background: var(--lead);
+	border: 1.5px solid #161412;
+	transform: none;
+	transition: transform 0.12s ease, background-color 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+/* ---------- Second buttons: an edge, no fill ---------- */
+
+html body :is(.np-btn.is-reach, .np-btn.is-get, .reader .pc-demo-bar-actions a.pj-proto-download, .np-cta:not(.np-cta-primary), .np-show-all, .reader .notice-link-outline, .reader .pc-walk-tools button, .reader .pc-walk-actions .pc-walk-alt, .reader .pc-demo-bar-actions button, .pj-video-bar button):not(:disabled) {
+	transform: none;
+	transition: transform 0.12s ease, background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease, box-shadow 0.12s ease;
+}
+
+@media (hover: hover) {
+	html body :is(.np-btn:not(.is-reach, .is-get), .np-cta-primary, .np-ask .askme-send, .reader .notice-link-btn:not(.notice-link-outline), .reader .pc-walk-actions .pc-walk-primary):not(:disabled):hover {
+		color: var(--lead-ink);
+		background: var(--lead-hover);
+		box-shadow: 0 3px 0 #161412;
+		transform: translateY(-2px);
+	}
+
+	html body :is(.np-btn.is-reach, .np-btn.is-get, .reader .pc-demo-bar-actions a.pj-proto-download, .np-cta:not(.np-cta-primary), .np-show-all, .reader .notice-link-outline, .reader .pc-walk-tools button, .reader .pc-walk-actions .pc-walk-alt, .reader .pc-demo-bar-actions button, .pj-video-bar button):not(:disabled):hover {
+		color: var(--press);
+		background: var(--press-wash);
+		border-color: var(--press);
+		box-shadow: 0 3px 0 var(--press);
+		transform: translateY(-2px);
+	}
+}
+
+html body :is(.np-btn:not(.is-reach, .is-get), .np-cta-primary, .np-ask .askme-send, .reader .notice-link-btn:not(.notice-link-outline), .reader .pc-walk-actions .pc-walk-primary):not(:disabled):active {
+	background: var(--lead-deep);
+	box-shadow: none;
+	transform: translateY(1px) scale(0.98);
+}
+
+html body :is(.np-btn.is-reach, .np-btn.is-get, .reader .pc-demo-bar-actions a.pj-proto-download, .np-cta:not(.np-cta-primary), .np-show-all, .reader .notice-link-outline, .reader .pc-walk-tools button, .reader .pc-walk-actions .pc-walk-alt, .reader .pc-demo-bar-actions button, .pj-video-bar button):not(:disabled):active {
+	color: var(--press-deep);
+	background: var(--press-wash-deep);
+	border-color: var(--press-deep);
+	box-shadow: none;
+	transform: translateY(1px) scale(0.98);
+}
+
+/* ---------- Not now: still readable, plainly out of reach ---------- */
+
+html body :is(.np-ask .askme-send, .reader .pc-walk-tools button, .reader .pc-walk-actions button, .pj-video-bar button):disabled {
+	color: var(--press-off);
+	background: transparent;
+	border: 1px dashed var(--press-off) !important;
+	box-shadow: none;
+	opacity: 1;
+	cursor: not-allowed;
+	transform: none;
+}
+
+/* ---------- Links in words ---------- */
+
+@media (hover: hover) {
+	html body :is(.np-teaser-all, .np-rec-report, .np-ab-more, .np-story-links a:not(.np-btn), .hw li a, .reader a:not([class])):hover {
+		color: var(--press-hover);
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 4px;
+	}
+}
+
+html body :is(.np-teaser-all, .np-rec-report, .np-ab-more, .np-story-links a:not(.np-btn), .hw li a, .reader a:not([class])):active {
+	color: var(--press-deep);
+	background: var(--press-wash-deep);
+}
+
+/* ---------- Choices: ink when chosen, teal while you reach for one ---------- */
+
+/* Back to top: a tool, so it is ink. */
+@media (hover: hover) { html body .scrollToTop:hover { color: #fff !important; background: var(--press-hover) !important; } }
+html body .scrollToTop:active { color: #fff !important; background: var(--press-deep) !important; }
+
+/* One focus ring everywhere. */
+html body :is(a, button, input, select, summary):focus-visible { outline-color: var(--press); }
+
+/* Black can't get blacker, so in black & white a pressed main button flips. */
+html[data-edition='bw'] body :is(.np-btn:not(.is-reach, .is-get), .np-cta-primary, .np-ask .askme-send, .reader .notice-link-btn:not(.notice-link-outline), .reader .pc-walk-actions .pc-walk-primary, .scrollToTop):not(:disabled):active {
+	color: #0d0d0d !important;
+	background: #fff !important;
+	border-color: #0d0d0d;
+	outline: 2px solid #0d0d0d;
+	outline-offset: -2px;
+}
+
+html[data-edition='bw'] body .scrollToTop:active :is(svg, svg *) { color: #0d0d0d !important; stroke: #0d0d0d !important; }

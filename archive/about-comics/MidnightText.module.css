@@ -1,0 +1,53 @@
+.game { padding-top: 2.25rem; border-top: 1px solid var(--np-ink); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 2rem 3.5rem; }
+.words h3 { margin: 0 0 1rem; font-family: var(--np-headline); font-size: clamp(2rem, 3.65vw, 3rem); font-weight: 600; line-height: 1.04; letter-spacing: -0.01em; color: var(--np-ink); text-wrap: balance; }
+.words h3 em { font-style: normal; background: var(--np-marker); }
+.words p { margin: 0; max-width: 46ch; font-family: var(--np-body); font-size: 1.0625rem; line-height: 1.6; color: var(--np-ink-soft); text-wrap: pretty; }
+.words .dare { margin-top: 0.8rem; font-weight: 700; color: var(--np-ink); }
+.words .buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; max-width: none; min-height: 2.9rem; margin-top: 1.4rem; }
+.table { display: flex; align-items: center; justify-content: center; gap: 2.25rem; }
+.phone { display: flex; flex-direction: column; flex: none; width: 13.5rem; height: 21rem; padding: 2.6rem 1rem 1.5rem; border: 0.55rem solid #161412; border-radius: 2rem; background: #fffefb; box-shadow: 0 1.1rem 1.8rem -1rem rgba(22, 20, 18, 0.55); transform: rotate(-3deg); }
+.phone p { margin: 0; font-family: var(--np-label); color: #161412; }
+.phone .time { font-size: 1.75rem; font-weight: 700; line-height: 1; letter-spacing: -0.02em; text-align: center; font-variant-numeric: tabular-nums; }
+.dial { width: 92%; margin: auto; align-self: center; color: #161412; }
+.phone .text { align-self: flex-end; padding: 0.6rem 0.9rem; border: 2px dashed #7d746a; border-radius: 1.1rem 1.1rem 0.25rem 1.1rem; font-size: var(--t-body); font-weight: 600; white-space: nowrap; }
+.phone .sent { border: 2px solid #161412; background: #161412; color: #fff; }
+.phone .state { display: flex; align-items: center; align-self: flex-end; gap: 0.25rem; min-height: 1.4rem; margin-top: 0.35rem; font-size: var(--t-small); color: #4f545b; }
+.prize { width: 12rem; }
+.bars { display: flex; gap: 0.9rem; }
+.bars svg { width: 4.4rem; height: auto; }
+.bars svg:first-child { transform: rotate(-5deg); }
+.bars svg:last-child { transform: rotate(4deg); }
+.outline { fill: none; stroke: var(--np-ink); stroke-width: 2; stroke-dasharray: 6 5; }
+.prize .verdict { min-height: 6.2rem; margin: 1.1rem 0 0; font-family: var(--np-label); font-size: var(--t-small); line-height: 1.5; color: var(--np-ink); }
+.verdict b { display: block; font-family: var(--np-headline); font-size: var(--t-lead); font-weight: 600; line-height: 1.2; }
+:global(html[data-edition='bw']) .bars svg { filter: grayscale(1); }
+:global(html[data-edition='bw'] body #__next) .phone { border-radius: 2rem !important; background: #fff; }
+:global(html[data-edition='bw'] body #__next) .phone .text { border-radius: 1.1rem 1.1rem 0.25rem 1.1rem !important; }
+@media (max-width: 1019px) { .game { grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; } .table { gap: 1.5rem; } .prize { width: 9.5rem; } .bars { gap: 0.6rem; } .bars svg { width: 4rem; } }
+@media (max-width: 719px) {
+	/* The button goes under the clock, so both are on the screen when it is pressed. */
+	.game { padding-top: 1.25rem; display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+	.words { display: contents; }
+	.words h3 { font-size: clamp(1.65rem, 7vw, 2.125rem); margin-bottom: 0.65rem; }
+	.words p { font-size: 1rem; line-height: 1.5; }
+	.words .dare { font-weight: 550; }
+	.words .buttons > button { padding-inline: 0.55rem; font-size: 0.9375rem; }
+	.table { order: 1; margin-top: 1.25rem; }
+	.words .buttons { order: 2; margin-top: 1.25rem; }
+	.words .buttons > button { flex: 1 1 auto; justify-content: center; }
+	.table { gap: 1.1rem; }
+	.phone { margin-left: 0.6rem; width: 11.25rem; height: 16.5rem; padding: 2rem 0.7rem 1rem; border-width: 0.45rem; }
+	.phone .time { font-size: 1.4rem; }
+	.phone .text { padding: 0.5rem 0.7rem; font-size: var(--t-small); }
+	.prize { width: auto; flex: 1; min-width: 0; }
+	.bars { gap: 0.5rem; }
+	.bars svg { width: min(3.4rem, 44%); }
+}
+
+@media (max-width: 359px) {
+	.phone { width: 9.5rem; height: 14rem; padding: 1.2rem 0.4rem 0.6rem; }
+	.phone .time { font-size: 1.2rem; }
+	.phone .text { padding: 0.4rem 0.5rem; }
+	.verdict b { font-size: 1rem; }
+	.prize .verdict { font-size: 0.8125rem; }
+}

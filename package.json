@@ -6,7 +6,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "reading-times": "node scripts/reading-times.mjs"
+    "check-ask-me": "node scripts/check-ask-me.mjs"
   },
   "dependencies": {
     "@tailwindcss/forms": "^0.5.11",

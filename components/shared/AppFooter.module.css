@@ -1,0 +1,27 @@
+/* The end of every page (AppFooter.jsx). On a phone it also covers the room kept for the bar. */
+.footer {
+	--side: 9.17vw; --bar: 0px;
+	position: relative; margin-bottom: calc(var(--bar) * -1); padding: 84px var(--side) calc(48px + var(--bar)); overflow: hidden;
+	background: #faf9f5; color: #161412; font-family: var(--np-body); font-weight: 400;
+}
+.line { display: flex; align-items: center; margin: 0 0 44px calc(var(--side) * -1); }
+.line svg { flex: 1; min-width: 0; height: 14px; overflow: visible; }
+.line path { fill: none; stroke: #233fba; stroke-width: 3; vector-effect: non-scaling-stroke; }
+.line img { width: min(25vw, 360px); max-width: none; height: auto; margin-left: -3px; filter: drop-shadow(0 7px 5px rgba(60, 45, 25, 0.3)); }
+.row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; }
+.footer .words { margin: 0; color: inherit; font-family: var(--np-headline); font-size: clamp(2.1rem, 4.3vw, 4.2rem); letter-spacing: -0.03em; line-height: 1.05; text-wrap: balance; }
+.footer .links { margin: 0; }
+
+@media (max-width: 1079px) { .footer { --bar: var(--np-tabbar-h, 0px); } }
+@media (max-width: 760px) {
+	.footer { --side: 5.13vw; padding-top: 52px; padding-bottom: calc(28px + var(--bar)); }
+	.line { margin-bottom: 30px; }
+	.line img { width: 40vw; margin-left: -2px; }
+	.row { display: block; }
+	.footer .links { gap: 8px; max-width: 30rem; margin-top: 20px; }
+	.footer .links a:first-child { flex: 1 0 auto; min-height: 50px; padding: 0 8px; }
+}
+:global(html[data-edition='bw']) .line path { stroke: #161412; }
+:global(html[data-edition='bw']) .line img { filter: grayscale(1) drop-shadow(0 7px 5px rgba(0, 0, 0, 0.3)); }
+
+@media (max-width: 760px) and (max-aspect-ratio: 4/5) { .footer .words { font-size: var(--f-big); } }

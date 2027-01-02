@@ -1,0 +1,20 @@
+/* The masthead is the title on the cover: it lies over the night window, in white. Once the story starts
+   the name is the small one at the top, and the pictures have the whole screen (lib/nameFlight.js). */
+.np-masthead { position: relative; }
+html:has([data-tone]) .np-masthead { z-index: 30; border-color: transparent; background: none !important; pointer-events: none; }
+html:has([data-tone]) .np-masthead a { pointer-events: auto; }
+html:has([data-tone]) .np-masthead::before,
+html:has([data-tone]) .np-masthead::after { visibility: hidden; }
+html:has([data-tone='night']) [data-site-nav][data-stuck='false'] { --pen: #f4f1e8; color: #f4f1e8; }
+@media screen {
+	html:has([data-tone]) .np-masthead .np-plate { transition: filter 0.25s; }
+	html:has([data-tone='night']) .np-masthead .np-plate { filter: invert(1) sepia(0.12); }
+}
+html:is([data-story], [data-flying]) .np-masthead .np-nameplate { visibility: hidden; }
+.np-flier { position: fixed; z-index: 60; transform-origin: 0 0; pointer-events: none; will-change: translate, scale; filter: invert(1) sepia(0.12); }
+.np-flier img { position: absolute; top: 0; left: 0; max-width: none; height: auto; }
+@media print { .np-flier { display: none; } }
+/* On a low laptop screen the name gives the picture some room. */
+@media (min-width: 1080px) { html:has([data-tone]) .np-masthead .np-nameplate { margin-bottom: 1rem; } html:has([data-tone]) .np-nameplate .np-plate { width: min(100%, 130svh); } }
+/* Nothing between the window and the page may hold it below the masthead. */
+.np-hero-page:has([data-night]) { position: static; overflow: visible; }

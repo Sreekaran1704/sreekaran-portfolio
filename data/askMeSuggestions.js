@@ -2,7 +2,7 @@
 //
 // Four categories, one shown per category. Which specific question appears is
 // picked on the client after mount, so repeat visitors don't always see the
-// same four — and so server and client markup never disagree on first paint.
+// same four, and so server and client markup never disagree on first paint.
 
 export const suggestionCategories = [
 	{
@@ -22,32 +22,32 @@ export const suggestionCategories = [
 		questions: [
 			'Walk me through your work experience.',
 			'What did you do at Sree Nirman?',
-			'What was your impact at Avanthi High School?',
-			'Have you worked with stakeholders directly?',
+			'What did you change at Avanthi?',
+			'Have you worked with leaders?',
 		],
 	},
 	{
 		id: 'projects',
 		label: 'Projects',
 		questions: [
-			'Did assigned seating slow Southwest down?',
+			'Did assigned seats slow Southwest down?',
 			'Tell me about the FanHouse case study.',
-			'What is Lettersplus, and how do its letters travel phone to phone?',
+			'What is Lettersplus?',
 			'Why did you redesign the Nothing X app?',
-			'What is Connect Head and why did you build it?',
-			'What is DialHack and how did you build it?',
+			'Why did you build Connect Head?',
+			'What is DialHack?',
 			'What is Market Pulse?',
-			'How did the QLoRA fine-tuning project go?',
-			'What did you build for hospital readmission prediction?',
+			'How did the story AI turn out?',
+			'Who might be back in hospital?',
 		],
 	},
 	{
 		id: 'skills',
 		label: 'Skills',
 		questions: [
-			'What does your technical stack look like?',
+			'Which tools do you use most?',
 			'How strong is your SQL?',
-			'What experience do you have with LLMs?',
+			'What have you done with LLMs?',
 			'Have you deployed models to production?',
 		],
 	},
@@ -56,16 +56,35 @@ export const suggestionCategories = [
 // Follow-ups offered after an answer. The first matching topic wins; `general`
 // is the fallback when nothing matches.
 const followUpTopics = [
+	// The jobs come ahead of the project topics on purpose: an answer about a job
+	// routinely mentions a tool or metric a project also uses, and the employer's
+	// name is the stronger signal of what the visitor is actually asking about.
+	// Every question here must have its answer in askMeContext.js.
 	{
-		// Ahead of the project topics on purpose: an answer about a job routinely
-		// mentions a tool or metric a project also uses, and the employer names
-		// here are the stronger signal of what the visitor is actually asking about.
-		id: 'experience',
-		match: /sree nirman|avanthi|internship|intern\b|lab assistant|assistantship|stakeholder|construction|high school|work history|employer/i,
+		id: 'sreeNirman',
+		match: /sree nirman|construction|\bbid/i,
 		questions: [
-			'What was the hardest part of that role?',
-			'What did you build at the other company?',
-			'How much of that work was SQL?',
+			'How did you price bids from so few records?',
+			'How did you help the Sree Nirman team grow?',
+			'Why did you rule out comparing with past prices?',
+		],
+	},
+	{
+		id: 'avanthi',
+		match: /avanthi|high school|scholarship|admission/i,
+		questions: [
+			'How did you test the admission message?',
+			'How did the scholarship model work?',
+			'What were the limits of the admission test?',
+		],
+	},
+	{
+		id: 'experience',
+		match: /internship|intern\b|lab assistant|assistantship|stakeholder|work history|employer/i,
+		questions: [
+			'What did you do at Sree Nirman?',
+			'What was your impact at Avanthi High School?',
+			'What did you do as a lab assistant?',
 		],
 	},
 	{
@@ -83,7 +102,7 @@ const followUpTopics = [
 		questions: [
 			'Which screens did you change the most?',
 			'Why did you keep Reset out of reach?',
-			'How would you test the redesign?',
+			'How would you test the Nothing X redesign?',
 		],
 	},
 	{
@@ -131,24 +150,24 @@ const followUpTopics = [
 		match: /skill|stack|tool|python|sql|aws|docker|deploy|mlops|cloud|kubernetes|dbt|bigquery/i,
 		questions: [
 			'Which of those have you shipped to production?',
-			'What are you still learning?',
 			'How comfortable are you with cloud infrastructure?',
+			'Where have you used dbt and BigQuery?',
 		],
 	},
 	{
 		id: 'hiring',
 		match: /hire|hiring|role|job|available|open to|contact|reach|email|relocat|visa|graduate/i,
 		questions: [
-			'What kind of team are you looking to join?',
+			'Where are you open to working?',
 			'What is the best way to reach you?',
-			'When do you graduate?',
+			'When did you finish your degree?',
 		],
 	},
 	{
 		id: 'general',
 		match: /.*/,
 		questions: [
-			'What project are you most proud of?',
+			'Which project changed how you think?',
 			'Walk me through your work experience.',
 			'What does your technical stack look like?',
 		],
@@ -156,11 +175,12 @@ const followUpTopics = [
 ];
 
 export function getFollowUps(question = '', answer = '') {
-	const haystack = `${question} ${answer}`;
+	// The model writes some hyphens and spaces as special characters.
+	const haystack = `${question} ${answer}`.replace(/[\u2010\u2011]/g, '-').replace(/[\u00a0\u202f]/g, ' ');
 	const topic =
 		followUpTopics.find((t) => t.id !== 'general' && t.match.test(haystack)) ||
 		followUpTopics[followUpTopics.length - 1];
-	return topic.questions;
+	return topic.questions.filter((next) => next !== question);
 }
 
 export function pickSuggestions() {

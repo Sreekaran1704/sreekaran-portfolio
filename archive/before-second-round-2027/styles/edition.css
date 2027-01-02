@@ -1,0 +1,208 @@
+/* ==========================================================================
+   The edition switch: a small window in the masthead's left ear.
+   In colour, a truck waits at the edge of a sunny view; press, and it drives
+   across, pulling the grey behind it. In black & white a cloud sits over the
+   sun; press, and it rains the colour back. The page then does the same, at
+   full size (SmogTruck, RainShower). Pointing at it starts a little of either.
+   ========================================================================== */
+
+.ed-switch {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.7rem;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--np-ink);
+	text-align: left;
+	cursor: pointer;
+}
+
+.ed-window {
+	position: relative;
+	flex: none;
+	width: 7.25rem;
+	height: 3rem;
+	overflow: hidden;
+	border: 2px solid var(--np-ink);
+	outline: 1px solid var(--np-ink);
+	outline-offset: 2px;
+}
+
+.ed-switch:focus-visible { outline: 2px solid var(--c-action); outline-offset: 6px; }
+
+.ed-window svg,
+.ed-smog,
+.ed-rinse { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+
+.ed-rinse svg { filter: grayscale(1) contrast(1.15) brightness(1.08); }
+
+.ed-words { display: grid; gap: 0.1rem; white-space: nowrap; }
+.ed-words span { display: none; }
+.ed-words strong {
+	display: block;
+	font-family: var(--np-headline);
+	font-size: 1.125rem;
+	font-weight: 900;
+	line-height: 1.15;
+}
+.ed-words small {
+	display: block;
+	font-family: var(--np-label);
+	font-size: var(--t-label);
+	font-weight: 600;
+	line-height: 1.35;
+	color: var(--c-action);
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+}
+
+/* ---------- In colour ---------- */
+
+html:not([data-edition='bw']) .ed-words .ed-when-colour,
+html[data-edition='bw'] .ed-words .ed-when-bw { display: block; }
+
+.ed-smog { clip-path: inset(0 100% 0 0); transition: clip-path 0.45s ease; }
+.ed-rinse { clip-path: inset(0 0 0 0); }
+.ed-truck { transform: translateX(-9px); transition: transform 0.45s ease; }
+.ed-cloud { transform: translateY(-32px); transition: transform 0.6s ease; }
+.ed-rain { opacity: 0; }
+.ed-puff { opacity: 0; transform-box: fill-box; transform-origin: center; }
+
+/* ---------- In black & white ---------- */
+
+html[data-edition='bw'] .ed-smog { clip-path: inset(0 0 0 0); }
+html[data-edition='bw'] .ed-rinse { transition: clip-path 0.45s ease; }
+html[data-edition='bw'] .ed-truck { opacity: 0; transform: translateX(-40px); transition: none; }
+html[data-edition='bw'] .ed-cloud { transform: none; }
+
+/* ---------- Pointing at it: a little of what a press does ---------- */
+
+@media (hover: hover) {
+	html:not([data-edition='bw']) .ed-switch:not([data-show]):hover .ed-truck { transform: translateX(14px); }
+	html:not([data-edition='bw']) .ed-switch:not([data-show]):hover .ed-smog { clip-path: inset(0 85% 0 0); }
+	html:not([data-edition='bw']) .ed-switch:not([data-show]):hover .ed-puff { animation: ed-puff 0.9s ease-out infinite; }
+	html[data-edition='bw'] .ed-switch:not([data-show]):hover .ed-rinse { clip-path: inset(42% 0 0 0); }
+	html[data-edition='bw'] .ed-switch:not([data-show]):hover .ed-rain { opacity: 1; animation: ed-rain 0.5s linear infinite; }
+}
+
+/* ---------- Pressed ---------- */
+
+html .ed-switch[data-show='smog'] .ed-truck { transform: translateX(128px); transition: transform 1.6s cubic-bezier(0.45, 0, 0.6, 1); }
+html .ed-switch[data-show='smog'] .ed-smog { clip-path: inset(0 0 0 0); transition: clip-path 1.6s cubic-bezier(0.45, 0, 0.6, 1); }
+html .ed-switch[data-show='smog'] .ed-puff { animation: ed-puff 0.6s ease-out infinite; }
+html .ed-switch[data-show='rain'] .ed-rinse { clip-path: inset(100% 0 0 0); transition: clip-path 1.1s ease-in; }
+html[data-edition='bw'] .ed-switch[data-show='rain'] .ed-rain { opacity: 1; animation: ed-rain 0.35s linear infinite; }
+
+.ed-puff:nth-child(2) { animation-delay: 0.2s !important; }
+
+@keyframes ed-puff {
+	0% { opacity: 0; transform: translate(5px, 4px) scale(0.3); }
+	30% { opacity: 1; }
+	100% { opacity: 0; transform: translate(-7px, -7px) scale(1.4); }
+}
+
+@keyframes ed-rain {
+	from { transform: translate(2px, -6px); }
+	to { transform: translate(-1px, 4px); }
+}
+
+/* ---------- Smaller screens ---------- */
+
+@media screen and (max-width: 719px) {
+	/* Beside the date, just the window; its words stay for screen readers. */
+	.ed-switch { position: relative; }
+	.ed-switch::after { content: ''; position: absolute; inset: -0.5rem -0.25rem; }
+	.ed-window { width: 3.75rem; height: 1.85rem; border-width: 1.5px; outline: 0; }
+	.ed-words { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ed-switch * { transition: none !important; animation: none !important; }
+}
+
+@media screen and (min-width: 720px) {
+	/* Equal sides keep the date over the middle of the nameplate. */
+	.ed-window { height: 2.75rem; width: 6.6rem; }
+	.np-masthead { padding-top: 0.9rem; }
+	.np-nameplate { margin-top: 0.85rem; }
+}
+
+/* Case studies print on the same grained sheet as the rest of the paper. */
+html:not([data-edition='bw']) .reader { background: transparent !important; }
+
+/* The cloth behind the nameplate: a faint Pochampally ikat, woven by design/ikat.js. It is the
+   masthead's own background, so it moves nothing. It fades out before the small print above, and
+   a veil of paper lies over the middle, so it is clearest at the sides and quiet behind the name. */
+.np-masthead {
+	--veil: color-mix(in srgb, var(--np-paper) 50%, transparent);
+	--cloth: url('/kalamkari/ikat.webp');
+	background: linear-gradient(90deg, transparent, var(--veil) 16%, var(--veil) 84%, transparent), var(--cloth) center bottom / 560px 220px repeat-x;
+}
+html[data-edition='bw'] .np-masthead { --veil: rgba(255, 255, 255, 0.5); --cloth: url('/kalamkari/ikat-bw.webp'); }
+/* On a phone the date sits under the name, so the cloth is hung higher and ends at the rule. */
+@media (max-width: 719px) { .np-masthead { background-position: 0 0, center -28px; background-size: auto, 224px 88px; } }
+
+/* Keep the drawn rule on the resume. */
+
+/* Portfolio front page. Keep the original illustrated switch on the resume. */
+@media screen {
+	[data-plate='portfolio'] { --index-ink: #233fba; }
+	html[data-edition='bw'] [data-plate='portfolio'] { --index-ink: var(--np-ink); }
+	.np-masthead[data-plate='portfolio'] { background: none; padding-top: 0.35rem; }
+	[data-plate='portfolio'] .ed-switch { min-height: 44px; gap: 0.65rem; }
+	[data-plate='portfolio'] .ed-window { width: 4rem; height: 1.75rem; border: 0; outline: none; }
+	[data-plate='portfolio'] .ed-words strong { display: none; }
+	[data-plate='portfolio'] .ed-words small { color: inherit; font-size: 0.875rem; font-weight: 450; text-decoration: none; }
+	[data-plate='portfolio'] .ed-switch:hover { color: var(--index-ink); }
+	[data-plate='portfolio'] .np-nameplate { margin: clamp(0.6rem, 1vw, 1rem) 0 clamp(1.25rem, 2vw, 2rem); }
+	[data-plate='portfolio'] .np-nameplate .np-plate { max-width: none; }
+}
+
+@media screen and (min-width: 720px) {
+	[data-plate='portfolio'] ul { justify-content: space-between; gap: 0.8rem; }
+}
+
+@media screen and (max-width: 719px) {
+	.np-masthead[data-plate='portfolio'] { padding-top: 0; }
+	[data-plate='portfolio'] .np-nameplate { margin: 0.35rem 0 1rem; }
+	[data-plate='portfolio'] .ed-switch { min-width: 44px; justify-content: flex-end; }
+	[data-plate='portfolio'] .ed-switch::after { display: none; }
+	[data-plate='portfolio'] .ed-window { width: 3.5rem; height: 1.6rem; }
+}
+
+/* ---------- Buttons drawn by the pen ----------
+   Every button that asks for a press has the hook's drawn edge, over dye laid by hand. styles/states.css says what each
+   color means; here is how a state is drawn:
+     default   one stroke of the pen
+     hover     the pen leans on the foot, the dye brightens, and the button lifts
+     pressed   one stroke again over deeper dye, and it sinks
+     disabled  no pen at all: the dashed box from states.css
+   The tight tool rows inside the demos stay plain: at that size it is fuss. */
+html body :is(.np-btn, .np-cta, .np-show-all, .np-ask .askme-send, .reader .notice-link-btn, .reader .pc-walk-actions button):not(:disabled, [aria-disabled='true']) { --line: var(--press); --dye: transparent; --stroke: url('/kalamkari/button-line.webp'); position: relative; isolation: isolate; border-color: transparent !important; background: none !important; box-shadow: none !important; }
+html body :is(.np-btn, .np-cta, .np-show-all, .np-ask .askme-send, .reader .notice-link-btn, .reader .pc-walk-actions button):not(:disabled, [aria-disabled='true'])::before, html body :is(.np-btn, .np-cta, .np-show-all, .np-ask .askme-send, .reader .notice-link-btn, .reader .pc-walk-actions button):not(:disabled, [aria-disabled='true'])::after { content: ''; position: absolute; inset: -1.5px; pointer-events: none; }
+html body :is(.np-btn, .np-cta, .np-show-all, .np-ask .askme-send, .reader .notice-link-btn, .reader .pc-walk-actions button):not(:disabled, [aria-disabled='true'])::before { z-index: -1; background: var(--dye); -webkit-mask: url('/kalamkari/button-dye.webp') 0 0 / 100% 100%; mask: url('/kalamkari/button-dye.webp') 0 0 / 100% 100%; transition: background-color 0.12s ease; }
+html body :is(.np-btn, .np-cta, .np-show-all, .np-ask .askme-send, .reader .notice-link-btn, .reader .pc-walk-actions button):not(:disabled, [aria-disabled='true'])::after { background: var(--line); -webkit-mask: var(--stroke) 0 0 / 100% 100% no-repeat; mask: var(--stroke) 0 0 / 100% 100% no-repeat; }
+html body :is(.np-btn:not(.is-reach, .is-get), .np-cta-primary, .np-ask .askme-send, .reader .notice-link-btn:not(.notice-link-outline), .reader .pc-walk-actions .pc-walk-primary):not(:disabled, [aria-disabled='true']) { --line: #161412; --dye: var(--lead); }
+@media (hover: hover) {
+	html body :is(.np-btn, .np-cta, .np-show-all, .np-ask .askme-send, .reader .notice-link-btn, .reader .pc-walk-actions button):not(:disabled, [aria-disabled='true']):hover { --dye: var(--press-wash); }
+	html body :is(.np-btn:not(.is-reach, .is-get), .np-cta-primary, .np-ask .askme-send, .reader .notice-link-btn:not(.notice-link-outline), .reader .pc-walk-actions .pc-walk-primary):not(:disabled, [aria-disabled='true']):hover { --dye: var(--lead-hover); }
+	html body :is(.np-btn, .np-cta, .np-show-all, .np-ask .askme-send, .reader .notice-link-btn, .reader .pc-walk-actions button):not(:disabled, [aria-disabled='true']):hover:not(:active)::after { -webkit-mask: var(--stroke) 0 0 / 100% 100% no-repeat, var(--stroke) 0 0 / 100% calc(100% - 1.5px) no-repeat; mask: var(--stroke) 0 0 / 100% 100% no-repeat, var(--stroke) 0 0 / 100% calc(100% - 1.5px) no-repeat; }
+}
+html body :is(.np-btn, .np-cta, .np-show-all, .np-ask .askme-send, .reader .notice-link-btn, .reader .pc-walk-actions button):not(:disabled, [aria-disabled='true']):active { --line: var(--press-deep); --dye: var(--press-wash-deep); }
+html body :is(.np-btn:not(.is-reach, .is-get), .np-cta-primary, .np-ask .askme-send, .reader .notice-link-btn:not(.notice-link-outline), .reader .pc-walk-actions .pc-walk-primary):not(:disabled, [aria-disabled='true']):active { --line: #161412; --dye: var(--lead-deep); }
+/* Full-width ones on phones have their own drawing, so the side strokes keep their weight. */
+@media (max-width: 719px) { html body :is(.np-btn, .np-cta, .np-show-all, .np-ask .askme-send, .reader .notice-link-btn, .reader .pc-walk-actions button):not(:disabled, [aria-disabled='true']):is(.np-show-all, .is-wide) { --stroke: url('/kalamkari/button-line-wide.webp'); } html body :is(.np-btn, .np-cta, .np-show-all, .np-ask .askme-send, .reader .notice-link-btn, .reader .pc-walk-actions button):not(:disabled, [aria-disabled='true']):is(.np-show-all, .is-wide)::before { inset-inline: -4px; } }
+html[data-edition='bw'] body :is(.np-btn, .np-cta, .np-show-all, .np-ask .askme-send, .reader .notice-link-btn, .reader .pc-walk-actions button):not(:disabled, [aria-disabled='true']) { --line: #0d0d0d; }
+html[data-edition='bw'] body :is(.np-btn:not(.is-reach, .is-get), .np-cta-primary, .np-ask .askme-send, .reader .notice-link-btn:not(.notice-link-outline), .reader .pc-walk-actions .pc-walk-primary):not(:disabled, [aria-disabled='true']) { --dye: #0d0d0d; }
+@media (hover: hover) { html[data-edition='bw'] body :is(.np-btn:not(.is-reach, .is-get), .np-cta-primary, .np-ask .askme-send, .reader .notice-link-btn:not(.notice-link-outline), .reader .pc-walk-actions .pc-walk-primary):not(:disabled, [aria-disabled='true']):hover { --dye: var(--lead-hover); } }
+html[data-edition='bw'] body :is(.np-btn:not(.is-reach, .is-get), .np-cta-primary, .np-ask .askme-send, .reader .notice-link-btn:not(.notice-link-outline), .reader .pc-walk-actions .pc-walk-primary):not(:disabled, [aria-disabled='true']):active { --dye: #fff; }
+html[data-edition='bw'] body :is(.np-btn:not(.is-reach, .is-get), .np-cta-primary, .np-ask .askme-send, .reader .notice-link-btn:not(.notice-link-outline), .reader .pc-walk-actions .pc-walk-primary):not(:disabled, [aria-disabled='true'])::before { inset: 0; -webkit-mask: none; mask: none; } /* solid: white words need an even black */
+
+/* The Late Edition box: its line runs on out of each corner as the vine (labelFrame() in the same script). */
+
+/* ---------- The project filters ----------
+   A small row at the right, across from "Showing 14 of 14". The chosen word is ink, lying on a woven ikat label in the
+   shape Sreekaran sketched: a point at each end, sagging shoulders (label() in design/ikat.js). */
+/* The working board in the case studies: the same words, with a plain line under the chosen one. */

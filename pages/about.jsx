@@ -1,4 +1,4 @@
-import AboutMeBio from '../components/about/AboutMeBio';
+import About from '../components/about/About';
 import PagesMetaHead from '../components/PagesMetaHead';
 
 function about() {
@@ -7,7 +7,7 @@ function about() {
 			<PagesMetaHead title="About Me" />
 
 			<div>
-				<AboutMeBio />
+				<About />
 			</div>
 		</div>
 	);

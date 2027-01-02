@@ -1,0 +1,130 @@
+/* ==========================================================================
+   The phone's menu: a tab bar at the thumb, like an app's.
+   Five equal tabs, a drawn icon over each word, and one ink marker that slides
+   to where you are. More lifts the bar
+   to show a second row of the same tabs; pull it down, or tap away, to close.
+   Ink, not a button color, because being somewhere is a state.
+   ========================================================================== */
+
+.np-more-grip { display: none; }
+
+@media screen and (max-width: 719px) {
+	.np-sections.np-sections {
+		border-top: 1px solid var(--np-hairline);
+		box-shadow: 0 -6px 18px -10px rgba(22, 20, 18, 0.35);
+	}
+
+	.np-sections.np-sections ul { position: relative; display: flex; align-items: stretch; justify-content: stretch; gap: 0; padding: 0; }
+	.np-sections.np-sections li:not(.np-tab-extra) { flex: 1 1 0; min-width: 0; border: 0; }
+
+	/* The marker: one shape for the whole bar, so it can slide between tabs. */
+	.np-sections.np-sections ul::before {
+		content: '';
+		position: absolute;
+		top: 0.4rem;
+		left: 0;
+		width: 20%;
+		height: 2rem;
+		background: var(--np-ink);
+		clip-path: inset(0 calc(50% - 1.75rem) round 1rem);
+		transform: translateX(calc(var(--tab, 0) * 100%));
+		transition: transform 0.32s cubic-bezier(0.3, 1.25, 0.5, 1);
+	}
+	.np-sections.np-sections ul[data-marked='false']::before { opacity: 0; }
+
+	.np-sections.np-sections :is(li a, .np-tab-more-btn, .np-more-item) {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: flex-start;
+		gap: 0.2rem;
+		width: 100%;
+		min-height: var(--np-tabbar-h);
+		margin: 0;
+		padding: 0.4rem 0 0;
+		border: 0;
+		background: none;
+		font-family: var(--np-label);
+		font-size: 0.8125rem;
+		font-weight: 600;
+		letter-spacing: 0.01em;
+		line-height: 1.2;
+		white-space: nowrap;
+		color: var(--np-ink-soft);
+		-webkit-tap-highlight-color: transparent;
+		touch-action: manipulation;
+	}
+	.np-sections.np-sections li :is(a, .np-tab-more-btn)::after { display: none; }
+	.np-sections.np-sections li :is(a.is-active, .np-tab-more-btn.is-active, .np-tab-more-btn.is-open) { color: var(--np-ink); }
+
+	.np-sections .np-tab-icon {
+		display: grid;
+		place-items: center;
+		width: 3.5rem;
+		height: 2rem;
+		background: none !important;
+		color: var(--np-ink);
+		transition: color 0.2s ease, transform 0.12s ease;
+	}
+	.np-sections .np-tab-icon svg { width: 1.5rem; height: 1.5rem; }
+	.np-sections:where([data-plate='resume']) ul :is(a.is-active, .np-tab-more-btn.is-active, .np-tab-more-btn.is-open) .np-tab-icon { color: var(--np-paper); }
+	html[data-edition='bw'] .np-sections:where([data-plate='resume']) ul :is(a.is-active, .np-tab-more-btn.is-active, .np-tab-more-btn.is-open) .np-tab-icon { color: #fff; }
+	/* While More is open the marker has moved to it, so the tab it left goes back to ink. */
+	.np-sections.np-sections:has(.np-more-panel) li a.is-active.is-active { color: var(--np-ink-soft); }
+	.np-sections.np-sections:has(.np-more-panel) ul a.is-active .np-tab-icon { color: var(--np-ink); }
+	.np-sections ul :is(a, .np-tab-more-btn):active .np-tab-icon { transform: scale(0.86); }
+
+	/* ---------- More: a second row of tabs, rising from the bar ---------- */
+
+	.np-sections:has(.np-more-panel) { z-index: 60; }
+	body:has(.np-more-panel) .scrollToTop { display: none !important; }
+
+	.np-more-scrim {
+		display: block;
+		position: fixed;
+		inset: 0 0 var(--np-tabbar-h);
+		background: rgba(22, 20, 18, 0.45);
+		touch-action: none;
+		animation: np-scrim-in 0.2s ease-out;
+	}
+
+	.np-more-panel {
+		display: flex;
+		position: fixed;
+		right: 0;
+		bottom: var(--np-tabbar-h);
+		left: 0;
+		padding: 1rem 0 0;
+		background-color: var(--np-paper);
+		border: 0;
+		border-radius: 1.25rem 1.25rem 0 0;
+		touch-action: none;
+		transition: transform 0.12s ease-out;
+		animation: np-sheet-up 0.28s cubic-bezier(0.2, 0.9, 0.3, 1);
+	}
+	html:not([data-edition='bw']) .np-more-panel { background-image: var(--np-pulp), var(--np-ground); }
+	html[data-edition='bw'] .np-more-panel { border-top: 2px solid #0d0d0d; }
+
+	.np-more-grip { display: block; position: absolute; top: 0.45rem; left: calc(50% - 1.1rem); width: 2.2rem; height: 4px; background: var(--np-muted); clip-path: inset(0 round 2px); }
+
+	.np-sections.np-sections .np-more-item { flex: 1 1 0; width: auto; min-width: 0; text-decoration: none; }
+	.np-sections.np-sections .np-more-item.is-active { color: var(--np-ink); }
+	.np-sections.np-sections .np-more-item.is-active .np-tab-icon { background: var(--np-ink) !important; clip-path: inset(0 round 1rem); color: var(--np-paper); }
+	html[data-edition='bw'] .np-sections.np-sections .np-more-item.is-active .np-tab-icon { color: #fff; }
+	.np-more-item:active .np-tab-icon { transform: scale(0.86); }
+
+	@keyframes np-sheet-up { from { transform: translateY(100%); } }
+	@keyframes np-scrim-in { from { opacity: 0; } }
+
+	@media (prefers-reduced-motion: reduce) {
+		.np-more-panel, .np-more-scrim { animation: none; }
+		.np-sections.np-sections ul::before, .np-sections .np-tab-icon { transition: none; }
+	}
+}
+
+/* The narrowest phones. */
+@media screen and (max-width: 374px) {
+	.np-sections.np-sections ul { margin-inline: 5px; width: auto; }
+	.np-sections.np-sections :is(li a, .np-tab-more-btn, .np-more-item) { font-size: 0.75rem; letter-spacing: -0.025em; }
+}

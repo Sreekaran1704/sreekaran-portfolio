@@ -1,0 +1,28 @@
+/* The phone's navigation (PhoneBar.jsx): a white slip at the thumb. Colors come from SiteNav. */
+.dock { --pen: #233fba; position: fixed; z-index: 1; right: 0; bottom: 0; left: 0; color: #161412; }
+.dim { position: fixed; inset: 0; background: rgba(8, 10, 16, 0.42); pointer-events: auto; touch-action: none; animation: fade 0.2s; }
+.bar, .sheet { position: absolute; left: 50%; width: min(100% - 24px, 520px); margin: 0; translate: -50% 0; list-style: none; pointer-events: auto; border-radius: 0; background: var(--slip); box-shadow: 0 0 0 1px rgba(22, 20, 18, 0.1), 0 8px 28px rgba(22, 20, 18, 0.16); }
+:global(html[data-edition='bw']) .dock { --pen: #0d0d0d; }
+:global(html[data-edition='bw']) :is(.bar, .sheet) { outline: 1.5px solid #0d0d0d; }
+
+.dock .bar { --pen-side: 11px; bottom: calc(12px + env(safe-area-inset-bottom)); display: flex; height: 60px; padding: 0 22px; gap: 0; justify-content: space-between; }
+.bar :is(a, button) { position: relative; display: flex; height: 60px; margin: 0 -8px; padding: 0 8px; align-items: center; border: 0; background: none; color: inherit; cursor: pointer; font: 450 min(0.9375rem, 4.2vw)/1.3 var(--np-body); text-decoration: none; }
+.arrow { display: inline-block; margin-left: 5px; vertical-align: 2px; width: 10px; height: 7px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; transition: rotate 0.2s; }
+.dock[data-more] .arrow { rotate: 180deg; }
+
+.dock .sheet { bottom: calc(80px + env(safe-area-inset-bottom)); display: grid; gap: 0; padding: 14px 26px; animation: rise 0.25s cubic-bezier(0.2, 0.8, 0.3, 1); }
+.dock .sheet[hidden] { display: none; }
+.sheet a { --pen-weight: 400; display: flex; min-height: 55px; align-items: center; color: inherit; font: 400 min(2.125rem, 9vw)/1.15 var(--np-headline); letter-spacing: -0.025em; text-decoration: none; }
+.dock :is(a, button):active { opacity: 0.55; }
+@keyframes rise { from { opacity: 0; translate: -50% 14px; } }
+@keyframes fade { from { opacity: 0; } }
+
+@media (max-width: 374px) { .dock .bar { --pen-side: 7px; padding: 0 16px; } .bar :is(a, button) { margin: 0 -4px; padding: 0 4px; } }
+@media (max-width: 340px) { .dock .bar { --pen-side: 5px; padding: 0 12px; } .bar :is(a, button) { font-size: min(0.8125rem, 4.1vw); } }
+/* A phone on its side: the rest sit in two columns. */
+@media (max-height: 430px) { .dock :is(.bar, .sheet) { right: 12px; left: auto; width: min(100% - 24px, 430px); translate: none; animation: fade 0.2s; } .dock .bar { animation: none; } .dock .bar, .bar :is(a, button) { height: 44px; } .dock .bar { bottom: calc(5px + env(safe-area-inset-bottom)); } .dock .sheet { bottom: calc(56px + env(safe-area-inset-bottom)); max-height: calc(100svh - 64px); overflow-y: auto; grid-template-columns: 1fr 1fr; } .sheet a { min-height: 50px; font-size: 1.625rem; } }
+@media (min-width: 1080px) { .dock { display: none; } }
+@media (prefers-reduced-motion: reduce) { .dock .sheet, .dim { animation: none; } .arrow { transition: none; } }
+/* The bar steps aside while someone is typing, so it never sits on the keyboard. */
+:global(body:has(input:focus, textarea:focus)) .dock { visibility: hidden; }
+@media print { .dock { display: none; } }

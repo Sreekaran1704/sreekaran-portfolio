@@ -1,9 +1,12 @@
 import { useState } from 'react';
-import { FiMail } from 'react-icons/fi';
 import CopyButton from './CopyButton';
+import b from '../shared/Buttons.module.css';
 import s from './Contact.module.css';
 
 const ROLES = ['a data analyst', 'a business analyst', 'a data scientist', 'an analytics engineer', 'an applied AI engineer', 'a designer', 'someone else'];
+
+// eslint-disable-next-line @next/next/no-img-element -- drawn at size by design/last-draft/install.js
+export const Paper = ({ name, className }) => <img src={`/contact/${name}.webp`} alt="" loading="lazy" decoding="async" className={className} />;
 
 // The letter as plain text. A blank left empty drops its sentence.
 function compose({ name, team, role, question }) {
@@ -22,31 +25,27 @@ function LetterToMe({ email }) {
 
 	return (
 		<div className={s.letter}>
-			{/* eslint-disable-next-line @next/next/no-img-element -- drawn at size by design/kalamkari-type.js */}
-			<img src="/kalamkari/letter-stamp.webp" width={276} height={324} alt="" className={s.stamp} loading="lazy" />
-			<p className={s.dear}>Dear Sreekaran,</p>
+			<Paper name="sheet" className={s.sheet} />
+			<p>Dear Sreekaran,</p>
 			<p>
-				My name is <input {...fill('name')} aria-label="Your name" placeholder="your name" autoComplete="name" maxLength={80} className={s.blank} />,
-				{' '}from <input {...fill('team')} aria-label="Your company or team" placeholder="your team" autoComplete="organization" maxLength={80} className={s.blank} />.
+				My name is <span><input {...fill('name')} aria-label="Your name" placeholder="your name" autoComplete="name" maxLength={80} className={s.blank} />,</span>{' '}
+				from <span><input {...fill('team')} aria-label="Your company or team" placeholder="your team" autoComplete="organization" maxLength={80} className={s.blank} />.</span>
 			</p>
 			<p>
 				We’re looking for{' '}
-				<select {...fill('role')} aria-label="The role" className={s.blank}>
+				<span><select {...fill('role')} aria-label="The role" className={s.blank}>
 					{ROLES.map((role) => <option key={role}>{role}</option>)}
-				</select>.
+				</select>.</span>
 			</p>
 			<label>
 				What we’re trying to figure out:
-				<textarea {...fill('question')} placeholder="the question nobody has answered yet" rows={2} maxLength={600} className={s.blank} />
-				<span className={s.vine} aria-hidden="true" />
+				<textarea {...fill('question')} placeholder="the question nobody has answered yet" rows={1} maxLength={600} className={s.blank} />
 			</label>
-			<p className={s.send}>
-				<a className="np-btn" href={`mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(letter)}`}>
-					<FiMail aria-hidden="true" /> Open it in my email
-				</a>
-				<CopyButton text={letter}>Copy the letter</CopyButton>
+			<p className={`${b.buttons} ${s.send}`}>
+				<a className={`${b.button} ${b.main}`} href={`mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(letter)}`}>Open it in my email</a>
+				<CopyButton text={letter} className={b.quiet}>Copy the letter</CopyButton>
 			</p>
-			<p className={s.note}>It opens in your own email app. Nothing is sent until you send it.</p>
+			<p className={s.note}>Nothing is sent until you send it.</p>
 		</div>
 	);
 }

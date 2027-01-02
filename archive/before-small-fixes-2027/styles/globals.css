@@ -1,0 +1,1797 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+	padding: 0;
+	margin: 0;
+	font-family: var(--np-label);
+	scroll-behavior: smooth;
+}
+
+body {
+	background:
+		linear-gradient(rgba(120, 88, 55, 0.035) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(120, 88, 55, 0.035) 1px, transparent 1px),
+		#f8f1e4;
+	background-size: 32px 32px;
+	color: #292524;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+/* Fonts */
+/* Full-width paper navbar */
+
+/* Logo font */
+
+/* Nav links font */
+
+/* Paper-style button for later sections */
+
+/* Scroll to top style */
+.scrollToTop {
+	@apply bg-indigo-600;
+	@apply text-white;
+	position: fixed;
+	width: 100%;
+	align-items: center;
+	height: 20px;
+	justify-content: center;
+	z-index: 999;
+	cursor: pointer;
+	animation: fadeIn 0.3s;
+	transition: opacity 0.4s;
+	opacity: 1;
+}
+
+.scrollToTop:hover {
+	opacity: 1;
+}
+
+@keyframes fadeIn {
+	0% {
+		opacity: 0;
+	}
+
+	100% {
+		opacity: 0.5;
+	}
+}
+
+/* ---------- Hero notebook section ---------- */
+
+/* Left side: ruled notebook paper matching navbar color */
+
+/* Right side: old white scrapbook paper */
+
+/* Simple Open to Work text, no circle, no underline */
+
+/* Rectangular doodle resume button */
+
+/* Pencil-style doodle social icons */
+
+/* ---------- Right side card deck with hover overlay ---------- */
+
+/* Main card */
+
+/* Centered fan layout with empty space around */
+
+/* Main visible content */
+
+/* Hover overlay */
+
+/* Full-card hover note */
+
+/* ---------- Shared doodle art ---------- */
+
+/* ML pipeline */
+
+/* UMKC doodle image */
+
+/* LoRA flow */
+
+/* ---------- Responsive ---------- */
+
+/* ---------- About Me scrapbook section ---------- */
+
+/* Heading */
+
+/* Layout */
+
+/* The story was capped at 75% of its grid cell, which left a quarter of the
+   cell empty to the right and pushed the text down past the photo and contact
+   card beside it. Running the full width of the cell shortens the block enough
+   to finish level with them. */
+
+/* ---------- Photo area ---------- */
+
+/* Scrapbook paper-cut photo */
+
+/* Decorative plasters on photo */
+
+/* ---------- Sticky note quote ---------- */
+
+/* ---------- Contact sticky note ---------- */
+
+/* Contact rows */
+
+/* ---------- Projects notice board section ---------- */
+
+.projects-page {
+	background: #fffaf0;
+	min-height: 100vh;
+}
+
+/* Left-aligned heading */
+
+/* Filter tabs above the notice board */
+
+/* Project notes sit straight on the page, the way the experience and article
+   cards do. The framed notice board they used to live inside was the only
+   heavy slab on the site, and it dulled every card it contained. */
+
+/* Six tracks so both card sizes nest cleanly: the two write-ups take three
+   each (one row, room for a preview), the briefs take two (three per row). */
+
+/* The same inner rule the experience cards carry, so both sections read as
+   pages out of one notebook. */
+
+/* What the work actually showed, ruled off on its own note line, every card
+   carries one, so the briefs no longer bottom out short next to a write-up. */
+
+/* A write-up's preview already draws that rule above it. */
+
+/* The same leaf bullet the experience points use. */
+
+/* Shared with the case-study pages and the hire-me modal. */
+.notice-link-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0.65rem 0.9rem;
+	background: var(--np-ink);
+	color: #fffaf0;
+	border: 1.5px solid var(--np-ink);
+	border-radius: 4px;
+	box-shadow: 2px 2px 0 rgba(22, 20, 18, 0.18);
+	font-family: var(--np-display);
+	font-style: normal;
+	font-weight: 700;
+	font-size: var(--t-body);
+	line-height: 1;
+	transition:
+		transform 0.22s ease,
+		box-shadow 0.22s ease,
+		background 0.22s ease;
+}
+
+.notice-link-btn:hover {
+	transform: translateY(-2px);
+	background: #474c34;
+	box-shadow: 3px 3px 0 rgba(22, 20, 18, 0.22);
+}
+
+.notice-link-outline {
+	background: rgba(255, 250, 240, 0.42);
+	color: var(--np-ink-soft);
+}
+
+.notice-link-outline:hover {
+	color: #fffaf0;
+}
+
+/* ---------- Hanging articles section ---------- */
+
+.articles-page {
+	background: #fffaf0;
+	min-height: 100vh;
+}
+
+/* Navigation buttons */
+
+/* Horizontal scroll area */
+
+/* visible scroll navigation bar */
+
+/* Long string continuing across the full scroll track */
+
+/* Wavy string across the full horizontal track */
+
+/* Climbing vine, a winding stem threaded through every leaf sprig, tangled
+   along the whole string from end to end */
+
+/* Each hanging article block */
+
+/* Clip sits directly on the string */
+
+/* Small connector from clip to paper */
+
+/* Paper card attached under the clip */
+
+/* Tilt variations */
+
+/* Responsive */
+
+/* ---------- Experience Film Reel Section ---------- */
+
+.experience-page {
+	background: #fffaf0;
+	min-height: 100vh;
+}
+
+/* ---------- Skills : sticky notes attached on wall ---------- */
+
+/* Heading */
+
+/* Wall board */
+
+/* Grid */
+
+/* Sticky notes */
+
+/* Pin */
+
+/* Responsive */
+
+/* ---------- Clean footer after scrapbook contact ---------- */
+
+/* ---------- Contact section using hero social icon style ---------- */
+
+/* Slightly larger than hero icons, same visual language */
+
+/* Remove old scrapbook contact styles if still present */
+
+/* Responsive */
+
+/* ---------- Contact: match navigation bar color theme ---------- */
+
+/* Same paper doodle buttons as hero, tuned to nav theme */
+
+/* ---------- Footer: match navigation bar theme ---------- */
+
+/* ---------- App-level paper background ---------- */
+
+.app-paper-bg {
+	background:
+		linear-gradient(rgba(120, 88, 55, 0.035) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(120, 88, 55, 0.035) 1px, transparent 1px),
+		#f8f1e4;
+	background-size: 32px 32px;
+	color: #292524;
+	min-height: 100vh;
+}
+
+/* ---------- Footer copyright (paper theme) ---------- */
+
+/* ---------- Paper-theme form elements ---------- */
+
+/* ---------- Paper-theme button ---------- */
+
+.paper-btn {
+	display: inline;
+	background: none;
+	border: none;
+	padding: 0;
+	font: inherit;
+	color: inherit;
+	cursor: pointer;
+}
+
+/* ---------- Paper-theme select ---------- */
+
+/* ---------- Paper-theme modal ---------- */
+
+/* ---------- Paper-theme counter section ---------- */
+
+/* ---------- Paper-theme clients section ---------- */
+
+/* ---------- Paper-theme utility classes ---------- */
+
+/* ---------- Project detail page ---------- */
+
+.project-detail-page {
+	background: #fffaf0;
+	min-height: 100vh;
+	position: relative;
+}
+
+.project-detail-page::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background-image: radial-gradient(rgba(96, 85, 55, 0.08) 0.7px, transparent 0.7px);
+	background-size: 18px 18px;
+	opacity: 0.22;
+}
+
+.project-detail-page>* {
+	position: relative;
+	z-index: 1;
+}
+
+.project-detail-back-btn {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.65rem 1.2rem;
+	border: 1.5px solid rgba(22, 20, 18, 0.35);
+	background: rgba(255, 250, 240, 0.72);
+	font-family: var(--np-display);
+	font-style: normal;
+	font-weight: 700;
+	font-size: var(--t-body);
+	color: var(--np-ink-soft);
+	box-shadow: 2px 2px 0 rgba(22, 20, 18, 0.1);
+	transition: all 0.22s ease;
+}
+
+.project-detail-back-btn:hover {
+	transform: translateY(-2px);
+	background: rgba(255, 250, 240, 0.95);
+	box-shadow: 3px 3px 0 rgba(22, 20, 18, 0.14);
+	color: #312e81;
+	border-color: #312e81;
+}
+
+/* Project detail responsive */
+@media (max-width: 640px) {
+
+	.project-detail-back-btn {
+		font-size: var(--t-small);
+		padding: 0.55rem 0.9rem;
+	}
+}
+
+/* ---------- Experience page background ---------- */
+
+.experience-page {
+	background: #fffaf0;
+	min-height: 100vh;
+}
+
+/* ---------- Contact page background ---------- */
+
+.contact-page {
+	background: #fffaf0;
+	min-height: 100vh;
+}
+
+/* ---------- Change navbar highlight + scroll-up button to green ---------- */
+
+/* Navbar logo dot */
+
+/* Navbar link hover text */
+
+/* Navbar underline highlight */
+
+/* Remove old indigo hover if Tailwind class is still active */
+
+/* Scroll-to-top / upward corner button */
+.scrollToTop,
+.scrollToTop button,
+.back-to-top,
+.back-to-top button {
+	background: var(--np-ink) !important;
+	color: #fffaf0 !important;
+	border-color: var(--np-ink) !important;
+	box-shadow:
+		0 10px 22px rgba(22, 20, 18, 0.22),
+		2px 2px 0 rgba(22, 20, 18, 0.16) !important;
+}
+
+/* If the scroll-up icon itself has indigo classes */
+.scrollToTop svg,
+.back-to-top svg {
+	color: #fffaf0 !important;
+	stroke: #fffaf0 !important;
+}
+
+/* Tailwind fixed bottom-right button override */
+
+/* ---------- Hero: slightly reduce right-side photo/card deck size ---------- */
+
+/* Keep mobile normal so it does not become too small */
+
+/* ================================================================
+   FanHouse case study, scrapbook-themed long-form pages
+   ================================================================ */
+
+.fh-page {
+	background: #fffaf0;
+	min-height: 100vh;
+	position: relative;
+}
+
+.fh-page::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background-image: radial-gradient(rgba(96, 85, 55, 0.08) 0.7px, transparent 0.7px);
+	background-size: 18px 18px;
+	opacity: 0.22;
+}
+
+.fh-page>* {
+	position: relative;
+	z-index: 1;
+}
+
+/* Version toggle strip */
+.fh-version-switch {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.6rem;
+	padding: 0.85rem 1.1rem;
+	background: #efe7b8;
+	border: 1px solid rgba(120, 88, 55, 0.18);
+	box-shadow: 2px 2px 0 rgba(22, 20, 18, 0.08);
+	font-family: var(--np-display);
+	font-style: normal;
+	font-weight: 700;
+	font-size: var(--t-body);
+	color: var(--np-ink-soft);
+	transform: rotate(-0.4deg);
+}
+
+.fh-version-switch strong {
+	color: var(--np-ink-soft);
+}
+
+.fh-version-switch a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3rem;
+	color: #312e81;
+	transition: transform 0.2s ease;
+}
+
+.fh-version-switch a:hover {
+	transform: translateX(2px);
+	color: #23205f;
+}
+
+.fh-version-switch-label {
+	flex: 0 1 auto;
+}
+
+.fh-version-switch-options {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.45rem;
+}
+
+.fh-version-switch .fh-version-pill {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.3rem 0.72rem;
+	background: rgba(255, 250, 240, 0.7);
+	border: 1px dashed rgba(22, 20, 18, 0.34);
+	font-size: var(--t-small);
+	line-height: 1.2;
+	color: #312e81;
+	transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.fh-version-switch a.fh-version-pill:hover {
+	transform: none;
+	background: #fffaf0;
+	border-color: rgba(22, 20, 18, 0.5);
+	color: #23205f;
+}
+
+.fh-version-switch .fh-version-pill-current {
+	background: var(--np-ink);
+	border: 1px solid var(--np-ink);
+	color: #fffaf0;
+	cursor: default;
+}
+
+/* Hero */
+.fh-hero {
+	position: relative;
+	background:
+		radial-gradient(rgba(96, 85, 55, 0.05) 0.65px, transparent 0.65px),
+		#fffaf0;
+	background-size: 14px 14px;
+	border: 1px solid rgba(120, 88, 55, 0.14);
+	box-shadow:
+		0 14px 28px rgba(80, 60, 35, 0.08),
+		2px 2px 0 rgba(22, 20, 18, 0.04);
+	padding: 2.4rem 2rem;
+}
+
+.fh-hero>* {
+	position: relative;
+	z-index: 1;
+}
+
+.fh-eyebrow {
+	display: inline-flex;
+	margin-bottom: 1rem;
+	padding: 0.28rem 0.75rem;
+	background: rgba(244, 234, 216, 0.62);
+	border: 1px dashed rgba(22, 20, 18, 0.32);
+	font-family: var(--np-display);
+	font-style: normal;
+	font-weight: 700;
+	font-size: var(--t-small);
+	letter-spacing: 0;
+	color: var(--np-ink-soft);
+}
+
+.fh-hero-title {
+	font-family: var(--np-display);
+	font-style: normal;
+	font-weight: 700;
+	font-size: var(--t-h1);
+	line-height: 1.12;
+	color: var(--np-ink-soft);
+	margin-bottom: 1.1rem;
+}
+
+.fh-hero-lede {
+	max-width: 62ch;
+	font-family: var(--np-display);
+	font-style: normal;
+	font-weight: 600;
+	font-size: var(--t-body);
+	line-height: 1.6;
+	color: var(--np-ink-soft);
+}
+
+.fh-hero-byline {
+	margin-top: 1.4rem;
+	font-family: var(--np-display);
+	font-style: normal;
+	font-weight: 700;
+	font-size: var(--t-small);
+	color: var(--np-muted);
+}
+
+.fh-hero-stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+	gap: 1rem;
+	margin-top: 1.6rem;
+}
+
+.fh-hero-stat {
+	padding: 0.9rem 1rem;
+	background: rgba(244, 234, 216, 0.55);
+	border: 1px dashed rgba(22, 20, 18, 0.28);
+}
+
+.fh-hero-stat-value {
+	display: block;
+	font-family: var(--np-label);
+	font-weight: 700;
+	font-size: var(--t-h3);
+	line-height: 1.1;
+	color: var(--np-ink-soft);
+}
+
+.fh-hero-stat-unit {
+	font-family: var(--np-label);
+	font-weight: 400;
+	font-size: var(--t-body);
+	color: var(--np-muted);
+}
+
+.fh-hero-stat-label {
+	display: block;
+	margin-top: 0.3rem;
+	font-family: var(--np-display);
+	font-style: normal;
+	font-weight: 700;
+	font-size: var(--t-small);
+	line-height: 1.25;
+	color: var(--np-muted);
+}
+
+/* Section cards */
+.fh-section {
+	position: relative;
+	background:
+		radial-gradient(rgba(96, 85, 55, 0.05) 0.65px, transparent 0.65px),
+		#fffaf0;
+	background-size: 14px 14px;
+	border: 1px solid rgba(120, 88, 55, 0.14);
+	box-shadow:
+		0 10px 22px rgba(80, 60, 35, 0.08),
+		2px 2px 0 rgba(22, 20, 18, 0.04);
+	padding: 2rem;
+	margin-top: 2rem;
+}
+
+.fh-section>* {
+	position: relative;
+	z-index: 1;
+}
+
+.fh-section h2 {
+	font-family: var(--np-display);
+	font-style: normal;
+	font-weight: 700;
+	font-size: var(--t-h2);
+	line-height: 1.2;
+	color: var(--np-ink-soft);
+	margin-bottom: 1rem;
+}
+
+.fh-section h3 {
+	font-family: var(--np-display);
+	font-style: normal;
+	font-weight: 700;
+	font-size: var(--t-body);
+	color: #56523a;
+	margin-top: 1.6rem;
+	margin-bottom: 0.7rem;
+}
+
+.fh-section p {
+	font-family: var(--np-display);
+	font-style: normal;
+	font-weight: 600;
+	font-size: var(--t-body);
+	line-height: 1.65;
+	color: var(--np-ink-soft);
+	margin-bottom: 1rem;
+}
+
+.fh-section p.fh-lede {
+	font-weight: 700;
+	font-size: var(--t-body);
+	color: var(--np-ink-soft);
+}
+
+.fh-section p:last-child {
+	margin-bottom: 0;
+}
+
+.fh-section em {
+	color: var(--np-ink-soft);
+}
+
+.fh-section strong {
+	color: var(--np-ink-soft);
+}
+
+/* Verdict grid */
+
+/* Insight callouts */
+.fh-insight {
+	position: relative;
+	margin: 1.4rem 0;
+	padding: 1rem 1.2rem 1rem 1.35rem;
+	background: #efe7b8;
+	border: 1px dashed rgba(22, 20, 18, 0.34);
+	box-shadow: 2px 2px 0 rgba(22, 20, 18, 0.06);
+}
+
+.fh-insight-final {
+	background: linear-gradient(180deg, rgba(22, 20, 18, 0.14) 0%, rgba(22, 20, 18, 0.09) 100%);
+	border: 1px solid rgba(22, 20, 18, 0.4);
+}
+
+.fh-insight-tag {
+	display: inline-block;
+	margin-bottom: 0.45rem;
+	font-family: var(--np-display);
+	font-style: normal;
+	font-weight: 700;
+	font-size: var(--t-small);
+	letter-spacing: 0;
+	color: #312e81;
+}
+
+.fh-insight p {
+	margin: 0;
+	font-family: var(--np-display);
+	font-style: normal;
+	font-weight: 600;
+	font-size: var(--t-body);
+	line-height: 1.55;
+	color: var(--np-ink-soft);
+}
+
+/* Finding / plain lists */
+.fh-finding-list,
+.fh-plain-list {
+	margin: 1rem 0;
+	padding-left: 0;
+	list-style: none;
+	counter-reset: fh-finding;
+}
+
+.fh-finding-list li,
+.fh-plain-list li {
+	position: relative;
+	padding-left: 2rem;
+	margin-bottom: 0.9rem;
+	font-family: var(--np-display);
+	font-style: normal;
+	font-weight: 600;
+	font-size: var(--t-body);
+	line-height: 1.6;
+	color: var(--np-ink-soft);
+}
+
+.fh-finding-list li {
+	counter-increment: fh-finding;
+}
+
+.fh-finding-list li::before {
+	content: counter(fh-finding);
+	position: absolute;
+	left: 0;
+	top: 0.05rem;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 1.4rem;
+	height: 1.4rem;
+	font-family: var(--np-label);
+	font-weight: 600;
+	font-size: var(--t-label);
+	color: #fffaf0;
+	background: var(--np-ink);
+	border-radius: 999px;
+}
+
+.fh-plain-list li::before {
+	content: '';
+	position: absolute;
+	left: 0.15rem;
+	top: 0.7rem;
+	width: 6px;
+	height: 6px;
+	background: var(--np-ink);
+	border-radius: 999px;
+}
+
+.fh-finding-list li strong,
+.fh-plain-list li strong {
+	color: var(--np-ink-soft);
+}
+
+/* Spec / metric list (definition-list style rows) */
+.fh-spec-list {
+	margin: 1rem 0;
+	border-top: 1px dashed rgba(22, 20, 18, 0.24);
+}
+
+.fh-spec-row {
+	display: grid;
+	grid-template-columns: minmax(110px, 160px) 1fr;
+	gap: 1rem;
+	padding: 0.7rem 0;
+	border-bottom: 1px dashed rgba(22, 20, 18, 0.24);
+}
+
+.fh-spec-row dt {
+	font-family: var(--np-display);
+	font-style: normal;
+	font-weight: 700;
+	font-size: var(--t-body);
+	color: var(--np-ink-soft);
+}
+
+.fh-spec-row dd {
+	margin: 0;
+	font-family: var(--np-display);
+	font-style: normal;
+	font-weight: 600;
+	font-size: var(--t-body);
+	line-height: 1.5;
+	color: var(--np-ink-soft);
+}
+
+/* Metric columns (guardrails / diagnostics side by side) */
+
+/* Tables */
+.fh-table-wrap {
+	overflow-x: auto;
+	margin: 1.2rem 0;
+	border: 1px dashed rgba(22, 20, 18, 0.28);
+	background: rgba(255, 250, 240, 0.5);
+}
+
+.fh-table {
+	width: 100%;
+	border-collapse: collapse;
+	min-width: 420px;
+}
+
+.fh-table th,
+.fh-table td {
+	padding: 0.65rem 0.9rem;
+	text-align: left;
+	border-bottom: 1px dashed rgba(22, 20, 18, 0.2);
+	font-size: var(--t-small);
+	line-height: 1.4;
+}
+
+.fh-table thead th {
+	font-family: var(--np-display);
+	font-style: normal;
+	font-weight: 700;
+	color: var(--np-ink-soft);
+	background: rgba(244, 234, 216, 0.55);
+}
+
+.fh-table tbody td {
+	font-family: var(--np-label);
+	font-weight: 400;
+	color: var(--np-ink-soft);
+}
+
+.fh-table tbody td:first-child {
+	font-family: var(--np-display);
+	font-style: normal;
+	font-weight: 600;
+	color: var(--np-ink-soft);
+}
+
+.fh-table tbody tr:last-child td {
+	border-bottom: none;
+}
+
+.fh-table .fh-num {
+	font-family: var(--np-label);
+	font-weight: 600;
+	color: var(--np-ink-soft);
+}
+
+/* Formula blocks */
+.fh-formula-block {
+	margin: 1.2rem 0;
+	padding: 1rem 1.2rem;
+	background: rgba(244, 234, 216, 0.45);
+	border: 1px dashed rgba(22, 20, 18, 0.3);
+}
+
+.fh-formula-label {
+	display: block;
+	margin-bottom: 0.5rem;
+	font-family: var(--np-display);
+	font-style: normal;
+	font-weight: 700;
+	font-size: var(--t-small);
+	color: #312e81;
+}
+
+.fh-formula {
+	margin: 0;
+	font-family: var(--np-label);
+	font-size: var(--t-body);
+	line-height: 1.6;
+	color: var(--np-ink-soft);
+	overflow-x: auto;
+}
+
+.fh-formula-op {
+	color: var(--np-ink-soft);
+	margin: 0 0.15em;
+}
+
+.fh-formula-sub {
+	font-size: 0.72em;
+	vertical-align: sub;
+}
+
+.fh-formula-sep {
+	color: var(--np-muted);
+}
+
+.fh-result-line {
+	font-family: var(--np-label);
+	font-size: var(--t-body);
+	color: var(--np-ink-soft);
+	background: rgba(244, 234, 216, 0.4);
+	border-left: 3px solid var(--np-ink);
+	padding: 0.6rem 0.9rem;
+	margin: 1rem 0;
+}
+
+.fh-result-line-warn {
+	border-left-color: var(--np-muted);
+}
+
+.fh-synthetic-note {
+	font-family: var(--np-display);
+	font-style: normal;
+	font-weight: 600;
+	font-size: var(--t-small);
+	color: var(--np-muted);
+	border-top: 1px dashed rgba(22, 20, 18, 0.24);
+	padding-top: 1rem;
+	margin-top: 1.4rem;
+}
+
+/* Chart figures */
+.fh-chart-figure {
+	margin: 1.4rem 0;
+	padding: 1.2rem;
+	background: rgba(255, 250, 240, 0.55);
+	border: 1px dashed rgba(22, 20, 18, 0.28);
+}
+
+.fh-chart-figure .fh-chart {
+	width: 100%;
+	height: auto;
+	display: block;
+}
+
+.fh-chart-figure figcaption {
+	margin-top: 0.8rem;
+	font-family: var(--np-display);
+	font-style: normal;
+	font-weight: 600;
+	font-size: var(--t-small);
+	line-height: 1.5;
+	color: var(--np-muted);
+}
+
+/* Rendered chart images (as opposed to hand-drawn fh-chart-figure SVGs),
+   same frame treatment, for charts too data-dense to hand-author precisely
+   (continuous time series, prediction bands). */
+.fh-image-figure {
+	margin: 1.4rem 0;
+	padding: 0.9rem;
+	background: rgba(255, 250, 240, 0.55);
+	border: 1px dashed rgba(22, 20, 18, 0.28);
+}
+
+.fh-image-figure img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.fh-image-figure figcaption {
+	margin-top: 0.8rem;
+	font-family: var(--np-display);
+	font-style: normal;
+	font-weight: 600;
+	font-size: var(--t-small);
+	line-height: 1.5;
+	color: var(--np-muted);
+}
+
+.fh-chart-axis {
+	stroke: rgba(22, 20, 18, 0.45);
+	stroke-width: 1.5;
+}
+
+.fh-chart-grid {
+	stroke: rgba(22, 20, 18, 0.14);
+	stroke-width: 1;
+}
+
+.fh-chart-baseline-dash {
+	stroke: var(--np-muted);
+	stroke-width: 1.5;
+}
+
+.fh-chart-errorbar {
+	stroke: rgba(22, 20, 18, 0.6);
+	stroke-width: 2;
+}
+
+.fh-chart-tick,
+.fh-chart-label,
+.fh-chart-group-label {
+	font-family: var(--np-display);
+	font-style: normal;
+	font-weight: 700;
+	fill: var(--np-ink-soft);
+	font-size: 12px;
+}
+
+.fh-chart-group-label {
+	font-size: 11px;
+	fill: var(--np-muted);
+}
+
+.fh-chart-value {
+	font-family: var(--np-label);
+	font-weight: 700;
+	fill: var(--np-ink-soft);
+	font-size: 13px;
+}
+
+.fh-bar-control {
+	fill: var(--d-compare);
+}
+
+.fh-bar-treatment {
+	fill: var(--d-compare-2);
+	stroke: var(--d-compare);
+}
+
+.fh-bar-good {
+	fill: var(--d-blue);
+}
+
+/* Responsive tweaks */
+@media (max-width: 640px) {
+	.fh-hero {
+		padding: 1.6rem 1.3rem;
+	}
+
+	.fh-section {
+		padding: 1.4rem;
+	}
+
+	.fh-spec-row {
+		grid-template-columns: 1fr;
+		gap: 0.3rem;
+	}
+
+	.fh-version-switch {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.fh-version-switch-options {
+		width: 100%;
+	}
+}
+
+/* ---------- Experience: garden trellis / growth timeline ---------- */
+
+/* Paper card, same language as the rest of the site. */
+
+/* A short tendril from the card toward the stem. */
+
+/* Small leaf bullet, drawn in CSS to avoid another SVG per row. */
+
+/* Narrow: the stem moves to the left edge and every card sits beside it. */
+
+@media (max-width: 640px) {
+	/* Overrides the Tailwind px-6 on the section: the rail already takes 58px,
+	   so wide gutters leave the card too narrow to set text in. */
+}
+
+/* ---------- Ask Me chat widget (base) ---------- */
+
+/* Search bar */
+.askme-bar {
+	display: flex;
+	align-items: center;
+	gap: 0.7rem;
+	padding: 0.55rem 0.6rem 0.55rem 0.85rem;
+	background: rgba(244, 234, 216, 0.5);
+	border: 1.4px solid rgba(22, 20, 18, 0.45);
+	border-radius: 5px;
+	transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.askme-bar:focus-within {
+	border-color: var(--np-ink);
+	background: rgba(244, 234, 216, 0.78);
+}
+
+.askme-bar-icon {
+	flex-shrink: 0;
+	font-size: var(--t-body);
+	color: var(--np-muted);
+}
+
+.askme-input {
+	flex: 1;
+	min-width: 0;
+	padding: 0.4rem 0;
+	border: none;
+	background: transparent;
+	font-family: var(--np-label);
+	font-size: var(--t-body);
+	color: #292524;
+}
+
+/* @tailwindcss/forms resets inputs, these override its focus ring */
+.askme-input:focus {
+	outline: none;
+	border: none;
+	box-shadow: none;
+	--tw-ring-shadow: 0 0 #0000;
+}
+
+.askme-input::placeholder {
+	font-family: var(--np-display);
+	font-style: normal;
+	font-weight: 600;
+	font-size: var(--t-body);
+	color: var(--np-muted);
+}
+
+.askme-input:disabled {
+	opacity: 0.6;
+}
+
+.askme-send {
+	display: inline-flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	height: 36px;
+	width: 36px;
+	border: 1.6px solid var(--np-ink);
+	border-radius: 5px;
+	background: var(--np-ink);
+	color: #fffaf0;
+	font-size: var(--t-body);
+	box-shadow: 1.5px 1.5px 0 rgba(22, 20, 18, 0.22);
+	transition: all 0.2s ease;
+}
+
+.askme-send:hover:not(:disabled) {
+	background: #474c34;
+	transform: translateY(-1px);
+	box-shadow: 2.5px 2.5px 0 rgba(22, 20, 18, 0.26);
+}
+
+.askme-send:disabled {
+	opacity: 0.4;
+	cursor: not-allowed;
+}
+
+/* Recommended questions */
+.askme-recommended {
+	margin-top: 0.9rem;
+	animation: askmeFadeIn 0.25s ease-out both;
+}
+
+@keyframes askmeFadeIn {
+	from {
+		opacity: 0;
+		transform: translateY(-6px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.askme-recommended {
+		animation: none;
+	}
+}
+
+.askme-recommended-label,
+.askme-followups-label {
+	display: block;
+	margin: 0 0 0.6rem;
+	font-family: var(--np-display);
+	font-style: normal;
+	font-weight: 700;
+	font-size: var(--t-body);
+	letter-spacing: 0;
+	color: var(--np-muted);
+}
+
+.askme-recommended-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.6rem;
+}
+
+.askme-suggestion {
+	display: flex;
+	flex-direction: column;
+	gap: 0.28rem;
+	padding: 0.65rem 0.8rem;
+	text-align: left;
+	background: rgba(255, 250, 240, 0.6);
+	border: 1px dashed rgba(120, 88, 55, 0.32);
+	border-radius: 4px;
+	box-shadow: 1px 1px 0 rgba(22, 20, 18, 0.05);
+	transition: all 0.18s ease;
+}
+
+.askme-suggestion:hover {
+	background: rgba(244, 234, 216, 0.85);
+	border-color: rgba(22, 20, 18, 0.6);
+	transform: translateY(-1.5px);
+	box-shadow: 2px 2px 0 rgba(22, 20, 18, 0.12);
+}
+
+.askme-suggestion-category {
+	font-family: var(--np-display);
+	font-style: normal;
+	font-weight: 700;
+	font-size: var(--t-small);
+	color: var(--np-muted);
+}
+
+.askme-suggestion-text {
+	font-family: var(--np-label);
+	font-size: var(--t-small);
+	line-height: 1.4;
+	color: #3d3a2c;
+}
+
+/* Thread */
+.askme-thread {
+	max-height: 440px;
+	overflow-y: auto;
+	padding: 0.2rem 0.35rem 1rem;
+	margin-bottom: 0.35rem;
+}
+
+.askme-row {
+	display: flex;
+	flex-direction: column;
+	margin-bottom: 1.05rem;
+}
+
+.askme-row-user {
+	align-items: flex-end;
+}
+
+.askme-row-bot {
+	align-items: flex-start;
+}
+
+.askme-speaker {
+	margin-bottom: 0.28rem;
+	font-family: var(--np-display);
+	font-style: normal;
+	font-weight: 700;
+	font-size: var(--t-small);
+	color: var(--np-muted);
+}
+
+.askme-bubble {
+	max-width: 88%;
+	padding: 0.7rem 0.9rem;
+	border-radius: 5px;
+	font-family: var(--np-label);
+	font-size: var(--t-body);
+	line-height: 1.62;
+}
+
+.askme-bubble p {
+	margin: 0;
+}
+
+.askme-bubble p + p {
+	margin-top: 0.65rem;
+}
+
+.askme-bubble-user {
+	background: var(--np-ink);
+	color: #fffaf0;
+	border: 1.4px solid var(--np-ink);
+	box-shadow: 1.5px 1.5px 0 rgba(22, 20, 18, 0.2);
+}
+
+.askme-bubble-bot {
+	background: rgba(244, 234, 216, 0.6);
+	color: #33301f;
+	border: 1px dashed rgba(120, 88, 55, 0.36);
+}
+
+/* Loading */
+.askme-bubble-typing {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.32rem;
+}
+
+.askme-dot {
+	display: inline-block;
+	height: 6px;
+	width: 6px;
+	border-radius: 50%;
+	background: rgba(22, 20, 18, 0.62);
+	animation: askmeBlink 1.25s infinite ease-in-out;
+}
+
+.askme-dot:nth-child(2) {
+	animation-delay: 0.18s;
+}
+
+.askme-dot:nth-child(3) {
+	animation-delay: 0.36s;
+}
+
+.askme-typing-label {
+	margin-left: 0.35rem;
+	font-family: var(--np-display);
+	font-style: normal;
+	font-weight: 600;
+	font-size: var(--t-small);
+	color: var(--np-muted);
+}
+
+@keyframes askmeBlink {
+	0%, 80%, 100% {
+		opacity: 0.25;
+		transform: translateY(0);
+	}
+	40% {
+		opacity: 1;
+		transform: translateY(-2px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.askme-dot {
+		animation: none;
+		opacity: 0.6;
+	}
+}
+
+/* Follow-ups */
+.askme-followups {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+	margin-top: 0.9rem;
+}
+
+.askme-followup {
+	padding: 0.38rem 0.68rem;
+	background: rgba(255, 250, 240, 0.6);
+	border: 1px dashed rgba(120, 88, 55, 0.32);
+	border-radius: 4px;
+	font-family: var(--np-display);
+	font-style: normal;
+	font-weight: 700;
+	font-size: var(--t-body);
+	line-height: 1.2;
+	color: var(--np-ink-soft);
+	transition: all 0.18s ease;
+}
+
+.askme-followup:hover {
+	background: rgba(244, 234, 216, 0.9);
+	border-color: rgba(22, 20, 18, 0.6);
+	transform: translateY(-1.5px);
+}
+
+/* Error */
+.askme-error {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.6rem;
+	margin-top: 0.85rem;
+	padding: 0.6rem 0.8rem;
+	background: rgba(185, 80, 60, 0.07);
+	border: 1px dashed rgba(158, 90, 70, 0.5);
+	border-radius: 4px;
+}
+
+.askme-error p {
+	margin: 0;
+	font-family: var(--np-label);
+	font-size: var(--t-small);
+	line-height: 1.5;
+	color: #7a3d2c;
+}
+
+.askme-error-retry {
+	font-family: var(--np-display);
+	font-style: normal;
+	font-weight: 700;
+	font-size: var(--t-small);
+	color: #7a3d2c;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+	.askme-recommended-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.askme-bubble {
+		max-width: 94%;
+		font-size: var(--t-small);
+	}
+
+	.askme-thread {
+		max-height: 60vh;
+	}
+
+	.askme-input,
+	.askme-input::placeholder {
+		font-size: 16px; /* iOS zooms the page on focus below 16px */
+	}
+}
+
+/* ---------- Ask Me, mounted on the hero clothesline ---------- */
+
+/* The bar is what the string is tied to, so it carries the solid frame and
+   shadow on its own, there is no surrounding card here. */
+
+/* Inside the panel the thread scrolls with the panel, not on its own. */
+
+/* ---------- Left navigation rail (replaces the top navbar) ---------- */
+
+:root {
+	--rail-w: 74px;
+}
+
+@media (max-width: 767px) {
+	:root {
+		--rail-w: 58px;
+	}
+}
+
+.site-body {
+	padding-left: var(--rail-w);
+}
+
+/* Holds the crayon filter definitions; must be in the document but never drawn. */
+
+/* Name pill that slides out on hover, keyboard focus included. */
+
+/* ---------- Hero garden row ---------- */
+
+/* Keep section navigation comfortable for visitors who reduce motion. */
+@media (prefers-reduced-motion: reduce) {
+	html, body {
+		scroll-behavior: auto;
+	}
+}
+
+/* Small hand-drawn evidence panel inside a write-up card. Ruled off top and
+   bottom with the same dashed line the experience cards use between header
+   and detail, so it reads as part of the note rather than an inset widget. */
+
+/* Causal comparison: two measured bars, naive against randomized. */
+
+/* Two matched estimates, written up as a pair of slips torn from the same
+   note, the same vocabulary as the forecast scorecard beside it. */
+
+/* Forecast scorecard: one ticked column per loan series. */
+
+/* Genre control: three labels over three pencilled lines of "story". */
+
+/* Fallback workflow strip for notes that carry stages instead of a chart. */
+
+/* Skills as a working notebook, with ruled pages and evidence in the margin. */
+/* inline-block is load-bearing: transforms are ignored on non-replaced inline
+   elements, so the tilt below silently did nothing while the span was inline. */
+/* A plain 1.25rem gap ran multi-word entries together, "Tableau" and "Tableau
+   Stories" read as one item. Each entry now sits on its own ruled underline. */
+
+/* The seventh page spans the notebook, so keep its column from running wide. */
+/* Below the wide layout everything drops to a plain two-up; the spans must be
+   reset or the six-track children would force phantom columns. */
+
+@media (max-width: 700px) {
+  /* Narrower padding here, so pull the margin rule in to keep the gutter. */
+}
+/* ---------- Audited membership study ----------
+   Everything below borrows the same paper vocabulary as the rest of the site:
+   dashed rules, headline type for anything that reads as handwriting,
+   label type for measured numbers, and the olive/sage/clay palette. */
+
+/* The three destinations sit in the same row of paper buttons the project
+   cards use, so a reader arriving from the board sees one control style. */
+.fh-study-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.6rem;
+	margin: 1.6rem 0 0;
+}
+
+.fh-section .fh-study-links {
+	margin: 1.3rem 0 0;
+}
+
+/* Results at a glance: the hero-stat slips, ruled off as one note. */
+.fh-study-snapshot {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1.1rem;
+	padding: 1.5rem;
+	margin: 2rem 0 0;
+	background:
+		radial-gradient(rgba(96, 85, 55, 0.05) 0.65px, transparent 0.65px),
+		#fffaf0;
+	background-size: 14px 14px;
+	border: 1px solid rgba(120, 88, 55, 0.14);
+	box-shadow:
+		0 10px 22px rgba(80, 60, 35, 0.08),
+		2px 2px 0 rgba(22, 20, 18, 0.04);
+}
+
+.fh-study-snapshot .fh-hero-stat-value {
+	overflow-wrap: anywhere;
+}
+
+.fh-study-snapshot small {
+	display: block;
+	margin-top: 0.35rem;
+	font-family: var(--np-label);
+	font-size: var(--t-label);
+	line-height: 1.4;
+	color: rgba(107, 100, 72, 0.85);
+}
+
+.fh-study-snapshot p {
+	grid-column: 1 / -1;
+	margin: 0;
+	padding-top: 0.9rem;
+	border-top: 1px dashed rgba(120, 88, 55, 0.26);
+	font-family: var(--np-display);
+	font-style: normal;
+	font-weight: 600;
+	font-size: var(--t-body);
+	line-height: 1.5;
+	color: var(--np-muted);
+}
+
+@media (max-width: 540px) {
+	.fh-study-snapshot {
+		grid-template-columns: 1fr;
+		padding: 1.1rem;
+	}
+}
+
+/* ---------- Interactive evidence inside a narrative ----------
+   Drawn as an inset slip on the section page: dashed rule, tinted paper,
+   never a second card with its own drop shadow. */
+.fh-interactive {
+	margin: 1.6rem 0 0;
+	padding: clamp(1rem, 3vw, 1.5rem);
+	background: rgba(244, 234, 216, 0.4);
+	border: 1px dashed rgba(120, 88, 55, 0.3);
+}
+
+.fh-interactive figcaption strong {
+	display: block;
+	font-family: var(--np-display);
+	font-style: normal;
+	font-weight: 700;
+	font-size: var(--t-h3);
+	line-height: 1.2;
+	color: var(--np-ink-soft);
+}
+
+.fh-interactive figcaption span {
+	display: block;
+	margin: 0.3rem 0 1.1rem;
+	padding-bottom: 0.9rem;
+	border-bottom: 1px dashed rgba(120, 88, 55, 0.26);
+	font-family: var(--np-label);
+	font-size: var(--t-label);
+	color: rgba(107, 100, 72, 0.85);
+}
+
+/* Control labels are handwriting; the controls themselves are the same paper
+   chips the project filters use. */
+.fh-interactive label {
+	display: inline-flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 0.45rem;
+	font-family: var(--np-display);
+	font-style: normal;
+	font-weight: 700;
+	font-size: var(--t-body);
+	color: var(--np-ink-soft);
+}
+
+.fh-interactive select,
+.fh-interactive button {
+	padding: 0.32rem 0.6rem;
+	background: rgba(255, 250, 240, 0.75);
+	border: 1px dashed rgba(120, 88, 55, 0.34);
+	border-radius: 4px;
+	font-family: var(--np-display);
+	font-style: normal;
+	font-weight: 700;
+	font-size: var(--t-small);
+	color: var(--np-ink-soft);
+	max-width: 100%;
+	transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.fh-interactive select:hover,
+.fh-interactive button:hover {
+	background: #fffaf0;
+	border-color: rgba(22, 20, 18, 0.5);
+}
+
+.fh-interactive button {
+	cursor: pointer;
+	margin-top: 0.4rem;
+}
+
+/* One chart puts its select beside the label rather than inside it. */
+.fh-interactive label + select {
+	margin-left: 0.5rem;
+}
+
+/* @tailwindcss/forms puts a blue ring on these; swap it for a pencil outline. */
+.fh-interactive :is(select, button, input):focus {
+	outline: none;
+	box-shadow: none;
+	--tw-ring-shadow: 0 0 #0000;
+	--tw-ring-color: transparent;
+}
+
+.fh-interactive :is(select, button, input):focus-visible {
+	outline: 2px solid var(--np-ink);
+	outline-offset: 2px;
+}
+
+.fh-chart-controls {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.9rem;
+	margin-bottom: 0.4rem;
+}
+
+.fh-chart-scroll {
+	overflow-x: auto;
+}
+
+.fh-chart-scroll svg {
+	width: 100%;
+	min-width: 500px;
+	display: block;
+}
+
+/* The exact-values table reads as the same object as every other table in
+   the write-up. */
+.fh-chart-table {
+	width: 100%;
+	border-collapse: collapse;
+	text-align: left;
+	margin-top: 0.6rem;
+}
+
+.fh-chart-table caption {
+	text-align: left;
+	padding: 0.5rem 0;
+	font-family: var(--np-display);
+	font-style: normal;
+	font-weight: 700;
+	font-size: var(--t-small);
+	color: var(--np-muted);
+}
+
+.fh-chart-table th,
+.fh-chart-table td {
+	padding: 0.55rem 0.75rem;
+	border-bottom: 1px dashed rgba(22, 20, 18, 0.2);
+	font-size: var(--t-small);
+	line-height: 1.4;
+	white-space: nowrap;
+}
+
+.fh-chart-table thead th {
+	font-family: var(--np-display);
+	font-style: normal;
+	font-weight: 700;
+	color: var(--np-ink-soft);
+	background: rgba(244, 234, 216, 0.55);
+}
+
+.fh-chart-table tbody th {
+	font-family: var(--np-display);
+	font-style: normal;
+	font-weight: 600;
+	color: var(--np-ink-soft);
+}
+
+.fh-chart-table tbody td {
+	font-family: var(--np-label);
+	font-weight: 400;
+	color: var(--np-ink-soft);
+}
+
+.fh-chart-table tbody tr:last-child :is(th, td) {
+	border-bottom: none;
+}
+
+.fh-section .fh-chart-note {
+	margin: 1rem 0 0.5rem;
+	font-size: var(--t-small);
+	line-height: 1.6;
+	color: var(--np-muted);
+}
+
+/* Pencilled underline rather than a browser link rule. */
+.fh-chart-source {
+	font-family: var(--np-display);
+	font-style: normal;
+	font-weight: 700;
+	font-size: var(--t-small);
+	color: var(--np-ink-soft);
+	border-bottom: 1px dashed rgba(22, 20, 18, 0.45);
+	text-decoration: none;
+}
+
+.fh-chart-source:hover {
+	color: var(--np-ink-soft);
+	border-bottom-color: rgba(22, 20, 18, 0.8);
+}
+
+.fh-interactive .fh-slider-label {
+	display: flex;
+	margin-top: 1rem;
+}
+
+.fh-interactive input[type=range] {
+	display: block;
+	width: 100%;
+	accent-color: var(--c-action);
+	margin: 0.8rem 0 0;
+}
+
+/* Two measured bars, drawn with the same crayon stroke as the project-card
+   previews. */
+.fh-comparison {
+	margin-top: 1rem;
+}
+
+.fh-comparison > div {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 0.3rem;
+	margin: 1rem 0;
+}
+
+.fh-comparison > div > span {
+	font-family: var(--np-label);
+	font-size: var(--t-label);
+	color: var(--np-muted);
+}
+
+.fh-comparison > div > strong {
+	font-family: var(--np-label);
+	font-weight: 400;
+	font-size: var(--t-small);
+	color: var(--np-ink-soft);
+}
+
+.fh-bar-track {
+	height: 12px;
+	background: rgba(244, 234, 216, 0.75);
+	border: 1px solid rgba(22, 20, 18, 0.14);
+	border-radius: 1px 5px 3px 1px;
+	overflow: hidden;
+}
+
+.fh-bar-track > div {
+	height: 100%;
+	background: repeating-linear-gradient(-2deg, #7c8d6a 0, #7c8d6a 2px, rgba(124, 141, 106, 0.7) 2px, rgba(124, 141, 106, 0.7) 3px);
+}
+
+.fh-comparison > div:first-child .fh-bar-track > div {
+	background: repeating-linear-gradient(2deg, #ba9484 0, #ba9484 2px, rgba(186, 148, 132, 0.7) 2px, rgba(186, 148, 132, 0.7) 3px);
+}
+
+.fh-comparison > p {
+	margin-bottom: 0;
+}
+
+/* The wider black & white type must not push a dropdown off a small phone. */
+.fh-interactive label,
+.fh-interactive select {
+	min-width: 0;
+	max-width: 100%;
+}

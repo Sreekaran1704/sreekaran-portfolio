@@ -207,7 +207,7 @@ If anyone at Nothing thinks I could add something to one of your teams, a referr
 			tags: 'Product Design / React Native / On-Device AI / End-to-End Encryption / 120 Hz Performance',
 		},
 		ProjectImages: [],
-		// Shown on the project page (LookBackStudy): the launch film and the new store pictures.
+		// Shown on the old project page (archive/lettersplus-story); the page now reads data/lightStories.js.
 		ProjectMedia: {
 			video: {
 				youtubeUrl: 'https://youtu.be/cGzIGfsKQNk',

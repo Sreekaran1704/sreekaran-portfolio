@@ -1,0 +1,228 @@
+/* The two editorial cartoons that open the Experience stories
+   (components/about/ReportCartoons.jsx). */
+
+.cs-panel {
+	justify-self: center;
+	width: 100%;
+	max-width: 22rem;
+	margin: 0;
+	transform: rotate(0.8deg);
+}
+
+.cs-panel svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	background: #faf9f5;
+	box-shadow: 5px 5px 0 var(--np-ink);
+}
+
+.cs-caption {
+	margin: 0.8rem 0 0;
+	font-family: var(--np-body);
+	font-size: var(--t-body);
+	font-style: normal;
+	text-align: center;
+	color: var(--np-ink-soft, var(--np-ink));
+}
+
+/* The passes. Paint keeps fills and drops lines and lettering; pencil
+   is a thin grey underdrawing; ink keeps lines, eyes and lettering and drops
+   fills; the ghost is a faint second ink line. Hatching and floor shadows only
+   appear in the passes that suit them. */
+.cs-paint * {
+	stroke: none !important;
+}
+
+.cs-paint text,
+.cs-paint .cs-hatch,
+.cs-pencil text,
+.cs-pencil .ct-ink,
+.cs-pencil .cs-spark,
+.cs-pencil .cs-shadow,
+.cs-ghost text,
+.cs-ghost .ct-ink,
+.cs-ghost .cs-spark,
+.cs-ghost .cs-shadow,
+.cs-ink .cs-shadow {
+	display: none;
+}
+
+.cs-pencil * {
+	fill: none !important;
+	stroke: #7d7266 !important;
+	stroke-width: 0.8 !important;
+}
+
+.cs-pencil {
+	opacity: 0.45;
+}
+
+.cs-paint {
+	opacity: 1;
+}
+
+.cs-ink *:not(.ct-ink):not(.cs-spark):not(text) {
+	fill: none !important;
+}
+
+/* Lettering is drawn by its own pass, never thickened. */
+.cs-ink text {
+	display: none;
+}
+
+.cs-letters *:not(g):not(text):not(tspan) {
+	display: none;
+}
+
+.cs-ghost {
+	opacity: 0.32;
+}
+
+.cs-ghost .cs-line,
+.cs-ghost .cs-frames {
+	stroke-width: 1.1;
+}
+
+.cs-hatch {
+	fill: none;
+	stroke: #161412;
+	stroke-width: 0.9;
+	stroke-linecap: round;
+	opacity: 0.55;
+}
+
+.cs-shadow {
+	fill: #3b2f25;
+	opacity: 0.16;
+}
+
+.cs-ground { fill: #faf9f5; }
+.cs-grain { opacity: 0.08; mix-blend-mode: multiply; }
+
+.cs-line {
+	fill: none;
+	stroke: #161412;
+	stroke-width: 2.1;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.cs-line.cs-thin { stroke-width: 1.2; }
+.cs-line.is-bold { stroke-width: 2.8; }
+
+.cs-border {
+	fill: none;
+	stroke: #161412;
+	stroke-width: 3;
+	stroke-linejoin: round;
+}
+
+.cs-balloon {
+	fill: #ffffff;
+}
+
+.cs-say {
+	font-family: var(--np-label);
+	font-size: 11px;
+	font-weight: 700;
+	text-anchor: middle;
+	fill: #161412;
+}
+
+.cs-say.is-small { font-size: 9.7px; }
+
+.cs-prop {
+	font-family: var(--np-label);
+	font-size: 8.4px;
+	font-weight: 700;
+	text-anchor: middle;
+	fill: #161412;
+}
+
+.cs-prop.is-big { font-size: 12.3px; }
+.cs-prop.is-tiny { font-size: 6.6px; }
+.cs-prop.is-light { fill: #fff; }
+
+.cs-shout {
+	font-family: var(--np-label);
+	font-size: 13.2px;
+	font-weight: 700;
+	text-anchor: middle;
+	fill: #b3261e;
+}
+
+.cs-shout.is-quiet {
+	font-size: 9.7px;
+	font-weight: 400;
+	fill: #5c584e;
+}
+
+.cs-mutter {
+	font-family: var(--np-label);
+	font-size: 9.7px;
+	font-style: normal;
+	text-anchor: middle;
+	fill: #5c584e;
+}
+
+.cs-frames {
+	fill: rgba(255, 255, 255, 0.25);
+	stroke: #6d7178;
+	stroke-width: 2.1;
+	stroke-linecap: round;
+}
+
+.cs-spark { fill: #fff; }
+
+/* Watercolour palette, after the soft washes in the Sakshi cartoons. */
+.cs-wall { fill: #dcebee; }
+.cs-floor { fill: #ecdcc7; }
+.cs-skin-me { fill: #ecc29f; }
+.cs-skin { fill: #e9b98f; }
+.cs-kurta { fill: #faf9f5; }
+.cs-specs { fill: rgba(255, 255, 255, 0.3); }
+.cs-saree { fill: #e9a2b6; }
+.cs-cap { fill: #faf9f5; }
+.cs-uniform { fill: #8cc0e8; }
+.cs-window { fill: #cde6f4; }
+.cs-city { fill: #a8bccb; }
+.cs-crane-box { fill: #e0644e; }
+.cs-paper { fill: #ffffff; }
+.cs-card { fill: #fdf3c8; }
+.cs-device { fill: #3b4049; }
+.cs-screen { fill: #dfeaf0; }
+.cs-screen-text { font-family: var(--np-label); font-size: 9.7px; font-weight: 700; text-anchor: middle; fill: #161412; }
+.cs-screen-text.is-tiny { font-size: 5.7px; font-weight: 400; }
+.cs-screen-text.is-mid { font-size: 7.9px; }
+.cs-tag { fill: #f2d98c; }
+.cs-eye-white { fill: #ffffff; }
+.cs-saree-edge { fill: #c23b5e; }
+.cs-flower { fill: #ffffff; }
+.cs-bindi { fill: #c0392b; }
+.cs-crow { fill: #2b2a2d; }
+.cs-sill { fill: #d8c3a0; }
+.cs-cardigan { fill: #8c6f9e; }
+.cs-sash { fill: #f2d98c; }
+.cs-cane { fill: #8a5a34; }
+.cs-whitehair { fill: #faf9f5; }
+.cs-calendar-top { fill: #2b7a4b; }
+.cs-prop.is-sash { font-size: 7.9px; letter-spacing: 0.12em; }
+.cs-board-cork { fill: #c99a62; }
+.cs-pin { fill: #c0392b; }
+.cs-gate { fill: none; }
+.cs-prop.is-huge { font-size: 17.6px; }
+.cs-shout.is-small { font-size: 10.6px; }
+.cs-sky { fill: #d7ecf5; }
+.cs-school { fill: #f3e2c2; }
+.cs-line.is-chalk { stroke: #f4f1e8; }
+
+/* Colours the strips share with the face and clothes of each character. */
+.ct-hair { fill: #161412; }
+.ct-ink { fill: #161412; }
+.ct-mouth-open { fill: #8e2f2a; }
+.ct-overshirt { fill: #e3dccd; }
+.ct-shoe { fill: #3a2f27; }
+.ct-tee { fill: #faf9f5; }
+.ct-teeth { fill: #ffffff; }
+.ct-trouser { fill: #4d5866; }

@@ -10,11 +10,6 @@ const plates = {
 		phone: { src: '/nameplate/portfolio-small.svg', width: 2763, height: 293 },
 		small: { src: '/nameplate/portfolio-small.svg', width: 2763, height: 293 },
 	},
-	resume: {
-		alt: 'Sreekaran Résumé',
-		wide: { src: '/nameplate/resume.svg', width: 1904, height: 226 },
-		phone: { src: '/nameplate/resume-small.svg', width: 1896, height: 218 },
-	},
 	name: {
 		alt: 'Sreekaran Reddy',
 		small: { src: '/nameplate/name-small.svg', width: 1767, height: 293 },

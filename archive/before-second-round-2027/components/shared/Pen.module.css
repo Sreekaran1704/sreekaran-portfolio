@@ -1,0 +1,8 @@
+.word { position: relative; display: inline-block; white-space: nowrap; }
+.word[data-on='true'] { font-weight: var(--pen-weight, 600); }
+/* the bold width is always there, so nothing beside it moves when the circle does */
+.word::after { content: attr(data-word); display: block; height: 0; overflow: hidden; font-weight: var(--pen-weight, 600); visibility: hidden; }
+.ring { position: absolute; top: -9px; left: calc(-1 * var(--pen-side, 13px)); width: calc(100% + 2 * var(--pen-side, 13px)); height: calc(100% + 18px); overflow: visible; fill: none; stroke: var(--pen, #233fba); stroke-width: 2.25; stroke-linecap: round; pointer-events: none; }
+.ring path { stroke-dasharray: 480; animation: draw 0.9s cubic-bezier(0.3, 0.5, 0.4, 1); }
+@keyframes draw { from { stroke-dashoffset: 480; } }
+@media (prefers-reduced-motion: reduce) { .ring path { animation: none; } }

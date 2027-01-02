@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A24 direction, draft</title>
+<style>
+@font-face{font-family:Sentient;src:url(../../styles/fonts/sentient/Sentient-Variable.woff2);font-weight:200 700}
+@font-face{font-family:Hand;src:url(hand.ttf)}
+:root{--ink:#14130f;--paper:#faf9f5;--pen:#2340b8;--m:clamp(20px,4.2vw,60px)}
+*{box-sizing:border-box;margin:0}
+body{background:#05070c;color:var(--ink);font:400 17px/1.5 Sentient,Georgia,serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}
+.f{position:relative;height:100svh;min-height:600px;overflow:hidden}
+.f h2{font-weight:400;letter-spacing:-.022em;line-height:1.06;text-wrap:balance}
+/* film grain over the two photographic frames */
+.grain::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:6;opacity:.3;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)'/%3E%3C/svg%3E")}
+/* 1. the window */
+.open{background:#070b14;color:#f4f1e8}
+.open>*{position:absolute}
+.sky{inset:-3%;background:radial-gradient(60% 80% at 41% 40%,#2a3f68 0,#14213d 42%,#080d19 100%)}
+.moon{width:min(25vw,360px);left:29.5%;top:25%;filter:drop-shadow(0 0 70px rgba(170,195,245,.45)) contrast(1.05)}
+.cloud{left:-10%;bottom:-3%;width:130%;opacity:.5;filter:brightness(.55)}
+.win{left:0;bottom:0;width:100%;height:auto;min-height:0;filter:brightness(.82) contrast(1.08)}
+.fly{width:min(11vw,160px);left:54%;top:35%;transform:rotate(14deg);filter:brightness(.9) saturate(.35) drop-shadow(0 0 22px rgba(190,210,255,.35))}
+.shade{inset:0;background:linear-gradient(#04060bcc 0,transparent 30%,transparent 58%,#04060bf0 100%)}
+.bar{z-index:7;left:var(--m);right:var(--m);top:26px;display:flex;justify-content:space-between;font-size:16px}
+.bar nav{display:flex;gap:30px}.bar a{text-decoration:none}
+.name{z-index:7;left:var(--m);width:calc(100% - 2*var(--m));top:76px;filter:invert(1) sepia(.12)}
+.say{z-index:7;left:var(--m);right:var(--m);bottom:40px;display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.say h2{font-size:clamp(30px,3.3vw,48px)}.say p{max-width:20ch;text-align:right;flex:none;font-size:20px}
+/* 2. the letter */
+.letter{background:#f6f1e3;color:#1c2f86}
+.letter .big{position:absolute;left:11.5%;top:0;font:500 min(12.7vw,23svh)/1 Hand;--l:min(15.9vw,25svh);line-height:var(--l);white-space:nowrap;letter-spacing:-.02em;padding-top:calc(var(--l)*.05)}
+.letter .rule{position:absolute;inset:0;--l:min(15.9vw,25svh);background:repeating-linear-gradient(transparent 0 calc(var(--l) - 1.5px),#a9b3cf calc(var(--l) - 1.5px) var(--l))}
+.letter .mar{position:absolute;left:9%;top:0;bottom:0;width:1.5px;background:#d99a90}
+.letter .cap{position:absolute;right:var(--m);bottom:38px;color:var(--ink);width:min(330px,80vw);background:#f6f1e3;padding:14px 0 0 18px}
+.cap h2{font-size:28px;margin-bottom:8px}.cap a{display:inline-block;margin-top:10px}
+/* 3. the delay */
+.late{background:var(--paper)}
+.late svg{position:absolute;inset:0;width:100%;height:100%}
+.late h2{position:absolute;left:var(--m);top:52px;font-size:clamp(32px,4.1vw,60px)}
+.late .num{position:absolute;left:calc(var(--m) - .05em);top:min(25vw,31svh);font-weight:300;font-size:min(27vw,43svh);line-height:.8;letter-spacing:-.06em;color:var(--pen);font-variant-numeric:lining-nums}
+.late .unit{position:absolute;left:var(--m);top:calc(min(25vw,31svh) + min(23vw,37svh));max-width:31ch}
+.late .unit a{display:inline-block;margin-top:10px}
+/* 4. the person */
+.me{background:#1a120b;color:#17110a}
+.me img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:50% 17%}
+.me .t{position:absolute;z-index:7;right:var(--m);top:13%;width:33%}
+.me h2{font-size:clamp(34px,4.4vw,64px)}.me p{margin-top:20px}
+@media(max-width:700px){
+ .bar nav a:not(:last-child){display:none}.name{top:70px}
+ .win{width:auto;height:100svh;left:-46svh;max-width:none}.moon{width:56vw;left:20%;top:30%}.fly{width:25vw;left:59%;top:47%}.cloud{width:300%}
+ .say{display:block;bottom:30px}.say p{text-align:left;max-width:none;margin-top:12px}
+ .letter .big{left:15%;font-size:25.5vw;--l:13svh;line-height:var(--l);font-size:min(21.5vw,13svh)}.letter .rule{--l:13svh}.letter .mar{left:11%}
+ .letter .cap{left:15%;right:auto;bottom:20px;padding-left:0;width:78%}
+ .late .num{top:21svh;font-size:50vw}.late .unit{top:calc(21svh + 45vw)}
+ .me img{object-position:33% 0;height:72%}.me{background:#ece7dc}.me .t{left:var(--m);right:var(--m);width:auto;top:auto;bottom:28px}.me p{margin-top:10px}
+}
+@media(max-width:700px) and (max-height:760px){
+ .letter .big{--l:10.6svh;font-size:min(20vw,10.8svh)}.letter .rule{--l:10.6svh}.letter .cap{bottom:12px;padding-top:6px}.cap h2{font-size:22px;margin-bottom:2px}.cap a{margin-top:4px}.letter .cap p{font-size:16px;line-height:1.4}
+ .me img{height:61%}.me h2{font-size:31px}
+}
+</style></head><body>
+<section class="f open grain" id="o">
+ <div class="sky" data-d="6"></div><img class="moon" data-d="14" src="../../public/film/l/moon.webp" alt=""><img class="cloud" data-d="22" src="../../public/film/l/deck3.webp" alt="">
+ <img class="fly" data-d="46" src="../../public/film/l/A108.webp" alt="A letter folded into a paper plane">
+ <img class="win" src="lower.webp" alt="A window at night, with a bare tree outside and a 2026 diary on the sill"><div class="shade"></div>
+ <div class="bar"><span>Here to see my work?</span><nav><a href="#">Projects</a><a href="#">Experience</a><a href="#">About</a><a href="#">Writing</a><a href="#">Menu</a></nav></div>
+ <img class="name" src="../../public/nameplate/portfolio-small.svg" alt="Sreekaran Reddy Portfolio">
+ <div class="say"><h2>I built an app to write<br>to your future self.</h2><p><a href="#">Send the letter</a></p></div>
+</section>
+<section class="f letter"><div class="rule"></div><div class="mar"></div>
+ <p class="big" id="b"></p>
+ <div class="cap"><h2>Lettersplus</h2><p>Write a letter today. It comes back in a year. I designed and built it for Android.</p><a href="#">See how I made it</a></div></section>
+<section class="f late"><svg id="c" aria-hidden="true"></svg><h2>Did assigned seats make Southwest late?</h2><p class="num">7.0</p>
+ <div class="unit"><p>minutes later than its rivals, on average, once seats were assigned. It was 1.5 before the changes. The timing fits. It isn’t proof.</p><a href="#">See what I found</a></div></section>
+<section class="f me grain"><img src="../../public/images/sreekaran_profile.jpg" alt="Sreekaran Reddy"><div class="t"><h2>The good part is usually in the second look.</h2><p>Sreekaran Reddy, data scientist. <a href="#">Resume</a></p></div></section>
+<script>
+const small=innerWidth<=700;
+document.getElementById('b').innerHTML=(small?['I want to','remember','the sound','of them','falling into','the tin.']:['I want to remember','the sound of them','falling into the tin.']).join('<br>');
+const D=[-0.79,3.06,3.14,2.64,1.9,2.14,-5.91,-1.4,2.24,3.25,2.24,4.09,0.53,2.22,1.54,2.96,5.18,3.75,2.14,2.63,5.45,5.98,5.7,4.07,-2.46,3.76,5.92,7.08,9.67,10.73,4.76,6.63,8.9];
+function bars(){const s=document.getElementById('c'),W=s.clientWidth,H=s.clientHeight,sm=W<=700,m=sm?20:Math.min(60,W*.042),l=sm?m:W*.43,r=W-m,z=sm?H*.835:H*.68,u=(sm?H*.17:H*.47)/10.73,st=(r-l)/33;let o='';
+D.forEach((v,i)=>{const p=i<17?0:i<25?1:2;o+=`<rect x="${l+i*st}" y="${v>0?z-v*u:z}" width="${st*.62}" height="${Math.abs(v)*u}" fill="${p==2?'#2340b8':p==1?'#8d8a82':'#cfccc3'}"/>`});
+o+=`<path d="M${l} ${z}H${r}" stroke="#14130f"/>`;const q=H*.965;const T=(i,a,c='#14130f')=>`${i?`<path d="M${l+i*st-st*.19} ${z}V${q-22}" stroke="${c}" stroke-opacity=".35"/>`:''}<text x="${l+i*st-(i?st*.19:0)}" y="${q}" font-family="Sentient" font-size="${sm?14:16}" fill="${c}">${a}</text>`;
+o+=T(0,sm?'2024':'January 2024')+T(17,'Bag fees')+T(25,sm?'Seats':'Assigned seats','#2340b8');s.innerHTML=o}
+bars();addEventListener('resize',bars);
+// The window answers the reader: the sky, the moon and the letter shift as you move, like looking out from a different spot.
+if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){let x=0,y=0,a=0,b=0;const L=[...document.querySelectorAll('[data-d]')];document.getElementById('o').addEventListener('pointermove',e=>{a=e.clientX/innerWidth-.5;b=e.clientY/innerHeight-.5});(function t(){x+=(a-x)*.05;y+=(b-y)*.05;L.forEach(e=>e.style.translate=`${-x*e.dataset.d}px ${-y*e.dataset.d*.6}px`);requestAnimationFrame(t)})()}
+</script></body></html>

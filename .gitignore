@@ -33,3 +33,25 @@ yarn-error.log*
 
 # vercel
 .vercel
+
+
+# draft pictures, videos and sound in design (kept on this computer only)
+/design/**/*.png
+/design/**/*.jpg
+/design/**/*.jpeg
+/design/**/*.webp
+/design/**/*.gif
+/design/**/*.avif
+/design/**/*.mp4
+/design/**/*.webm
+/design/**/*.mov
+/design/**/*.wav
+/design/**/*.mp3
+/design/**/*.m4a
+/design/**/*.blend
+/design/**/*.blend1
+/design/**/*.glb
+/design/**/*.exr
+/design/**/*.hdr
+/design/**/*.npy
+/design/**/*.npz

@@ -1,0 +1,93 @@
+/* The full study behind a short story (RoomStory.jsx), on the same paper and in the same type.
+   It sits on top of CaseStory.module.css, which the older pages still use as it is; the class
+   is repeated so these rules win over the site-wide reader and chart styles. */
+.study { --np-paper: #faf9f5; --np-sheet: #f0ede3; --np-ink: #17150f; --np-ink-soft: #2b2821; --np-muted: #5c584e; --np-hairline: rgba(23, 21, 15, 0.2); --np-marker: none; --d-blue: #233fba; --d-quiet: #d6d2c6; --c-action: #233fba; --gut: 9.17vw; margin-top: -76px; padding: max(116px, 9.5vw) 0 7rem; background: var(--np-paper); font-size: 1.125rem; }
+:global(html[data-edition='bw']) .study { --np-paper: #fff; --np-sheet: #f0f0f0; --np-ink: #0d0d0d; --d-blue: #0d0d0d; --d-quiet: #d6d6d6; --c-action: #0d0d0d; }
+.study.study.study > div { max-width: none; padding-inline: var(--gut); }
+
+/* ---------- type: one weight, size does the work ---------- */
+.study.study.study :is(h1, h2, h3, p, dt, dd, b, summary) { font-weight: 400; }
+.study.study.study strong { font-weight: 500; }
+.study.study.study h1 { font-size: clamp(2.75rem, 6vw, 7rem); line-height: 1.02; letter-spacing: -0.035em; }
+.study.study.study h2 { font-size: clamp(2.125rem, 4.35vw, 5rem); line-height: 1.06; letter-spacing: -0.03em; }
+.study.study.study h3 { font-size: clamp(1.4375rem, 2vw, 2rem); line-height: 1.2; letter-spacing: -0.01em; }
+.study.study.study svg text { font-weight: 500; }
+.study.study.study header > div > p + p { text-wrap: pretty; }
+
+/* ---------- links and buttons are underlined words ---------- */
+.study.study.study :is(a, button) { display: inline-flex; min-height: 44px; padding: 0; align-items: center; border: 0; background: none; box-shadow: none; color: var(--np-ink); font: 500 1.0625rem/1.4 var(--np-body); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.study.study.study :is(a, button):hover { color: var(--np-ink); background: none; text-decoration-thickness: 2px; }
+.study.study.study :is(a, button):active { opacity: 0.65; }
+.study.study.study :is(a, button, select, input, summary):focus-visible { outline: 2px solid var(--d-blue); outline-offset: 3px; border-radius: 2px; }
+.study.study.study button:disabled { opacity: 0.3; text-decoration: none; }
+.study.study.study header > a, .study.study.study > div > p > a { font-size: 1.0625rem; }
+.study.study.study header p:last-child { gap: 0 1.75rem; }
+.study.study.study [role='group'] button { padding-inline: 2px; gap: 0.4em; white-space: nowrap; }
+
+/* ---------- one thin line where a new part starts ---------- */
+.study.study.study > div > :is(section, figure) { border-top-width: 1px; border-top-color: var(--np-hairline); }
+.study.study.study figure i { border-color: var(--np-paper); white-space: nowrap; }
+.study.study.study > div > figure i + i { padding-inline: 0.25rem; }
+.study.study.study [role='img'] { overflow: visible; }
+
+/* ---------- the notebook ---------- */
+.study.study.study details { border-color: var(--np-hairline); }
+.study.study.study details summary { padding: 1.1rem 0; font: 400 clamp(1.25rem, 1.8vw, 1.75rem)/1.3 var(--np-body); }
+.study.study.study details summary:hover span { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.study.study.study details summary i { width: 2rem; height: 2rem; border: 0; background: none; color: inherit; font-size: 1.75rem; }
+.study.study.study details > div { padding: 0.5rem 0 3rem; }
+.study.study.study details :global(.rd-body) { max-width: none; }
+.study.study.study :global(.fh-plain-list) { display: block; margin: 0; padding: 0; list-style: none; }
+.study.study.study :global(.fh-plain-list) li { display: block; width: auto; max-width: 46rem; margin: 0; padding: 0.9rem 0; border: 0; background: none; box-shadow: none; color: var(--np-ink-soft); font-size: 1.125rem; line-height: 1.6; }
+.study.study.study :global(.fh-plain-list) li + li { border-top: 1px solid var(--np-hairline); }
+.study.study.study :global(.fh-plain-list) li::before { display: none; }
+.study.study.study :global(.fh-plain-list) li > a { min-height: 0; }
+
+/* ---------- the three charts ---------- */
+.study.study.study :global(.fh-interactive) { max-width: 60rem; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+.study.study.study :global(.fh-interactive) + :global(.fh-interactive) { margin-top: 4.5rem; }
+.study.study.study :global(.fh-interactive) figcaption { margin-bottom: 1.25rem; padding: 0; border: 0; }
+.study.study.study :global(.fh-interactive) figcaption strong { font: 400 clamp(1.5rem, 2.4vw, 2.25rem)/1.2 var(--np-body); letter-spacing: -0.015em; }
+.study.study.study :global(.fh-interactive) :is(figcaption span, label, div > span, div > strong, caption) { color: var(--np-muted); font: 400 1.0625rem/1.5 var(--np-body); }
+.study.study.study :global(.fh-interactive) p { max-width: 46rem; margin: 1.25rem 0 0; color: var(--np-ink-soft); font-size: 1.0625rem; line-height: 1.6; }
+.study.study.study :global(.fh-interactive) select { min-height: 44px; padding: 0 1.75rem 0 2px; border: 0; border-bottom: 1px solid var(--np-ink); border-radius: 0; appearance: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%2317150f' stroke-width='1.5'/%3E%3C/svg%3E") right 4px center / 12px no-repeat; box-shadow: none; color: var(--np-ink); font: 500 1.0625rem/1.4 var(--np-body); }
+.study.study.study :global(.fh-interactive) input { accent-color: var(--d-blue); }
+.study.study.study :global(.fh-interactive) > svg { margin-top: 1.5rem; }
+.study.study.study :is(:global(.fh-chart-label), :global(.fh-chart-tick)) { fill: var(--np-ink); font: 400 14px/1 var(--np-body); stroke: var(--np-paper); stroke-width: 6px; paint-order: stroke; stroke-linejoin: round; }
+.study.study.study :global(.fh-chart-table) { width: 100%; min-width: 0; margin-top: 1.5rem; border: 0; }
+.study.study.study :global(.fh-chart-table) :is(tr, th, td) { background: none; }
+.study.study.study :global(.fh-chart-table) :is(th, td) { padding: 0.7rem 0.75rem 0.7rem 0; border: 0; border-bottom: 1px solid var(--np-hairline); color: var(--np-ink); font: 400 1.0625rem/1.4 var(--np-body); text-align: left; white-space: normal; }
+.study.study.study :global(.fh-chart-table) thead th { color: var(--np-muted); }
+
+/* ---------- ideas kept, changed and cut ---------- */
+.study.study.study :global(.cs-board) { margin: 0; }
+.study.study.study :global(.cs-board-head) { border-bottom: 0; margin-bottom: 0.5rem; padding-bottom: 0; }
+.study.study.study :global(.cs-board-head) h2 { font: 400 clamp(1.5rem, 2.4vw, 2.25rem)/1.2 var(--np-body); }
+.study.study.study :global(.cs-board-filter) { display: flex; gap: 1.25rem; }
+.study.study.study :global(.cs-board-filter) button { display: inline-block; padding: 0; box-shadow: none; color: var(--np-muted); font-size: 1.0625rem; text-decoration: none; }
+.study.study.study :global(.cs-board-filter) button:hover, .study.study.study :global(.cs-board-filter) button[aria-pressed='true'] { color: var(--np-ink); background: none; text-decoration: underline; text-decoration-thickness: 1px; }
+.study.study.study :global(.cs-board-filter) span { margin-left: 0.35em; }
+.study.study.study :global(.cs-notes) { gap: 0 4rem; }
+.study.study.study :global(.cs-note) { --stamp: var(--np-muted); padding: 1.5rem 0; border: 0; border-top: 1px solid var(--np-hairline); background: none; box-shadow: none; transform: none; }
+.study.study.study :global(.cs-note):global(.is-kept) { --stamp: var(--d-blue); }
+.study.study.study :global(.cs-note) h3 { margin: 0.25rem 0 0.4rem; font: 400 1.375rem/1.3 var(--np-body); text-decoration: none; }
+.study.study.study :global(.cs-note) p { font-size: 1.0625rem; }
+.study.study.study :global(.cs-stamp) { padding: 0; border: 0; font: 500 1rem/1.4 var(--np-body); transform: none; }
+
+@media (max-width: 1079px) {
+	.study { margin-top: -56px; padding-top: 96px; }
+	.study.study.study figure i { white-space: normal; }
+	.study.study.study [role='group'] div:has(> button) { gap: 0.5rem; }
+}
+@media (max-width: 719px) {
+	.study { --gut: 5.13vw; padding-top: 72px; padding-bottom: 4rem; font-size: 1.0625rem; }
+	.study.study.study h1 { font-size: 11.5vw; }
+	.study.study.study h2 { font-size: 9.2vw; }
+	.study.study.study :global(.fh-chart-table) :is(th, td) { padding-right: 0.5rem; font-size: 0.9375rem; }
+	.study.study.study :global(.fh-interactive) + :global(.fh-interactive) { margin-top: 3.5rem; }
+	.study.study.study :global(.cs-board-filter) { gap: 1rem; }
+}
+
+/* As in the story: the name is on the pencil, and nothing floats over the words. */
+:global(html):has(.study) :global(.np-masthead) { display: none; }
+:global(body):has(.study) :global(.scrollToTop) { display: none !important; }

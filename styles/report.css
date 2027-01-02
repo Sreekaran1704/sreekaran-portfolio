@@ -13,7 +13,7 @@
 	display: block;
 	width: 100%;
 	height: auto;
-	background: #fbf6ea;
+	background: #faf9f5;
 	box-shadow: 5px 5px 0 var(--np-ink);
 }
 
@@ -21,7 +21,7 @@
 	margin: 0.8rem 0 0;
 	font-family: var(--np-body);
 	font-size: var(--t-body);
-	font-style: italic;
+	font-style: normal;
 	text-align: center;
 	color: var(--np-ink-soft, var(--np-ink));
 }
@@ -86,7 +86,7 @@
 
 .cs-hatch {
 	fill: none;
-	stroke: #1d1916;
+	stroke: #161412;
 	stroke-width: 0.9;
 	stroke-linecap: round;
 	opacity: 0.55;
@@ -97,12 +97,12 @@
 	opacity: 0.16;
 }
 
-.cs-ground { fill: #fbf6ea; }
+.cs-ground { fill: #faf9f5; }
 .cs-grain { opacity: 0.08; mix-blend-mode: multiply; }
 
 .cs-line {
 	fill: none;
-	stroke: #1d1916;
+	stroke: #161412;
 	stroke-width: 2.1;
 	stroke-linecap: round;
 	stroke-linejoin: round;
@@ -113,13 +113,13 @@
 
 .cs-border {
 	fill: none;
-	stroke: #1d1916;
+	stroke: #161412;
 	stroke-width: 3;
 	stroke-linejoin: round;
 }
 
 .cs-balloon {
-	fill: #fffdf6;
+	fill: #ffffff;
 }
 
 .cs-say {
@@ -127,7 +127,7 @@
 	font-size: 11px;
 	font-weight: 700;
 	text-anchor: middle;
-	fill: #1d1916;
+	fill: #161412;
 }
 
 .cs-say.is-small { font-size: 9.7px; }
@@ -137,19 +137,12 @@
 	font-size: 8.4px;
 	font-weight: 700;
 	text-anchor: middle;
-	fill: #1d1916;
+	fill: #161412;
 }
 
 .cs-prop.is-big { font-size: 12.3px; }
 .cs-prop.is-tiny { font-size: 6.6px; }
 .cs-prop.is-light { fill: #fff; }
-
-.cs-chalk {
-	font-family: var(--np-label);
-	font-size: 9.7px;
-	font-weight: 700;
-	fill: #2b5d8a;
-}
 
 .cs-shout {
 	font-family: var(--np-label);
@@ -162,15 +155,15 @@
 .cs-shout.is-quiet {
 	font-size: 9.7px;
 	font-weight: 400;
-	fill: #5b544a;
+	fill: #5c584e;
 }
 
 .cs-mutter {
 	font-family: var(--np-label);
 	font-size: 9.7px;
-	font-style: italic;
+	font-style: normal;
 	text-anchor: middle;
-	fill: #5b544a;
+	fill: #5c584e;
 }
 
 .cs-frames {
@@ -187,79 +180,49 @@
 .cs-floor { fill: #ecdcc7; }
 .cs-skin-me { fill: #ecc29f; }
 .cs-skin { fill: #e9b98f; }
-.cs-kurta { fill: #fbfbf6; }
-.cs-dhoti { fill: #f4f2ea; }
-.cs-scarf { fill: #f0c24a; }
-.cs-tuft { fill: #f5f2ea; }
+.cs-kurta { fill: #faf9f5; }
 .cs-specs { fill: rgba(255, 255, 255, 0.3); }
 .cs-saree { fill: #e9a2b6; }
-.cs-suit { fill: #9aa3ad; }
-.cs-tie { fill: #c0392b; }
-.cs-cap { fill: #f6f4ee; }
+.cs-cap { fill: #faf9f5; }
 .cs-uniform { fill: #8cc0e8; }
-.cs-coin { fill: #f2c94c; }
-.cs-door { fill: #d8c6ea; }
 .cs-window { fill: #cde6f4; }
 .cs-city { fill: #a8bccb; }
 .cs-crane-box { fill: #e0644e; }
-.cs-ledger { fill: #d9b48a; }
-.cs-machine { fill: #c7cdd4; }
-.cs-machine-top { fill: #9aa4ae; }
-.cs-paper { fill: #fffdf6; }
+.cs-paper { fill: #ffffff; }
 .cs-card { fill: #fdf3c8; }
-.cs-scroll { fill: #f7e9c6; }
-.cs-scissors { stroke: #6d7178; }
-.cs-curtain { fill: #c86d6d; }
-.cs-whistle { fill: #c0c6cc; }
 .cs-device { fill: #3b4049; }
 .cs-screen { fill: #dfeaf0; }
-.cs-screen-text { font-family: var(--np-label); font-size: 9.7px; font-weight: 700; text-anchor: middle; fill: #1d1916; }
+.cs-screen-text { font-family: var(--np-label); font-size: 9.7px; font-weight: 700; text-anchor: middle; fill: #161412; }
 .cs-screen-text.is-tiny { font-size: 5.7px; font-weight: 400; }
 .cs-screen-text.is-mid { font-size: 7.9px; }
-.cs-flag { fill: #e0644e; }
-.cs-table { fill: #c9a27b; }
-.cs-cup { fill: #fffdf6; }
 .cs-tag { fill: #f2d98c; }
-.cs-file { fill: #c0392b; }
-.cs-sweat { fill: #bfe3f2; }
-.cs-clock-half { fill: #9fd3a8; }
-.cs-eye-white { fill: #fffdf6; }
-.cs-marigold { fill: #f6b72c; }
-.cs-marigold-deep { fill: #e8781e; }
-.cs-tea { fill: #b98154; }
+.cs-eye-white { fill: #ffffff; }
 .cs-saree-edge { fill: #c23b5e; }
-.cs-flower { fill: #fffdf6; }
+.cs-flower { fill: #ffffff; }
 .cs-bindi { fill: #c0392b; }
 .cs-crow { fill: #2b2a2d; }
 .cs-sill { fill: #d8c3a0; }
 .cs-cardigan { fill: #8c6f9e; }
 .cs-sash { fill: #f2d98c; }
 .cs-cane { fill: #8a5a34; }
-.cs-whitehair { fill: #f4f1ea; }
+.cs-whitehair { fill: #faf9f5; }
 .cs-calendar-top { fill: #2b7a4b; }
 .cs-prop.is-sash { font-size: 7.9px; letter-spacing: 0.12em; }
-.cs-frame { fill: #b98b4f; }
-.cs-mat { fill: #fbf3df; }
-.cs-plaque { fill: #e9cf86; }
 .cs-board-cork { fill: #c99a62; }
 .cs-pin { fill: #c0392b; }
 .cs-gate { fill: none; }
 .cs-prop.is-huge { font-size: 17.6px; }
 .cs-shout.is-small { font-size: 10.6px; }
-.cs-board { fill: #2f4a3a; }
-.cs-desk { fill: #c9a27b; }
 .cs-sky { fill: #d7ecf5; }
 .cs-school { fill: #f3e2c2; }
-.cs-banner { fill: #c0392b; }
-.cs-chalk.is-light { fill: #f4f1e8; }
 .cs-line.is-chalk { stroke: #f4f1e8; }
 
 /* Colours the strips share with the face and clothes of each character. */
-.ct-hair { fill: #26211c; }
-.ct-ink { fill: #1d1916; }
+.ct-hair { fill: #161412; }
+.ct-ink { fill: #161412; }
 .ct-mouth-open { fill: #8e2f2a; }
 .ct-overshirt { fill: #e3dccd; }
 .ct-shoe { fill: #3a2f27; }
-.ct-tee { fill: #fbfaf6; }
-.ct-teeth { fill: #fffdf8; }
+.ct-tee { fill: #faf9f5; }
+.ct-teeth { fill: #ffffff; }
 .ct-trouser { fill: #4d5866; }

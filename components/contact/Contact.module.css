@@ -1,56 +1,40 @@
-.desk { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); align-items: start; gap: 3.5rem; margin-bottom: 3.5rem; }
-/* One sheet of writing paper on the page. */
-.letter { position: relative; padding: 2.75rem 3rem 2.75rem; background: var(--np-sheet); box-shadow: 0 1px 0 rgba(22, 20, 18, 0.25), 0 14px 30px -18px rgba(22, 20, 18, 0.55); font-family: var(--np-body); font-size: 1.25rem; line-height: 2.1; color: var(--np-ink); }
-.letter > p { margin: 0 0 0.6rem; }
-.letter .dear { margin-bottom: 1rem; font-family: var(--np-headline); font-size: 2rem; font-weight: 900; line-height: 1.2; }
-.letter label { position: relative; display: block; }
-.stamp { position: absolute; top: 1.75rem; right: 2rem; width: 4.75rem; height: auto; transform: rotate(4deg); }
-/* The last writing line runs on past its end as a vine, down into the empty corner. It hangs from the line, so it
-   follows when the box is made taller. */
-.vine { position: absolute; z-index: 1; top: calc(100% - 2px); right: -20px; width: 250px; aspect-ratio: 750 / 390; background: url('/kalamkari/letter-vine.webp') 0 0 / 100% 100%; pointer-events: none; }
-/* The hem of the sheet, a strip of saree border. */
-.letter::after { content: ''; position: absolute; right: 0; bottom: 0; left: 0; height: 16px; background: url('/kalamkari/ikat-strip.webp') center / 288px 16px repeat-x; pointer-events: none; }
-.blank { width: 11.5rem; max-width: 100%; min-height: 44px; padding: 0 0.35rem; background: none; border: 0; border-bottom: 2px solid var(--np-ink); border-radius: 0; font-family: var(--np-body); font-size: 1.125rem; font-style: italic; line-height: 1.5; color: var(--np-ink); }
-.blank::placeholder { color: var(--np-muted); opacity: 1; }
-.blank:focus { background: #f3cf7355; }
-select.blank { width: auto; padding-right: 2rem; appearance: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23161412' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 0.6rem center / 0.8rem; cursor: pointer; }
-textarea.blank { display: block; width: 100%; padding: 0.35rem; resize: vertical; }
-.letter .send { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.75rem 0 0.75rem; line-height: 1.4; }
-.letter .note { margin: 0; font-family: var(--np-label); font-size: var(--t-small); line-height: 1.5; color: var(--np-muted); }
+/* Things lie where design/last-draft/last.py put them: --k is one of its units. */
+.contact { --k: calc(var(--u) * 6.25); }
+.contact img { position: absolute; max-width: none; pointer-events: none; }
+.plane { top: calc(var(--k) * 6.6); left: calc(var(--k) * 0.6); width: calc(var(--k) * 4.2); height: calc(var(--k) * 3.3); }
+.pen { top: calc(var(--k) * 3); left: calc(var(--k) * 12.95); width: calc(var(--k) * 3.2); height: calc(var(--k) * 6.4); }
+.ways { position: absolute; top: calc(50% - var(--u) * 31.25 + max(84px, var(--u) * 7.2) + var(--u) * 18); left: 9.17vw; width: calc(var(--u) * 27); }
+.contact .ways p + p { margin-top: 12px; }
+.letter { position: absolute; top: calc(var(--k) * 1.7); left: calc(var(--k) * 7.15); width: calc(var(--k) * 6.3); height: calc(var(--k) * 7.5); padding: calc(var(--u) * 3.4) calc(var(--u) * 2.9); font-size: var(--f-read); line-height: 1.5; }
+.letter > :not(img) { position: relative; }
+.contact .sheet { top: -4%; left: -1.587%; width: 111.11%; height: 109.33%; }
+.letter > p + p, .letter label { display: block; margin-top: calc(var(--u) * 1.1); }
+.letter span:has(> .blank) { white-space: nowrap; }
+.contact .blank { box-sizing: border-box; width: auto; min-width: 4em; max-width: min(17em, 62vw); height: 2.1em; padding: 0 0.25em; border: 0; border-radius: 0; outline: 0; background: linear-gradient(var(--blue), var(--blue)) 0 calc(100% - 0.28em) / 100% 1px no-repeat; color: var(--blue); font: inherit; field-sizing: content; }
+.blank::placeholder { color: var(--blue); opacity: 0.8; }
+/* The blank you are in: a thick line, and the paper around it turns a little blue. */
+.contact .letter .blank:hover { background-size: 100% 2px; }
+.contact .letter .blank:focus { background-size: 100% 3px; background-color: color-mix(in srgb, var(--blue) 11%, transparent); }
+:global(html) .contact .letter .blank:is(:focus, :focus-visible) { outline: 0; box-shadow: none; }
+.contact select.blank { appearance: none; cursor: pointer; }
+.contact textarea.blank { display: block; width: 100%; max-width: none; height: auto; min-height: 2.1em; max-height: 7.1em; padding: 0.25em 0 0.45em; resize: none; }
+.letter .send { margin-top: calc(var(--u) * 1.6); }
+.letter .note { margin-top: calc(var(--u) * 0.8); font-size: var(--f-note); }
 
-.ways { display: grid; gap: 1.75rem; }
-.slim { display: none; }
-.ways > div + div { padding-top: 1.75rem; border-top: 1px solid var(--np-hairline); }
-.ways h3 { margin: 0; font-family: var(--np-headline); font-size: var(--t-h3); font-weight: 900; line-height: 1.15; color: var(--np-ink); }
-.ways p { margin: 0.4rem 0 0.9rem; font-family: var(--np-body); font-size: var(--t-body); line-height: 1.55; color: var(--np-ink-soft); }
-.ways .address { display: block; margin-top: 0.4rem; font-family: var(--np-label); font-weight: 700; color: var(--c-action); overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: 3px; }
-
-:global(html[data-edition='bw']) :is(.stamp, .vine), :global(html[data-edition='bw']) .letter::after { filter: grayscale(1); }
-:global(html[data-edition='bw']) .letter { box-shadow: 0 0 0 1px #161616; }
-:global(html[data-edition='bw']) .blank:focus { background: #ececec; }
-
-@media (min-width: 1020px) and (max-width: 1319px) {
-	.vine { right: -15px; width: 115px; aspect-ratio: 345 / 390; background-image: url('/kalamkari/letter-sprig.webp'); }
-	.letter .note { padding-right: 8rem; }
-}
-@media (max-width: 1019px) {
-	.desk { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
-	.ways { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
-	.ways > div + div { padding-top: 0; border-top: 0; }
-	.ways .address { font-size: var(--t-small); }
-}
-@media (max-width: 719px) {
-	.letter { padding: 1.75rem 1.25rem 2.25rem; font-size: 1.125rem; }
-	.letter .dear { font-size: 1.625rem; padding-right: 4.5rem; min-height: 4rem; }
-	.stamp { top: 1.25rem; right: 1.1rem; width: 3.75rem; }
-	.vine { right: -12px; width: 92px; aspect-ratio: 345 / 555; background-image: url('/kalamkari/letter-sprig-long.webp'); }
-	.letter .note { padding-right: 8rem; }
-	/* The other ways in, as one row of buttons with the address above it. */
-	.ways { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-	.ways > div { display: contents; }
-	.ways > div > :global(.np-btn) { flex: 1 1 auto; justify-content: center; padding-inline: 0.5rem; font-size: var(--t-small); }
-	.ways h3, .ways p:not(:has(.address)), .wide { display: none; }
-	.slim { display: inline; }
-	.ways p:has(.address) { order: -1; flex: 1 0 100%; margin: 0; text-align: center; }
-	.ways .address { margin: 0; font-size: var(--t-body); }
+@media (max-width: 1000px) {
+	.contact { --k: min(15.15vw, 97px); }
+	.contact .screen { display: flex; flex-direction: column; padding-bottom: 24px; min-height: 0; }
+	.words { order: -1; }
+	.contact .words p { max-width: 66%; }
+	.pen { display: none; }
+	.plane { top: -70px; right: -10px; left: auto; width: 118px; height: 93px; }
+	.letter { position: relative; top: auto; left: auto; width: auto; height: auto; margin-top: 26px; padding: 18px 20px 26px; }
+	.letter > p + p, .letter label { margin-top: 6px; }
+	.contact .blank { max-width: min(89.7vw - 52px, 36rem); height: 44px; background-position: 0 calc(100% - 6px); }
+	.contact textarea.blank { min-height: 44px; padding: 8px 0 12px; }
+	.letter .send { margin-top: 16px; }
+	.letter .send > :first-child { flex: 1 0 100%; }
+	.letter .note { margin-top: 10px; }
+	.ways { position: relative; top: auto; left: auto; width: auto; }
+	.contact .ways { margin-top: 16px; }
 }

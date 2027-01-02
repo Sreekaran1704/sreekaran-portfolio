@@ -1,0 +1,31 @@
+/* The Writing section (Writing.jsx). Screens, frames and words come from About.module.css; here are only the books. */
+.book { position: absolute; top: var(--y); left: var(--x); width: var(--w); height: var(--h); padding: 0; border: 0; background: none; cursor: pointer; }
+/* The pressed book's spine, cut from its own photo, slides out of the pile while that photo fades in under it. */
+.slide { position: absolute; inset: 0; clip-path: polygon(var(--cut)); animation: out 0.42s cubic-bezier(0.25, 0.8, 0.3, 1); pointer-events: none; }
+/* Under the mouse, a whole book is pulled out of the pile: it sticks, gives, and slides to a stop. Those on top are dragged a little, then slip. */
+.pull { display: none; }
+@media (hover: hover) and (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+	.pull { display: block; position: absolute; inset: 0; visibility: hidden; pointer-events: none; }
+	.pull[data-on] { visibility: inherit; }
+	.behind { position: absolute; inset: 0; mask-repeat: no-repeat; }
+	.writing .pull img { position: absolute; max-width: none; mask: none; transform: translateX(var(--far, 0)); transition: transform 0.4s cubic-bezier(0.45, 0, 0.2, 1); }
+	.writing .pull [data-way='out'] { transition: transform 0.5s cubic-bezier(0.5, 0, 0.12, 1); }
+	.writing .pull [data-way='drag'] { transition: transform 0.2s cubic-bezier(0.6, 0, 0.5, 1); }
+	.slide:has(~ [role='group'] > :hover) { --from: var(--near) !important; }
+}
+@keyframes out { from { transform: translateX(var(--from)); } }
+
+/* a thin book takes a thumb too */
+@media (max-width: 760px) { .book::after { content: ''; position: absolute; inset: -2.5px 0; } }
+@media (min-width: 1001px) {
+	.writing .pile { --over: 3; --under: 0; }
+	.writing .pile > :global([class*='words']) { top: calc(100% - var(--bar) - var(--u) * 54); }
+}
+@media (max-width: 760px) and (max-aspect-ratio: 4/5) {
+	.writing > :first-child { --roof: 106vw; }
+	.writing .pile { --roof: 126vw; }
+	.book { top: var(--y2); left: var(--x2); width: var(--w2); height: var(--h2); }
+	.slide { clip-path: polygon(var(--cut2)); --from: var(--from2) !important; }
+}
+@media (prefers-reduced-motion: reduce) { .slide { display: none; } }
+:global(#articles):has(.writing) { margin: 0; padding: 0; background: #faf9f5; scroll-margin-top: 0; }

@@ -1,0 +1,83 @@
+/* ==========================================================================
+   The paper's design, the same at every size. Loaded after the other sheets:
+   the first part applies everywhere, and the later parts only lay it out for
+   the width. Each story shows what a reader needs to choose it, with the detail
+   on its own page, and every section sits on the same paper; colour lives in the
+   marks on it. Screen only, so print keeps the resume's own styles.
+   ========================================================================== */
+
+/* Belongs to a layout below. */
+
+@keyframes np-marker {
+	to {
+		background-size: 100% 42%;
+	}
+}
+
+/* ---------- Tablet and desktop ---------- */
+
+@media screen and (min-width: 720px) {
+	.np-section {
+		padding-top: 3rem;
+		padding-bottom: 3rem;
+	}
+
+	/* Rows sit directly under each other: in this grid a row gap would also
+	   open between the tracks a card spans, even those of hidden details. */
+
+	/* Plain columns, so a short headline leaves no hole beneath it. */
+
+	/* Highlights in a reading column, the numbers in a small rail beside them. */
+
+	/* What each group covers reads as one line of text, not a wall of chips. */
+}
+
+/* Full rows, so no story is left alone beside a blank column: the briefs run
+   four across and the first essay leads across the page above the other six. */
+
+/* Laptop widths: the article moves over so the contents list fits beside it.
+   From 1360px the column's own side margin already holds the list. */
+@media screen and (min-width: 1024px) and (max-width: 1359px) {
+	.reader .rd-rail {
+		left: 1.5rem;
+		width: 12.5rem;
+	}
+}
+
+/* The page turner: only once the nameplate has scrolled away, and where the
+   stuck bar has room for it beside every section link. */
+
+/* ---------- Phone: the same paper, in one column ---------- */
+
+/* mobile.css lays the phone out and trims the detail; these put back the look
+   the sizes share. */
+@media screen and (max-width: 719px) {
+	/* The date runs under the nameplate's rule; there's no room beside it. */
+	.np-masthead .np-wrap {
+		display: flex;
+		flex-direction: column;
+	}
+
+	/* Section heads: centred, as on the wider sizes, without the page labels. */
+	#home ~ section .np-section-head {
+		text-align: center;
+	}
+
+	#about .np-section-dek {
+		display: block;
+	}
+
+	#home ~ section .np-section-title::after {
+		margin-left: auto;
+		margin-right: auto;
+	}
+
+	.np-section-dek {
+		margin-left: auto;
+		margin-right: auto;
+	}
+
+	/* Each story's short bar of its desk's colour. */
+}
+
+/* These show unless a layout above takes them away. */

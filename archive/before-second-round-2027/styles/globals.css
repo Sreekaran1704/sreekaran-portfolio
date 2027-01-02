@@ -1,0 +1,573 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+	padding: 0;
+	margin: 0;
+	font-family: var(--np-label);
+	scroll-behavior: smooth;
+}
+
+body {
+	background:
+		linear-gradient(rgba(120, 88, 55, 0.035) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(120, 88, 55, 0.035) 1px, transparent 1px),
+		#faf9f5;
+	background-size: 32px 32px;
+	color: #161412;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+/* Fonts */
+/* Full-width paper navbar */
+
+/* Logo font */
+
+/* Nav links font */
+
+/* Paper-style button for later sections */
+
+/* Scroll to top style */
+.scrollToTop {
+	@apply bg-indigo-600;
+	@apply text-white;
+	position: fixed;
+	width: 100%;
+	align-items: center;
+	height: 20px;
+	justify-content: center;
+	z-index: 999;
+	cursor: pointer;
+	animation: fadeIn 0.3s;
+	transition: opacity 0.4s;
+	opacity: 1;
+}
+
+.scrollToTop:hover {
+	opacity: 1;
+}
+
+@keyframes fadeIn {
+	0% {
+		opacity: 0;
+	}
+
+	100% {
+		opacity: 0.5;
+	}
+}
+
+/* ---------- Hero notebook section ---------- */
+
+/* Left side: ruled notebook paper matching navbar color */
+
+/* Right side: old white scrapbook paper */
+
+/* Simple Open to Work text, no circle, no underline */
+
+/* Rectangular doodle resume button */
+
+/* Pencil-style doodle social icons */
+
+/* ---------- Right side card deck with hover overlay ---------- */
+
+/* Main card */
+
+/* Centered fan layout with empty space around */
+
+/* Main visible content */
+
+/* Hover overlay */
+
+/* Full-card hover note */
+
+/* ---------- Shared doodle art ---------- */
+
+/* ML pipeline */
+
+/* UMKC doodle image */
+
+/* LoRA flow */
+
+/* ---------- Responsive ---------- */
+
+/* ---------- About Me scrapbook section ---------- */
+
+/* Heading */
+
+/* Layout */
+
+/* The story was capped at 75% of its grid cell, which left a quarter of the
+   cell empty to the right and pushed the text down past the photo and contact
+   card beside it. Running the full width of the cell shortens the block enough
+   to finish level with them. */
+
+/* ---------- Photo area ---------- */
+
+/* Scrapbook paper-cut photo */
+
+/* Decorative plasters on photo */
+
+/* ---------- Sticky note quote ---------- */
+
+/* ---------- Contact sticky note ---------- */
+
+/* Contact rows */
+
+/* ---------- Projects notice board section ---------- */
+
+.projects-page {
+	background: #faf9f5;
+	min-height: 100vh;
+}
+
+/* Left-aligned heading */
+
+/* Filter tabs above the notice board */
+
+/* Project notes sit straight on the page, the way the experience and article
+   cards do. The framed notice board they used to live inside was the only
+   heavy slab on the site, and it dulled every card it contained. */
+
+/* Six tracks so both card sizes nest cleanly: the two write-ups take three
+   each (one row, room for a preview), the briefs take two (three per row). */
+
+/* The same inner rule the experience cards carry, so both sections read as
+   pages out of one notebook. */
+
+/* What the work actually showed, ruled off on its own note line, every card
+   carries one, so the briefs no longer bottom out short next to a write-up. */
+
+/* A write-up's preview already draws that rule above it. */
+
+/* The same leaf bullet the experience points use. */
+
+/* Shared with the case-study pages and the hire-me modal. */
+.notice-link-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0.65rem 0.9rem;
+	background: var(--np-ink);
+	color: #faf9f5;
+	border: 1.5px solid var(--np-ink);
+	border-radius: 4px;
+	box-shadow: 2px 2px 0 rgba(22, 20, 18, 0.18);
+	font-family: var(--np-display);
+	font-style: normal;
+	font-weight: 700;
+	font-size: var(--t-body);
+	line-height: 1;
+	transition:
+		transform 0.22s ease,
+		box-shadow 0.22s ease,
+		background 0.22s ease;
+}
+
+.notice-link-btn:hover {
+	transform: translateY(-2px);
+	background: #474c34;
+	box-shadow: 3px 3px 0 rgba(22, 20, 18, 0.22);
+}
+
+.notice-link-outline {
+	background: rgba(255, 250, 240, 0.42);
+	color: var(--np-ink-soft);
+}
+
+.notice-link-outline:hover {
+	color: #faf9f5;
+}
+
+/* ---------- Hanging articles section ---------- */
+
+.articles-page {
+	background: #faf9f5;
+	min-height: 100vh;
+}
+
+/* Navigation buttons */
+
+/* Horizontal scroll area */
+
+/* visible scroll navigation bar */
+
+/* Long string continuing across the full scroll track */
+
+/* Wavy string across the full horizontal track */
+
+/* Climbing vine, a winding stem threaded through every leaf sprig, tangled
+   along the whole string from end to end */
+
+/* Each hanging article block */
+
+/* Clip sits directly on the string */
+
+/* Small connector from clip to paper */
+
+/* Paper card attached under the clip */
+
+/* Tilt variations */
+
+/* Responsive */
+
+/* ---------- Experience Film Reel Section ---------- */
+
+.experience-page {
+	background: #faf9f5;
+	min-height: 100vh;
+}
+
+/* ---------- Skills : sticky notes attached on wall ---------- */
+
+/* Heading */
+
+/* Wall board */
+
+/* Grid */
+
+/* Sticky notes */
+
+/* Pin */
+
+/* Responsive */
+
+/* ---------- Clean footer after scrapbook contact ---------- */
+
+/* ---------- Contact section using hero social icon style ---------- */
+
+/* Slightly larger than hero icons, same visual language */
+
+/* Remove old scrapbook contact styles if still present */
+
+/* Responsive */
+
+/* ---------- Contact: match navigation bar color theme ---------- */
+
+/* Same paper doodle buttons as hero, tuned to nav theme */
+
+/* ---------- Footer: match navigation bar theme ---------- */
+
+/* ---------- App-level paper background ---------- */
+
+.app-paper-bg {
+	background:
+		linear-gradient(rgba(120, 88, 55, 0.035) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(120, 88, 55, 0.035) 1px, transparent 1px),
+		#faf9f5;
+	background-size: 32px 32px;
+	color: #161412;
+	min-height: 100vh;
+}
+
+/* ---------- Footer copyright (paper theme) ---------- */
+
+/* ---------- Paper-theme form elements ---------- */
+
+/* ---------- Paper-theme button ---------- */
+
+.paper-btn {
+	display: inline;
+	background: none;
+	border: none;
+	padding: 0;
+	font: inherit;
+	color: inherit;
+	cursor: pointer;
+}
+
+/* ---------- Paper-theme select ---------- */
+
+/* ---------- Paper-theme modal ---------- */
+
+/* ---------- Paper-theme counter section ---------- */
+
+/* ---------- Paper-theme clients section ---------- */
+
+/* ---------- Paper-theme utility classes ---------- */
+
+/* ---------- Project detail page ---------- */
+
+.project-detail-page {
+	background: #faf9f5;
+	min-height: 100vh;
+	position: relative;
+}
+
+.project-detail-page::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background-image: radial-gradient(rgba(96, 85, 55, 0.08) 0.7px, transparent 0.7px);
+	background-size: 18px 18px;
+	opacity: 0.22;
+}
+
+.project-detail-page>* {
+	position: relative;
+	z-index: 1;
+}
+
+.project-detail-back-btn {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.65rem 1.2rem;
+	border: 1.5px solid rgba(22, 20, 18, 0.35);
+	background: rgba(255, 250, 240, 0.72);
+	font-family: var(--np-display);
+	font-style: normal;
+	font-weight: 700;
+	font-size: var(--t-body);
+	color: var(--np-ink-soft);
+	box-shadow: 2px 2px 0 rgba(22, 20, 18, 0.1);
+	transition: all 0.22s ease;
+}
+
+.project-detail-back-btn:hover {
+	transform: translateY(-2px);
+	background: rgba(255, 250, 240, 0.95);
+	box-shadow: 3px 3px 0 rgba(22, 20, 18, 0.14);
+	color: #312e81;
+	border-color: #312e81;
+}
+
+/* Project detail responsive */
+@media (max-width: 640px) {
+
+	.project-detail-back-btn {
+		font-size: var(--t-small);
+		padding: 0.55rem 0.9rem;
+	}
+}
+
+/* ---------- Experience page background ---------- */
+
+.experience-page {
+	background: #faf9f5;
+	min-height: 100vh;
+}
+
+/* ---------- Contact page background ---------- */
+
+.contact-page {
+	background: #faf9f5;
+	min-height: 100vh;
+}
+
+/* ---------- Change navbar highlight + scroll-up button to green ---------- */
+
+/* Navbar logo dot */
+
+/* Navbar link hover text */
+
+/* Navbar underline highlight */
+
+/* Remove old indigo hover if Tailwind class is still active */
+
+/* Scroll-to-top / upward corner button */
+.scrollToTop,
+.scrollToTop button,
+.back-to-top,
+.back-to-top button {
+	background: var(--np-ink) !important;
+	color: #faf9f5 !important;
+	border-color: var(--np-ink) !important;
+	box-shadow:
+		0 10px 22px rgba(22, 20, 18, 0.22),
+		2px 2px 0 rgba(22, 20, 18, 0.16) !important;
+}
+
+/* If the scroll-up icon itself has indigo classes */
+.scrollToTop svg,
+.back-to-top svg {
+	color: #faf9f5 !important;
+	stroke: #faf9f5 !important;
+}
+
+/* Tailwind fixed bottom-right button override */
+
+/* ---------- Hero: slightly reduce right-side photo/card deck size ---------- */
+
+/* Keep mobile normal so it does not become too small */
+
+/* ================================================================
+   FanHouse case study, scrapbook-themed long-form pages
+   ================================================================ */
+
+/* Version toggle strip */
+
+/* Hero */
+
+/* Section cards */
+
+/* Verdict grid */
+
+/* Insight callouts */
+
+/* Finding / plain lists */
+
+/* Spec / metric list (definition-list style rows) */
+
+/* Metric columns (guardrails / diagnostics side by side) */
+
+/* Tables */
+
+/* Formula blocks */
+
+/* Chart figures */
+
+/* Rendered chart images (as opposed to hand-drawn fh-chart-figure SVGs),
+   same frame treatment, for charts too data-dense to hand-author precisely
+   (continuous time series, prediction bands). */
+
+/* Responsive tweaks */
+
+/* ---------- Experience: garden trellis / growth timeline ---------- */
+
+/* Paper card, same language as the rest of the site. */
+
+/* A short tendril from the card toward the stem. */
+
+/* Small leaf bullet, drawn in CSS to avoid another SVG per row. */
+
+/* Narrow: the stem moves to the left edge and every card sits beside it. */
+
+/* ---------- Ask Me chat widget (base) ---------- */
+
+/* Search bar */
+
+/* @tailwindcss/forms resets inputs, these override its focus ring */
+
+/* Recommended questions */
+
+@keyframes askmeFadeIn {
+	from {
+		opacity: 0;
+		transform: translateY(-6px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+/* Thread */
+
+/* Loading */
+
+@keyframes askmeBlink {
+	0%, 80%, 100% {
+		opacity: 0.25;
+		transform: translateY(0);
+	}
+	40% {
+		opacity: 1;
+		transform: translateY(-2px);
+	}
+}
+
+/* Follow-ups */
+
+/* Error */
+
+/* ---------- Ask Me, mounted on the hero clothesline ---------- */
+
+/* The bar is what the string is tied to, so it carries the solid frame and
+   shadow on its own, there is no surrounding card here. */
+
+/* Inside the panel the thread scrolls with the panel, not on its own. */
+
+/* ---------- Left navigation rail (replaces the top navbar) ---------- */
+
+:root {
+	--rail-w: 74px;
+}
+
+@media (max-width: 767px) {
+	:root {
+		--rail-w: 58px;
+	}
+}
+
+.site-body {
+	padding-left: var(--rail-w);
+}
+
+/* Holds the crayon filter definitions; must be in the document but never drawn. */
+
+/* Name pill that slides out on hover, keyboard focus included. */
+
+/* ---------- Hero garden row ---------- */
+
+/* Keep section navigation comfortable for visitors who reduce motion. */
+@media (prefers-reduced-motion: reduce) {
+	html, body {
+		scroll-behavior: auto;
+	}
+}
+
+/* Small hand-drawn evidence panel inside a write-up card. Ruled off top and
+   bottom with the same dashed line the experience cards use between header
+   and detail, so it reads as part of the note rather than an inset widget. */
+
+/* Causal comparison: two measured bars, naive against randomized. */
+
+/* Two matched estimates, written up as a pair of slips torn from the same
+   note, the same vocabulary as the forecast scorecard beside it. */
+
+/* Forecast scorecard: one ticked column per loan series. */
+
+/* Genre control: three labels over three pencilled lines of "story". */
+
+/* Fallback workflow strip for notes that carry stages instead of a chart. */
+
+/* Skills as a working notebook, with ruled pages and evidence in the margin. */
+/* inline-block is load-bearing: transforms are ignored on non-replaced inline
+   elements, so the tilt below silently did nothing while the span was inline. */
+/* A plain 1.25rem gap ran multi-word entries together, "Tableau" and "Tableau
+   Stories" read as one item. Each entry now sits on its own ruled underline. */
+
+/* The seventh page spans the notebook, so keep its column from running wide. */
+/* Below the wide layout everything drops to a plain two-up; the spans must be
+   reset or the six-track children would force phantom columns. */
+/* ---------- Audited membership study ----------
+   Everything below borrows the same paper vocabulary as the rest of the site:
+   dashed rules, headline type for anything that reads as handwriting,
+   label type for measured numbers, and the olive/sage/clay palette. */
+
+/* The three destinations sit in the same row of paper buttons the project
+   cards use, so a reader arriving from the board sees one control style. */
+
+/* Results at a glance: the hero-stat slips, ruled off as one note. */
+
+/* ---------- Interactive evidence inside a narrative ----------
+   Drawn as an inset slip on the section page: dashed rule, tinted paper,
+   never a second card with its own drop shadow. */
+
+/* Control labels are handwriting; the controls themselves are the same paper
+   chips the project filters use. */
+
+/* One chart puts its select beside the label rather than inside it. */
+
+/* @tailwindcss/forms puts a blue ring on these; swap it for a pencil outline. */
+
+/* The exact-values table reads as the same object as every other table in
+   the write-up. */
+
+/* Pencilled underline rather than a browser link rule. */
+
+/* Two measured bars, drawn with the same crayon stroke as the project-card
+   previews. */
+
+/* The wider black & white type must not push a dropdown off a small phone. */

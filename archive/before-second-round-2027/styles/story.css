@@ -1,0 +1,51 @@
+/* ==========================================================================
+   The story: the front page, the brief and working board on each case
+   study, and how I work.
+   Loaded last.
+   ========================================================================== */
+
+
+/* ---------- Scroll reveal ---------- */
+
+@media (min-width: 720px) and (prefers-reduced-motion: no-preference) {
+	[data-reveal='waiting'] { opacity: 0; transform: translateY(14px); }
+	[data-reveal='shown'] {
+		transition: opacity 0.45s ease-out var(--reveal-delay, 0s), transform 0.45s ease-out var(--reveal-delay, 0s);
+	}
+}
+
+/* ---------- Front page ---------- */
+
+/* The print and its sticker sit at an angle (mobile.css does the same on phones). */
+
+/* ---------- Project cards ---------- */
+
+/* ---------- Case study: the brief and the working board ---------- */
+
+/* The brief is the paper's Key finding box, in three parts. */ /* a choice, not an alarm */
+
+/* ---------- The person ---------- */
+
+
+/* ---------- Screen sizes ---------- */
+
+/* Between a phone and a tablet the phone's hero would stretch: a smaller print
+   and buttons at their own width keep it together. */
+
+/* Below a tablet's width the two role buttons stack instead of touching. */
+
+/* Two columns of skills keep clear of the rule between them. */
+
+/* The line under the promise: what the second look has found so far. */
+
+/* No line of reading runs past about 75 letters. */
+.chd-caption, .reader .pc-demo-note p, .reader .rd-body p.pc-demo-small { max-width: 40rem; }
+
+/* The brief stories rank below the two that lead, and a date stays on one line. */
+
+/* The idea filter's four buttons fit the smallest phones. */
+/* Room for the edition circle, which hangs a little below the date. */
+@media screen and (max-width: 719px) { .np-masthead { padding-bottom: 0.4rem; } }
+
+/* Browsers shrink <small> to a size of their own; ours stops at the smallest step. */
+small { font-size: var(--t-label); }

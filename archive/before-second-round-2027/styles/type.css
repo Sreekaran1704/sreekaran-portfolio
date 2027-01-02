@@ -1,0 +1,106 @@
+/* Upright type for the paper, including semantic emphasis. */
+em, i, cite, address, dfn, var { font-style: normal; }
+
+/* The steps of the front page's type. --type is a hundredth of a 16:10 frame that fits the window, so words grow with
+   the pictures. On a laptop: 13 for names on a picture, 15 for notes, 17 for reading, 20 for openings, 25 for a name or
+   result, 49 for a headline. The long versions use the same 15, 17 and 20 (LightStory.module.css). Don't set a size in between. */
+:root {
+	--type: max(min(1vw, 1.6svh), min(1vw, 10px));
+	--f-label: max(0.8125rem, var(--type) * 0.92);
+	--f-note: max(0.9375rem, var(--type) * 1.06);
+	--f-read: max(1.0625rem, var(--type) * 1.25);
+	--f-lead: max(1.25rem, var(--type) * 1.55);
+	--f-sub: calc(var(--type) * 2.15);
+	--f-big: calc(var(--type) * 4.3);
+}
+/* tablets and phones on their side, where words lie on a smaller picture */
+@media (max-width: 1000px) { :root { --f-label: 0.75rem; --f-note: 0.8125rem; --f-read: 0.9375rem; --f-lead: 1.125rem; } }
+@media (max-width: 760px) and (max-aspect-ratio: 4/5) {
+	:root { --f-label: clamp(0.75rem, 3.35vw, 0.8125rem); --f-note: clamp(0.8125rem, 3.85vw, 0.9375rem); --f-read: clamp(0.9375rem, 4.36vw, 1.0625rem); --f-lead: clamp(1.125rem, 5.13vw, 1.25rem); --f-sub: 6.2vw; --f-big: 8.4vw; }
+}
+
+:root, .app-paper-bg {
+	--np-body: var(--sentient, Georgia), serif;
+	--np-label: var(--np-body);
+	--np-display: var(--np-body);
+	--np-headline: var(--np-body);
+	font-family: var(--np-body);
+}
+
+code, kbd, pre, samp { font-family: inherit; }
+
+.np-section-title,
+.np-story-headline,
+.np-ask-title,
+.np-hero-name,
+.np-hero-copy .np-promise,
+.np-top-stories-title,
+.np-teaser-figure,
+.np-teaser-headline,
+.np-classified-title,
+.np-ab-stat dd,
+.np-ab-headline,
+.np-ab-chapter-head h4,
+.np-rec-role,
+.np-rec-numbers dd,
+.sr-headline,
+.sr-beat-title,
+.fh-hero-title,
+.fh-section h2,
+.reader .fh-hero-title,
+.reader .fh-hero-stat-value,
+.reader .rd-headline,
+.reader .fh-section h2,
+.reader h3,
+.reader .fh-section h3,
+.reader .cs-board-head h2,
+.reader .pc-demo-note h2,
+.reader .pc-walk-title {
+	font-family: var(--np-headline);
+	font-weight: 650;
+	letter-spacing: -0.005em;
+}
+
+.reader :is(h1, h2, h3, h4) em { background: var(--np-marker); font-style: normal; }
+
+/* ---------- The menu: one ruled strip, like the index under a nameplate ---------- */
+
+/* Where you are: a bar below the word, in ink. Teal is for what you can press, and you are already here. */
+
+/* On a phone the menu is a tab bar: see tabbar.css. */
+
+/* The black & white strip reverses the word out. */
+
+/* These two were set in small capitals; the headline cut needs its lowercase. */
+.np-section-title,
+.np-ab-headline,
+.np-story-headline,
+.np-section-dek { text-wrap: balance; }
+
+/* Skills: the group's name leads, and its line explains. */
+
+/* ---------- Ask: the same ruled columns as the letters above it, no box ---------- */
+
+/* The sections following the byline share a headline and introduction grid. */
+@media (min-width: 1020px) {
+	#byline ~ section .np-section-head {
+		display: grid;
+		grid-template-columns: 57% 1fr;
+		align-items: center;
+		column-gap: 4%;
+		margin-bottom: 1.75rem;
+	}
+	#byline ~ section .np-section-slug { grid-column: 1 / -1; }
+	#byline ~ section .np-section-title {
+		margin: 1.5rem 0 0;
+		font-size: clamp(2.75rem, 4.25vw, 3.9rem);
+		letter-spacing: -0.03em;
+		text-align: left;
+	}
+	#byline ~ section .np-section-dek { margin: 1.5rem 0 0; text-align: left; text-wrap: balance; }
+	#byline ~ :is(#projects, #experience) .np-section-dek { text-wrap: pretty; }
+}
+@media (max-width: 719px) {
+	#byline ~ section .np-section-head { margin-bottom: 1.25rem; }
+	#byline ~ section .np-section-title { font-size: clamp(1.5rem, 7.65vw, 2.5rem); letter-spacing: -0.025em; }
+}

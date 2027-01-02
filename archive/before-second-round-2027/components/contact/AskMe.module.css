@@ -1,0 +1,79 @@
+/* A lamp-lit room: the drawn me in an armchair, the question on a card between us, the answer below like a subtitle.
+   --h is the picture's height; where the character and the card sit in it is printed by design/ask-draft/ask.py. */
+.ask { --h: calc(var(--u) * 65); position: relative; display: flex; flex-direction: column; min-height: max(100svh, var(--h)); padding: calc(var(--h) * 0.765) 9.17vw calc(var(--u) * 4); overflow: clip; background: #33221a; color: #fbf3e3; }
+.room { position: absolute; top: 0; left: 50%; height: var(--h); aspect-ratio: 2.1; transform: translateX(-50%); }
+.room picture { display: contents; }
+.back, .front { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; }
+.back { mask-image: linear-gradient(#000 82%, transparent), linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-composite: intersect; }
+.me { position: absolute; top: 7.557%; left: 37.211%; width: 25.578%; height: 44.76%; scroll-margin-top: 0; pointer-events: none; }
+.character, .character img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.character img { transform-origin: 50% 54%; }
+.character img:is([data-part='rest'], [data-part='ear'], [data-part='hand']) { transform-origin: 55.3% 60%; }
+.character img[data-part='body'] { transform-origin: 50% 92%; }
+.character img:not([data-part='body']) { will-change: transform; }
+/* before the script runs: waiting */
+.character img:is([data-part='ear'], [data-part='hand']), .character img:is([data-name^='eyes'], [data-name^='mouth']):not([data-name='eyes-front'], [data-name='mouth-soft']) { visibility: hidden; }
+
+.card { position: absolute; top: 42.925%; left: 38.966%; display: flex; align-items: center; gap: 12px; width: 21.974%; height: 7.616%; padding: 0 calc(var(--u) * 1.5) calc(var(--u) * 0.9); color: #2a2018; font-size: var(--f-read); line-height: 1.2; }
+.card input { flex: 1; align-self: stretch; min-width: 0; padding: 0; border: 0; border-radius: 0; outline: 0; background: none; color: inherit; font: inherit; font-family: var(--np-body); }
+.ask .card input:is(:focus, :focus-visible) { outline: none; box-shadow: none; }
+.card input::placeholder { color: inherit; opacity: 0.8; }
+.card button { flex: none; min-width: 44px; min-height: 44px; color: var(--blue); text-align: right; }
+/* Nothing to send yet: gray words, no line under them. */
+.card button:disabled { color: inherit; opacity: 0.8; font-weight: 400; text-decoration: none; cursor: default; }
+.card:focus-within::after { content: ''; position: absolute; right: calc(var(--u) * 1.5 + 56px); bottom: calc(var(--u) * 1.15 + 4px); left: calc(var(--u) * 1.5); height: 3px; background: var(--blue); }
+
+.ask .title { position: absolute; z-index: 1; top: calc(var(--u) * 7.6); left: 9.17vw; width: calc(var(--u) * 22); font-size: var(--f-big); letter-spacing: -0.03em; line-height: 1.04; }
+.ask .note { position: absolute; z-index: 1; top: calc(var(--u) * 18.4); left: 9.17vw; width: calc(var(--u) * 20); font-size: var(--f-note); line-height: 1.5; }
+
+.below { position: relative; width: 100%; max-width: calc(var(--u) * 62); font-size: var(--f-read); line-height: 1.5; }
+.ask .question { opacity: 0.85; text-wrap: balance; }
+.ask .say { margin-top: calc(var(--u) * 0.4); font-size: var(--f-lead); line-height: 1.38; text-wrap: pretty; }
+.say p + p { margin-top: 0.45em; }
+.say[data-long] { font-size: var(--f-read); line-height: 1.5; }
+.say span { transition: opacity 0.18s; }
+.unsaid { opacity: 0; }
+.more { margin-top: calc(var(--u) * 1.2); }
+.ask .more > p { opacity: 0.85; }
+.more ul { display: flex; flex-wrap: wrap; column-gap: calc(var(--u) * 2.6); }
+.more button { padding: 7px 0; text-align: left; }
+.after { display: flex; flex-wrap: wrap; align-items: start; gap: 0 calc(var(--u) * 2.6); margin-top: 6px; }
+.after :is(button, summary) { padding: 7px 0; font-weight: 400; opacity: 0.85; }
+.after summary { list-style: none; }
+.after summary::-webkit-details-marker { display: none; }
+.after details[open] { flex-basis: 100%; }
+.ask .asked { margin-top: 18px; }
+.ask .asked p { font-weight: 500; }
+.ask .below :is(button, summary):focus-visible { outline-color: #fbf3e3; }
+
+@media (max-width: 1000px) {
+	.ask { --h: 90vw; min-height: 0; padding: calc(var(--h) * 0.765) max(5.13vw, 50vw - 20rem) 112px; }
+	.ask .title { top: 24px; left: 5.13vw; width: 26vw; font-size: 6vw; }
+	.card { padding: 0 1.8vw 1.1vw; }
+	.card:focus-within::after { right: calc(1.8vw + 56px); bottom: calc(1.1vw + 4px); left: 1.8vw; }
+	.below { max-width: none; }
+	.more ul, .after { column-gap: 26px; }
+	.ask .note { top: calc(24px + 12.5vw + 10px); left: 5.13vw; width: 27vw; line-height: 1.45; }
+}
+@media (max-width: 560px) {
+	/* never shorter than its own room */
+	/* The title, then who answers, then the room: each takes the height it needs. The wall goes on above the room. */
+	.ask { --h: 216.41vw; min-height: 0; padding-top: 24px; }
+	.ask::before { content: ''; position: absolute; inset: 0 0 auto; height: 100vw; background: linear-gradient(90deg, #5e3d17, #684317, #754a18, #855419, #945d1a, #9b631f, #9e641f, #975e17, #885313); }
+	.ask .title, .ask .note { position: relative; inset: auto; z-index: 1; }
+	.ask .note { order: 0; width: auto; margin-top: 8px; }
+	.room { position: relative; left: auto; order: 1; flex: none; width: 100vw; height: var(--h); margin: -19vw -5.13vw calc(var(--h) * -0.46); aspect-ratio: auto; transform: none; }
+	.below { order: 2; }
+	.back { mask-image: linear-gradient(#000 82%, transparent); }
+	.ask .title { width: auto; font-size: var(--f-big); }
+	.me { top: 11.425%; left: 14.831%; width: 70.338%; height: 27.085%; scroll-margin-top: -4.5vw; }
+	.card { top: 32.827%; left: 19.656%; gap: 8px; width: 60.429%; height: 4.608%; padding: 0 11px 6px; font-size: min(var(--f-read), 4.6vw); }
+	.card input { margin: -9px 0 -12px; }
+	.card:focus-within::after { right: 63px; bottom: 7px; left: 11px; }
+	.more ul { flex-direction: column; }
+	.more button { min-height: 44px; padding: 8px 0; }
+	.ask .more { margin-top: 10px; }
+}
+@media (max-width: 350px) { .card input { font-size: 0.875rem; } }
+
+:global(html[data-edition='bw']) .ask { background: #252525; }

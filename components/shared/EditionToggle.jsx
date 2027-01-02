@@ -10,7 +10,7 @@ import RainShower, { RAIN_END_AT, RAIN_REVEAL_AT } from './RainShower';
 // paint by the script in _document so a returning reader never sees a flash.
 export const EDITION_KEY = 'np-edition';
 
-function EditionToggle() {
+function EditionToggle({ short = false }) {
 	const router = useRouter();
 	const [edition, setEdition] = useState('colour');
 	// Which little show is playing: 'rain' into colour, 'smog' into black & white.
@@ -93,8 +93,17 @@ function EditionToggle() {
 				<EditionWindow />
 				{/* Both are here and edition.css shows the right one before React loads. */}
 				<span className="ed-words">
-					<span className="ed-when-colour"><strong>Color edition</strong> <small>Make it black &amp; white</small></span>
-					<span className="ed-when-bw"><strong>Black &amp; white edition</strong> <small>Bring back the color</small></span>
+					{short ? (
+						<>
+							<span className="ed-when-colour">Black &amp; white</span>
+							<span className="ed-when-bw">Color</span>
+						</>
+					) : (
+						<>
+							<span className="ed-when-colour"><strong>Color edition</strong> <small>Make it black &amp; white</small></span>
+							<span className="ed-when-bw"><strong>Black &amp; white edition</strong> <small>Bring back the color</small></span>
+						</>
+					)}
 				</span>
 			</button>
 		</>

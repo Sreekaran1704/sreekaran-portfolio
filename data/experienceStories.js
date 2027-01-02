@@ -1,21 +1,21 @@
 // The full story behind each room in the Experience section, in the same order
 // as data/experienceData.js. Facts come from data/askMeContext.js only.
-//   about: what the place was and who I was there
+//   about: who I was there, in one line, on the place's own screen
 //   stories: { head, tools, exhibit (a drawing in WorkExhibits.jsx), parts: [title, text] }
 export const depth = {
 	avanthi: {
-		about: 'I worked directly with the school’s correspondent and its principal.',
+		about: 'I worked directly with the school’s management and its principal.',
 		stories: [
 			{
-				head: 'One extra line in an ad, thirty PIN codes',
+				head: 'One extra line in an ad, thirty postal codes',
 				tools: 'Python, SQL, Tableau',
 				exhibit: 'ads',
 				parts: [
 					['The question', 'The school wanted more families to ask about admission. I started with five years of admissions, to see how families had been finding it: through a school representative, by walking in, or by phone and online.'],
-					['What I did', 'We took 30 PIN codes where families already knew the school, and let chance put 15 in each group. Everyone saw ads with the school’s past results. Only half also saw the admission test and its last date.'],
+					['What I did', 'We took 30 postal codes where families already knew the school, and let chance put 15 in each group. Everyone saw ads with the school’s past results. Only half also saw the admission test and its last date.'],
 					['Why that way', 'If only one thing is different, you know what you’re comparing. Both groups got the same kinds of ads too: local cable TV, area newspapers and banners.'],
-					['What changed', 'The areas with the extra line sent about 10% more enquiries. Management read it as urgency: a last date gives people a reason to call today. That makes sense, but my test didn’t prove it.'],
-					['What I can’t claim', 'Thirty PIN codes is small. I didn’t run a formal significance test, and families may have seen ads from other areas. Next time I’d test the last date and the admission test separately.'],
+					['What changed', 'The areas with the extra line sent about 10% more inquiries. Management read it as urgency: a last date gives people a reason to call today. That makes sense, but my test didn’t prove it.'],
+					['What I can’t claim', 'Thirty postal codes is small. I didn’t run a formal significance test, and families may have seen ads from other areas. Next time I’d test the last date and the admission test separately.'],
 					['What I left behind', 'In newer areas, the school had to go to the families. I designed a three-year test of new school-bus branding, wrote it up, and helped hire and train the people running it. I left before it had a result.'],
 				],
 			},
@@ -28,7 +28,7 @@ export const depth = {
 					['What I did', 'I trained a model on roughly 500 to 1,000 students. For each grade, it only saw what the school knew at that point. Then I tested it on whole graduating classes it had never seen.'],
 					['Did it earn its place?', 'I compared it with three simple guesses: the overall average, the student’s own running average, and a straight-line model. It beat all three, and was off by 0.8 points out of 10.'],
 					['Why it gives a range', 'One number can look too sure of itself. So each prediction came with a range, and if that range crossed the line between two scholarship levels, a person looked again.'],
-					['The hard part', 'The correspondent and the principal disagreed with me at first. So I ran meetings built around user stories. They agreed, and four reviewers became one.'],
+					['The hard part', 'The school’s management and the principal disagreed with me at first. So I ran meetings built around user stories. They agreed, and four reviewers became one.'],
 					['What didn’t make it', 'I also tried having GPT-2 score written admission answers alongside the teachers. The teachers’ review was judged better, so we never used it.'],
 				],
 			},
@@ -64,7 +64,7 @@ export const depth = {
 		],
 	},
 	'sree-nirman': {
-		about: 'An early-stage startup. I was the second employee and its first technical person, so I set up its data work from the start. I joined as a Data and ML Intern and became a full-time Data Scientist in April 2024.',
+		about: 'The second employee, and the first technical one. I set up its data work from the start.',
 		stories: [
 			{
 				head: 'The price that history got wrong',
@@ -121,7 +121,7 @@ export const depth = {
 		],
 	},
 	umkc: {
-		about: 'A graduate assistantship in the student computer labs, while I finished my master’s in computer science.',
+		about: 'A graduate assistantship in the student computer labs.',
 		stories: [
 			{
 				head: 'The person students asked',

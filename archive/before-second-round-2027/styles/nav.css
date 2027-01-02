@@ -1,0 +1,17 @@
+/* Sizes the rest of the page reads from the bar (components/shared/SiteNav.jsx). */
+:root { --np-sticky-h: 84px; }
+html:has([data-more='open']) { overflow: hidden; }
+/* Below this the sections float at the foot of the screen (PhoneBar), so nothing sticks to the top. */
+@media screen and (max-width: 1079px) {
+	:root { --np-sticky-h: 0px; --np-tabbar-h: 84px; }
+	body { padding-bottom: var(--np-tabbar-h); }
+	.scrollToTop { display: none !important; } /* Home does this */
+}
+/* a phone on its side has a slimmer bar */
+@media screen and (max-width: 1079px) and (max-height: 430px) { :root { --np-tabbar-h: 54px; } }
+@media screen {
+	.np-masthead[data-plate='portfolio'] { padding-top: 0; border-bottom: 0; }
+	[data-plate='portfolio'] .np-nameplate { margin-top: 0.25rem; }
+}
+/* The name takes a thumb: its press area reaches a little past the letters. */
+@media (max-width: 1079px) { .np-masthead .np-nameplate { position: relative; } .np-masthead .np-nameplate::after { content: ''; position: absolute; inset: -5px 0; } }

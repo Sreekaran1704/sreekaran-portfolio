@@ -1,0 +1,165 @@
+/* The front page's projects (ProjectsGrid.jsx). Each screen is one photo with its words on the wall.
+   Sizes follow the width of the screen, as the photo does, so words never drift onto the object. */
+.projects { position: relative; overflow: clip; background: #faf9f5; font-family: var(--np-body); }
+.projects :is(h2, h3, p) { margin: 0; font-family: inherit; font-weight: 400; color: inherit; }
+.photo { position: absolute; inset: 0; width: 100%; max-width: none; height: 100%; object-fit: cover; }
+
+/* ---------- a room ---------- */
+.letter { --wall: #24050a; --floor: #24050a; }
+.seats { --wall: linear-gradient(90deg, #1046b2, #1046b3, #1046b3, #0f46b3, #1046b3, #1046b3, #0f46b3, #0f46b3, #0f46b2, #0f46b3, #0f46b3, #0f46b3, #0f46b3, #0f46b3, #1046b2, #1146b3, #1146b3); --floor: #013798; }
+.receipts { --wall: linear-gradient(90deg, #dd9424, #dd9424, #dd9424, #dd9423, #dd9423, #dd9423, #dd9423, #dd9423, #dd9423, #dd9422, #dc9422, #dc9422, #dc9422, #dc9422, #dc9422, #dc9422, #db9422); --floor: #d68d27; }
+.phone { --wall: linear-gradient(90deg, #c2bebb, #c2beba, #c2bebb, #c2bebb, #c2beba, #c2beba, #c2beba, #c2bebb, #c2bebb, #c2bebb, #c2bebb, #c2bebb, #c2bebb, #c2bebb, #c2bebb, #c2bebb, #c2bebb); --floor: #bbb7b2; }
+.room { position: relative; color: var(--ink); height: clamp(54vw, 100svh, 62.5vw); overflow: hidden; }
+.room .photo { object-position: 50% 100%; }
+.phone .photo { object-position: 50% 85%; }
+.words { position: absolute; bottom: clamp(20px, 7svh, 4.4vw); left: 9.17vw; width: 37.5vw; }
+.letter .words { top: max(92px, 8.4vw); bottom: auto; }
+.head { display: flex; margin-bottom: clamp(8px, 1.3vw, 30px); flex-wrap: wrap; align-items: baseline; gap: 0 max(22px, 2.1vw); font-size: max(1rem, 1.39vw); line-height: 1.3; }
+.projects .head h2 { font-weight: 500; }
+.head a { position: relative; z-index: 1; padding: 10px 0; color: inherit; font-size: max(0.9375rem, 1.18vw); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.head a:hover { text-decoration-thickness: 2px; }
+.seats .words { width: 32.6vw; }
+.projects .words h3 { font-size: 3.95vw; letter-spacing: -0.03em; line-height: 1.04; text-wrap: balance; }
+.words p { max-width: 35vw; margin-top: 1.5vw; font-size: clamp(0.9375rem, 1.32vw, 1.75rem); line-height: 1.5; text-wrap: pretty; }
+.letter .words p { max-width: 31vw; }
+.projects .words .links { display: flex; max-width: none; margin-top: 0.7vw; gap: max(22px, 2.1vw); font-size: clamp(1rem, 1.25vw, 1.625rem); }
+.links a { padding: 10px 0; color: inherit; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; white-space: nowrap; }
+
+
+/* ---------- the shelves: one photo and its ten names, on one scale ---------- */
+.shelf { position: relative; aspect-ratio: 16 / 10; overflow: hidden; color: #161412; }
+.projects .shelf h3 { position: absolute; top: 10.4%; right: 0; left: 0; text-align: center; font-size: 4vw; letter-spacing: -0.03em; line-height: 1.04; }
+.shelf ul { margin: 0; padding: 0; list-style: none; }
+.shelf li { position: absolute; top: calc(49.6% + var(--r) * 36.9%); left: calc(9.17% + var(--c) * 16.333%); width: 16.333%; padding: 0 0.8vw; text-align: center; }
+.shelf li a { color: inherit; font-size: max(1rem, 1.53vw); font-weight: 500; line-height: 1.3; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; white-space: nowrap; }
+.shelf li span { display: block; margin-top: 0.35vw; color: #4d4a44; font-size: max(0.8125rem, 1.11vw); line-height: 1.35; text-wrap: balance; }
+
+/* Under the mouse, an object tips and falls back with its own weight (lib/shelfGravity.js). Its shadow is multiplied onto the shelf behind it:
+   the wall's part above --line, the shelf's part below. At rest the layers add up to the photo exactly. */
+.prop { display: none; }
+@media (hover: hover) and (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+	.prop { display: block; position: absolute; inset: 0; visibility: hidden; pointer-events: none; }
+	.prop[data-moving] { visibility: visible; }
+	.prop div { position: absolute; }
+	.prop img { display: block; width: 100%; max-width: none; height: 100%; }
+	.prop .shade { inset: 0; mix-blend-mode: multiply; mask-size: 100% 100%; }
+	.shade > div { inset: 0 0 auto; height: var(--line); overflow: hidden; background: #fff; }
+	.shade > div + div { inset: var(--line) 0 0; height: auto; }
+	.prop .shade > div:first-child img { height: var(--long); }
+}
+
+/* The whole room opens its project, and so does each object above its name. */
+.go::after { content: ''; position: absolute; inset: 0; }
+.room .go::after { inset: -100vw; }
+.links a + a { position: relative; z-index: 1; }
+.shelf .go::after { top: -13vw; }
+.room:has(.go:hover) .go, .links a:hover, .shelf li a:hover { text-decoration-thickness: 2px; }
+.projects a:active { opacity: 0.65; }
+.projects a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 2px; }
+
+/* Upright tablets and phones on their side: the whole photo, smaller words, and only names on the shelves. */
+@media (max-width: 1000px) {
+	.room { height: 62.5vw; background: var(--wall); }
+	.words p { max-width: 38vw; margin-top: 1vw; font-size: 0.875rem; line-height: 1.4; }
+	.shelf li { padding: 0; }
+	.shelf li a { font-size: max(0.8125rem, 1.75vw); }
+	.shelf li span { display: none; }
+}
+
+@media (max-width: 760px) and (max-aspect-ratio: 4/5) {
+	/* A poster is as tall as its words and its object, whatever the phone. */
+	.room { display: flex; height: auto; flex-direction: column; background: var(--wall); }
+	.room picture { order: 1; }
+	.room .photo, .phone .photo { position: static; display: block; height: auto; aspect-ratio: var(--crop); object-position: 50% var(--at); mask-image: linear-gradient(transparent, #000 10vw); }
+	.letter { --crop: 390 / 305; --at: 82%; }
+	.seats { --crop: 390 / 335; --at: 76%; }
+	.receipts { --crop: 390 / 440; --at: 75%; }
+	.phone { --crop: 390 / 450; --at: 78%; }
+	.words, .letter .words, .seats .words { position: relative; inset: auto; width: auto; padding: 32px 5.13vw 4px; }
+	.shelf li span { display: block; }
+	.projects .words h3 { font-size: 8.4vw; line-height: 1.06; }
+	.words p, .letter .words p { max-width: none; margin-top: 2.3vw; font-size: clamp(0.9375rem, 4.1vw, 1.5rem); line-height: 1.45; }
+	.projects .words .links { margin-top: 0; gap: 24px; font-size: clamp(1rem, 4.35vw, 1.5rem); }
+	.shelf { aspect-ratio: 390 / 1500; }
+	.projects .shelf h3 { top: 4.2%; font-size: 9.2vw; }
+	.shelf li { top: calc(21.7% + var(--pr) * 16.667%); left: calc(5.13% + var(--pc) * 44.87%); width: 44.87%; padding: 0 1.5vw; }
+	.shelf li a { font-size: 4.7vw; }
+	.shelf li span { margin-top: 0.6vw; font-size: max(0.8125rem, 3.7vw); line-height: 1.32; }
+	.shelf .go::after { top: -37vw; }
+}
+
+/* ---------- the moves between rooms (lib/roomMoves.js) ----------
+   Each room holds still while the next one opens over it, and the page scrolls as always.
+   --move is how far one scrolls while a room opens, --stay how long it is then simply there, and
+   --hold keeps the room behind in place a little longer, so a fast swipe never shows a gap.
+   In a window of any shape the photo keeps its shape: the wall goes on above it, and the floor
+   goes on below it where the phone's menu bar is. */
+.edge, .folds { display: none; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) and (min-aspect-ratio: 401/500) {
+	.projects { --stay: 40svh; --move: 110svh; --hold: 35svh; --screen: 100svh; --bar: 0px; }
+	.scene { --photo: clamp(54vw, var(--screen) - var(--bar), 62.5vw); --tall: max(var(--photo) + var(--bar), var(--screen)); position: relative; height: calc(var(--tall) + var(--stay) + var(--hold) + var(--move) * 2); pointer-events: none; }
+	.scene:first-child { height: calc(var(--tall) + var(--stay) + var(--hold) + var(--move)); }
+	.scene + .scene { margin-top: calc((var(--move) + var(--hold) + var(--screen)) * -1); }
+	.stage { position: sticky; top: 0; height: var(--screen); overflow: hidden; }
+	.open { position: absolute; inset: 0; overflow: hidden; pointer-events: auto; }
+	.edge { position: absolute; inset: 0; display: block; }
+	.scene[data-move] :is(.open, .edge) { clip-path: inset(100%); }
+
+	.projects .room { --up: calc(100% - var(--bar) - var(--photo)); height: var(--tall); }
+	.room::before { content: ''; position: absolute; inset: 0 0 calc(var(--bar) + var(--photo) - 2px); background: var(--wall); }
+	.room { background: var(--floor); }
+	.room .photo { inset: auto 0 var(--bar); height: var(--photo); }
+	.letter .words { top: calc(var(--up) + max(92px, 8.4vw)); }
+	.seats .words, .receipts .words, .phone .words { bottom: calc(var(--bar) + clamp(20px, 7svh, 4.4vw)); }
+
+	[data-move='window'] .edge { background: linear-gradient(160deg, #fdfbf4, #b9bccb); }
+	[data-move='cloth'] .edge { background: #a8690a; }
+	[data-move='thumb'] .edge { background: #d8211d; }
+	[data-move='planks'] .edge { background: #d5d1c8; }
+	/* Soft folds in the cloth while it falls. They iron out as it lands. */
+	.folds { position: absolute; inset: 0; display: block; background: #faf9f5; }
+	[data-move='cloth'] .folds { background: repeating-linear-gradient(91deg, rgba(90, 45, 0, 0) 0, rgba(90, 45, 0, 0.34) 4.5vw, rgba(255, 226, 150, 0.3) 7vw, rgba(90, 45, 0, 0) 11vw); }
+	.scene:last-child { height: auto; }
+	.scene:last-child .stage { height: auto; overflow: visible; }
+	.scene:last-child::after { content: ''; display: block; height: var(--move); }
+	.scene:last-child .open { position: relative; display: grid; min-height: var(--screen); align-content: center; background: #f7f6f3; }
+}
+/* Where there is wall above the letter, the light from the window fades into it. */
+@media (prefers-reduced-motion: no-preference) and (min-width: 761px) and (max-aspect-ratio: 8/5) { .letter .photo { mask-image: linear-gradient(transparent, #000 15vw); } }
+/* The phone's menu bar is there below 1080px. Keep every link above it. */
+@media (prefers-reduced-motion: no-preference) and (max-width: 1079px) { .projects { --bar: 84px; } }
+@media (prefers-reduced-motion: no-preference) and (max-width: 1000px) { .scene { --photo: 62.5vw; } }
+
+/* ---------- where "All projects" comes back to ----------
+   A room: fully open, and far enough down that its words show. The shelves: the row with the project's object. */
+.scene { position: relative; }
+.spot { --row: calc(49.6% + var(--r) * 36.9% - 31vw); position: absolute; top: 0; width: 0; height: 0; scroll-margin-top: 0 !important; pointer-events: none; }
+.scene:last-child .spot { top: max(0px, min(var(--row), 100% - 100svh)); }
+@media (prefers-reduced-motion: no-preference) and (min-aspect-ratio: 401/500) {
+	.scene + .scene .spot { top: calc(var(--move) + 2px + var(--tall) - var(--screen)); }
+	/* the scene is the shelves plus one --move */
+	.scene:last-child .spot { --all: calc(100% - var(--move)); --row: calc(var(--all) * (0.496 + var(--r) * 0.369) - 31vw); top: calc(var(--move) + 2px + max(0px, min(var(--row), var(--all) - var(--screen) + var(--bar)))); }
+}
+@media (max-width: 760px) and (max-aspect-ratio: 4/5) {
+	.spot { --row: calc(21.7% + var(--pr) * 16.667% - 80vw); }
+	.scene:last-child .spot { top: max(0px, min(var(--row), 100% - 100svh + 84px)); }
+}
+
+/* ---------- black & white edition ---------- */
+:global(html[data-edition='bw']) .photo { filter: grayscale(1) contrast(1.08); }
+:global(html[data-edition='bw']) .room::before { filter: grayscale(1) contrast(1.08); }
+/* Stacked posters are one piece with their wall, so they lose their color together. */
+@media (max-aspect-ratio: 4/5) {
+	:global(html[data-edition='bw']) .room { filter: grayscale(1) contrast(1.08); }
+	:global(html[data-edition='bw']) .room .photo { filter: none; }
+}
+:global(html[data-edition='bw']) .room { --floor: #3a3a3a; }
+:global(html[data-edition='bw']) .letter { --floor: #040404; }
+:global(html[data-edition='bw']) :is(.edge, .folds) { filter: grayscale(1); }
+:global(html[data-edition='bw']) .words { filter: grayscale(1); }
+:global(html[data-edition='bw']) .shelf li span { color: #3a3a3a; }
+
+/* The first room starts at the very top of the screen. Home is always on the pencil and the phone's
+   bar, so the button that floats over the page would only cover the photos. */
+:global(section):has(> .projects) { scroll-margin-top: 0; }
+:global(body):has(.projects) :global(.scrollToTop) { display: none !important; }

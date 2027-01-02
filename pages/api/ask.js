@@ -1,4 +1,5 @@
-import { buildSystemPrompt } from '../../data/askMeContext';
+import { chooseSubjects } from '../../lib/askMeHelper';
+import { search, systemPrompt } from '../../lib/askMeSearch';
 
 const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
 
@@ -14,8 +15,8 @@ const MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
 const IS_REASONING_MODEL = /gpt-oss/.test(MODEL);
 
 // Follow-ups only need enough thread to resolve "that project" / "how long
-// there?" — past this, older turns just spend tokens.
-const MAX_HISTORY_TURNS = 8;
+// there?", past this, older turns just spend tokens.
+const MAX_HISTORY_TURNS = 4;
 const MAX_QUESTION_LENGTH = 500;
 
 export default async function handler(req, res) {
@@ -40,7 +41,7 @@ export default async function handler(req, res) {
 	if (question.length > MAX_QUESTION_LENGTH) {
 		return res
 			.status(400)
-			.json({ error: 'That question is a bit long — could you shorten it?' });
+			.json({ error: 'That question is a bit long. Could you shorten it?' });
 	}
 
 	// Only role/content pairs from our own two roles are forwarded, so a crafted
@@ -59,6 +60,14 @@ export default async function handler(req, res) {
 		: [];
 
 	try {
+		// Only the facts this question needs. See lib/askMeSearch.js.
+		const asked = question.trim();
+		let notes = search(asked, priorTurns);
+		if (!notes.sure) {
+			const subjects = await chooseSubjects(asked, priorTurns, { url: GROQ_URL, apiKey });
+			if (subjects) notes = search(asked, priorTurns, subjects);
+		}
+
 		const groqRes = await fetch(GROQ_URL, {
 			method: 'POST',
 			headers: {
@@ -72,7 +81,7 @@ export default async function handler(req, res) {
 					? {
 							reasoning_effort: 'low',
 							include_reasoning: false,
-							max_completion_tokens: 900,
+							max_completion_tokens: 600, // answers use under 200; Groq counts the whole reserve against the minute
 						}
 					: {
 							// ~90 words of answer. A hard ceiling here does real work:
@@ -83,10 +92,10 @@ export default async function handler(req, res) {
 				messages: [
 					{
 						role: 'system',
-						content: buildSystemPrompt(question.trim(), priorTurns),
+						content: systemPrompt(notes.text),
 					},
 					...priorTurns,
-					{ role: 'user', content: question.trim() },
+					{ role: 'user', content: asked },
 				],
 			}),
 		});
@@ -99,7 +108,10 @@ export default async function handler(req, res) {
 			// hits 429 well before anything is actually broken. Say that plainly
 			// instead of implying the site is down.
 			if (groqRes.status === 429) {
+				// how long Groq says to wait, so the page can quietly ask again
+				const wait = Number(groqRes.headers.get('retry-after')) || Number(detail.match(/try again in ([\d.]+)s/)?.[1]) || null;
 				return res.status(429).json({
+					retryAfter: wait && Math.ceil(wait),
 					error: "I'm getting a lot of questions right now. Give it about a minute and ask again.",
 				});
 			}
@@ -118,7 +130,7 @@ export default async function handler(req, res) {
 			});
 		}
 
-		return res.status(200).json({ answer });
+		return res.status(200).json({ answer: answer.replace(/\s*\u2014\s*/g, ', ') });
 	} catch (err) {
 		console.error('[api/ask] request failed', err);
 		return res.status(500).json({

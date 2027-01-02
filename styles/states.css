@@ -35,15 +35,15 @@ html:not([data-edition='bw']) :is(.np-btn.is-reach, .notice-link-outline, .pc-wa
 	--press: #161412;
 	--press-hover: #47413a;
 	--press-deep: #000;
-	--press-wash: #f6f1ea;
+	--press-wash: #faf9f5;
 	--press-wash-deep: #c6bdb1;
-	--press-off: #5e5a55;
+	--press-off: #5c584e;
 }
 
 html[data-edition='bw'] {
 	--press-hover: #444444;
 	--press-deep: #000000;
-	--press-wash: #ececec;
+	--press-wash: #f2f2f2;
 	--press-wash-deep: #d2d2d2;
 	--press-off: #666666;
 
@@ -54,33 +54,11 @@ html[data-edition='bw'] {
 }
 
 /* The button itself, for links that used to be underlined words. */
-.np-btn {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	gap: 0.5em;
-	min-height: 44px;
-	padding: 0.5rem 1.1rem;
-	border: 1.5px solid var(--press);
-	border-radius: 0;
-	font-family: var(--np-label);
-	font-size: 1rem;
-	font-weight: 700;
-	line-height: 1.2;
-	white-space: nowrap;
-	text-decoration: none;
-	color: var(--press);
-	background: transparent;
-	cursor: pointer;
-}
-.np-btn svg { flex: none; }
 
 /* The PDF beside the resume, and GitHub beside a demo on phones. */
-html body .np-cta-pdf { color: var(--press); border-color: var(--press); }
 html body .reader .notice-link-outline { padding-inline: 1.1rem !important; border: 1.5px solid var(--press) !important; text-decoration: none; }
 
 /* In the contact columns, older rules still dress these as underlined links. */
-html body #contact .np-letter .np-btn { font-size: var(--t-small); font-weight: 700; letter-spacing: 0; text-transform: none; text-decoration: none; }
 
 /* ---------- Main buttons: filled ---------- */
 
@@ -160,11 +138,6 @@ html body :is(.np-teaser-all, .np-rec-report, .np-ab-more, .np-story-links a:not
 
 /* ---------- Choices: ink when chosen, teal while you reach for one ---------- */
 
-@media (hover: hover) {
-	html body .np-filter button:not(.is-active):hover { color: var(--press); background: var(--press-wash); }
-}
-html body .np-filter button:not(.is-active):active { color: var(--press-deep); background: var(--press-wash-deep); }
-
 /* Back to top: a tool, so it is ink. */
 @media (hover: hover) { html body .scrollToTop:hover { color: #fff !important; background: var(--press-hover) !important; } }
 html body .scrollToTop:active { color: #fff !important; background: var(--press-deep) !important; }
@@ -182,7 +155,3 @@ html[data-edition='bw'] body :is(.np-btn:not(.is-reach, .is-get), .np-cta-primar
 }
 
 html[data-edition='bw'] body .scrollToTop:active :is(svg, svg *) { color: #0d0d0d !important; stroke: #0d0d0d !important; }
-
-@media (prefers-reduced-motion: reduce) {
-	html body :is(.np-btn, .np-cta, .askme-send, .np-show-all, .notice-link-btn, .pc-walk-tools button, .pc-walk-actions button, .pc-demo-bar-actions :is(a, button), .pj-video-bar button) { transform: none !important; transition: none !important; }
-}

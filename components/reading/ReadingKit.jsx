@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 // Long write-ups set as newspaper features: every section is always open, and
-// navigation does the work collapsing used to — an "In this story" box at the
+// navigation does the work collapsing used to, an "In this story" box at the
 // top, a contents rail that follows the reader on wide screens, and a thin
 // reading-progress bar.
 

@@ -1,3 +1,4 @@
+const { resumePdf } = require('./data/resume');
 const { PHASE_DEVELOPMENT_SERVER } = require('next/constants');
 
 module.exports = (phase) => ({
@@ -11,10 +12,22 @@ module.exports = (phase) => ({
   images: { formats: ['image/avif', 'image/webp'] },
   experimental: { agentUpgrade: 'security' },
   async redirects() {
-    return ['about', 'projects', 'experience', 'articles', 'skills', 'contact'].map((section) => ({
+    return [{ source: '/resume', destination: resumePdf, permanent: false }, ...['nothing-x-one-handed-redesign', 'connect-head-sony-ult-wear'].map((project) => ({
+      source: `/projects/${project}/try`,
+      destination: `/projects/${project}#demo`,
+      permanent: false,
+    })), ...Object.entries({
+      'fanhouse-membership-analysis': ['data-story', 'technical', 'full-study'],
+      'nothing-x-one-handed-redesign': ['all-screens'],
+      'loan-default-forecasting': ['desk-story'],
+    }).flatMap(([project, pages]) => pages.map((page) => ({
+      source: `/projects/${project}/${page}`,
+      destination: `/projects/${project}/long-version`,
+      permanent: false,
+    }))), ...['about', 'projects', 'experience', 'articles', 'skills', 'contact'].map((section) => ({
       source: `/${section}`,
       destination: `/#${section}`,
       permanent: false,
-    }));
+    }))];
   },
 });

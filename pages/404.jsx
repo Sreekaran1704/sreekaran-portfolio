@@ -1,33 +1,19 @@
 import Link from 'next/link';
-import { FiArrowLeft, FiArrowRight } from 'react-icons/fi';
 import PagesMetaHead from '../components/PagesMetaHead';
+import b from '../components/shared/Buttons.module.css';
+import s from '../components/projects/LightStory.module.css';
 
-// A missing page, printed as a correction notice in the paper.
+// A page that isn't here: say so, and give two ways on.
 export default function NotFound() {
 	return (
-		<div className="np-wrap np-section np-404">
+		<div className={`${s.light} ${s.long} ${s.lost}`}>
 			<PagesMetaHead title="Page not found | Sreekaran Reddy" />
-
-			<header className="np-section-head">
-				<div className="np-section-slug">
-					<span>Corrections</span>
-					<span>Error 404</span>
-				</div>
-				<h1 className="np-section-title">This story has been pulled</h1>
-				<p className="np-section-dek">
-					Sorry, there&rsquo;s nothing on this page. It may have moved,
-					or the link may have a typo. The work is still where it was.
-				</p>
-			</header>
-
-			<div className="np-404-links">
-				<Link href="/" className="np-cta np-cta-primary">
-					<FiArrowLeft aria-hidden="true" /> Back to the front page
-				</Link>
-				<Link href="/#projects" className="np-cta">
-					See all projects <FiArrowRight aria-hidden="true" />
-				</Link>
-			</div>
+			<h1>This page isn’t here</h1>
+			<p className={s.intro}>The link may have a typo, or I may have moved the page. My work is still where it was.</p>
+			<p className={`${b.buttons} ${s.ways}`}>
+				<Link href="/#projects" className={`${b.button} ${b.main}`}>See my projects</Link>
+				<Link href="/" className={b.quiet}>Go to the front page</Link>
+			</p>
 		</div>
 	);
 }

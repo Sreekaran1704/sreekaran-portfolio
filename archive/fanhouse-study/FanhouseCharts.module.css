@@ -1,0 +1,5 @@
+/* Each interval plot is drawn for a laptop and for a phone; only one shows. */
+.laptop, .phone { width: 100%; height: auto; }
+.laptop { display: block; }
+.phone { display: none; }
+@media (max-width: 719px) { .laptop { display: none; } .phone { display: block; min-width: 0 !important; } }

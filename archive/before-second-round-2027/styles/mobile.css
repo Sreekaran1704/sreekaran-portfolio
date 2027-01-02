@@ -1,0 +1,335 @@
+/* ==========================================================================
+   The phone edition. Loaded last, and almost everything here sits behind
+   max-width: 719px, so wider screens are left as they were.
+   ========================================================================== */
+
+html {
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+
+/* Back to top moved here from inline styles so a phone can place it. */
+.scrollToTop {
+	right: 50px;
+	bottom: 50px;
+}
+
+/* Only ever shown on a phone. */
+.np-tab-icon,
+.np-tab-more,
+.np-more-scrim,
+.np-more-panel,
+.np-show-all,
+.np-ab-more,
+.np-hero-quote,
+.np-phone-only {
+	display: none;
+}
+
+@media (max-width: 719px) {
+	/* Nothing sticks to the top of a phone, so anchors can land at the edge. */
+	:root {
+		--np-sticky-h: 0px;
+		--np-tabbar-h: 4.125rem;
+	}
+
+	/* ---------- Touch ---------- */
+
+	a,
+	button,
+	summary,
+	select {
+		-webkit-tap-highlight-color: transparent;
+		touch-action: manipulation;
+	}
+
+	/* iOS zooms the whole page when a field under 16px takes focus. */
+	input,
+	select,
+	textarea,
+	.reader .fh-interactive select,
+	.reader .pc-walk-tools select {
+		font-size: 16px;
+	}
+
+	/* Blocks don't wait for JavaScript or fade in mid-scroll: on a slow phone
+	   that reads as a blank page. */
+	[data-reveal],
+	.np-hero-copy > * {
+		opacity: 1 !important;
+		transform: none !important;
+	}
+
+	/* A tap can leave :hover stuck on, so hover lifts become press feedback. */
+	.np-cta:hover,
+	.np-hero-socials a:hover {
+		transform: none;
+	}
+
+	.np-cta:active,
+.np-teaser:active,
+.np-show-all:active {
+		opacity: 0.75;
+	}
+
+	.np-wrap {
+		padding-left: 1rem;
+		padding-right: 1rem;
+	}
+
+	/* ---------- Masthead: the nameplate, a small edition switch ---------- */
+
+	.np-masthead {
+		padding-top: 0.5rem;
+	}
+
+	/* The edition switch is a small window beside the date, so the nameplate has
+	   the full line (see edition.css). Its words stay for screen readers. */
+	.np-masthead .np-wrap {
+		position: relative;
+	}
+
+	/* Moving text at the top of a small screen is mostly noise. */
+
+	.np-nameplate {
+		margin: 0.15rem 0 0.55rem;
+	}
+
+	/* ---------- Section bar: a bottom tab bar, within reach of a thumb ---------- */
+
+	/* Out of the way of the on-screen keyboard while typing. */
+
+	/* Four sections and More share the bar equally, with no sideways scroll. */
+
+	/* Touch screens keep :hover on the last tab tapped; don't tint it. */
+
+	/* The tabs and the More sheet themselves: tabbar.css. */
+
+	/* The end of the page and anything floating stays clear of the bar. */
+	body {
+		padding-bottom: var(--np-tabbar-h);
+	}
+
+	.reader .pc-stage.is-pip,
+	.pj-window.is-pip {
+		bottom: calc(var(--np-tabbar-h) + 0.75rem);
+	}
+
+	/* ---------- Hero: who, what, a small print, and the buttons on one screen ---------- */
+
+	/* Lets the copy's children and the photo share one grid. */
+
+	/* Plain lines of type, so the only boxes on the first screen are buttons. */
+
+	.np-cta {
+		min-height: 48px;
+		padding: 0.6rem 0.9rem;
+		font-size: var(--t-small);
+	}
+
+	/* One real button; Explore Projects and the icons sit quietly beside it. */
+
+	/* ---------- Ask box: suggestions swipe sideways instead of stacking ---------- */
+
+	/* A soft panel rather than a framed box, and only the title and the field. */
+
+	/* ---------- Sections ---------- */
+
+	/* On a phone, space separates things: no page furniture, boxes or colour bars.
+	   Anything hidden here is still on the wider layouts or the project pages. */
+	.np-section {
+		padding-top: 3.25rem;
+		padding-bottom: 1rem;
+	}
+
+	.np-section-head {
+		margin-bottom: 1.5rem;
+	}
+
+	.np-section-dek {
+		font-size: var(--t-body);
+		line-height: 1.5;
+		color: var(--np-muted);
+	}
+
+	/* The home page has Front Page in its tab bar; a second way up only covered the words. */
+	body:has(#byline) .scrollToTop {
+		display: none !important;
+	}
+
+	#home ~ section .np-section-head {
+		text-align: left;
+	}
+
+	#home ~ section .np-section-slug,
+	#byline .np-section-dek {
+		display: none;
+	}
+
+	#home ~ section .np-section-title {
+		margin-top: 0;
+		font-size: var(--t-h1);
+	}
+
+	#home ~ section .np-section-title::after {
+		margin-left: 0;
+	}
+
+	/* The card's grid lines its parts up across a row of cards; a phone has one. */
+
+	/* ---------- Projects: what, why it matters, and one way in ---------- */
+
+	/* Links read as words: only the first carries weight. */
+
+	.np-show-all {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem;
+		width: 100%;
+		min-height: 48px;
+		margin-top: 0.5rem;
+		background: var(--np-paper-deep);
+		border: 0;
+		font-family: var(--np-label);
+		font-size: var(--t-small);
+		font-weight: 600;
+		color: var(--np-ink);
+	}
+
+	/* ---------- Experience: the role, its numbers, and one highlight ---------- */
+
+	/* ---------- About: the story, opening on its first lines ---------- */
+
+	/* ---------- Writing: a title and a taste; the essay is on LinkedIn ---------- */
+
+	/* ---------- Skills: a heading and a line of plain words, not rows of boxes ---------- */
+
+	/* ---------- Contact: where to reach me, and the link ---------- */
+
+	/* ---------- Back to top: in the corner, clear of the reading column ---------- */
+
+	.scrollToTop {
+		right: 1rem;
+		bottom: calc(var(--np-tabbar-h) + 0.75rem);
+	}
+
+	/* ---------- Project pages: every word stays; the framing around them goes ---------- */
+
+	.project-detail-back-btn,
+	.reader .project-detail-back-btn {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		margin-top: 0.5rem;
+		font-size: var(--t-small);
+		font-weight: 600;
+		letter-spacing: 0;
+		text-transform: none;
+		color: var(--np-ink-soft);
+	}
+
+	/* One button; any others read as plain links beside it. */
+
+	/* The numbers sit on the page in two columns instead of a stack of cards. */
+
+	/* Summaries, contents and asides: soft panels of ordinary reading text. */
+
+	.reader .rd-tldr h2,
+	.reader .rd-contents-label,
+	.reader .rd-cast-title,
+	.reader .fh-insight-tag,
+	.reader .fh-insight-final .fh-insight-tag {
+		padding: 0;
+		background: none;
+		border: 0;
+		box-shadow: none;
+		font-size: var(--t-small);
+		font-weight: 600;
+		color: var(--np-muted);
+	}
+
+	.reader .rd-contents {
+		margin-bottom: 2.5rem;
+		padding: 0;
+		background: none;
+		border: 0;
+		box-shadow: none;
+	}
+
+	.reader .rd-contents li a {
+		padding: 0.5rem 0;
+		border-top: 0;
+	}
+
+	.reader .rd-contents-no {
+		color: var(--np-muted);
+	}
+
+	.reader .rd-contents-title {
+		font-family: var(--np-body);
+		font-size: var(--t-body);
+		font-weight: 400;
+	}
+
+	/* Chapters: a quiet label, a title and text. The next chapter is right there,
+	   so "Continued in chapter 3" links go. */
+	.reader .rd-section,
+	.reader .fh-section {
+		margin-bottom: 3rem;
+	}
+
+	.reader .rd-section-head {
+		padding-top: 0;
+		border-top: 0;
+	}
+
+	.reader .rd-kicker {
+		margin: 0 0 0.35rem;
+		padding-top: 0;
+		border-top: 0;
+		font-size: var(--t-small);
+		font-weight: 600;
+		color: var(--np-muted);
+	}
+
+	.reader .rd-headline,
+	.reader .fh-section h2 {
+		font-size: var(--t-h3);
+		line-height: 1.2;
+	}
+
+	.reader .rd-body > p:first-child::first-letter,
+	.reader .rd-rail + .fh-section > p:first-child::first-letter,
+	.reader .rd-objective::first-letter {
+		float: none;
+		margin: 0;
+		padding: 0;
+		font: inherit;
+		color: inherit;
+	}
+
+	.reader .rd-body p,
+	.reader .rd-body li {
+		font-size: var(--t-body);
+		line-height: 1.65;
+	}
+
+	.reader .rd-continued:has(.rd-continued-label) {
+		display: none;
+	}
+
+	/* The desk conversations keep their balloons, without the comic-strip frame. */
+
+	/* Tables: a light header, so the numbers are the darkest thing in them. */
+
+	/* A run of figures stays on one line; the table already scrolls sideways. */
+
+	/* Tags and short lists are plain words in a row. */
+
+	/* PhotoCull's steps: a small number beside each, not a black block on a rail. */
+
+	.notice-link-btn {
+		min-height: 44px;
+	}
+}

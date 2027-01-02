@@ -1,0 +1,727 @@
+/* ==========================================================================
+   Project write-ups as newspaper features
+   The same colour edition as the rest of the paper: Projects-desk red kickers,
+   Display headlines, a serif reading column, drop caps, pull-quote
+   callouts and interview-style dialogue. Long pieces are navigated rather
+   than collapsed: an "In this story" box and a contents rail that follows the
+   reader. Everything is scoped to .reader so it wins over older fh-* styles.
+   ========================================================================== */
+
+.reader {
+	--rd-ink: var(--np-ink, #161412);
+	--rd-text: #161412;
+	--rd-muted: var(--np-muted);
+	--rd-line: rgba(22, 20, 18, 0.16);
+	--rd-accent: var(--c-projects, #c0262d);
+	--rd-measure: 41rem;
+
+	background: var(--np-paper) !important;
+	color: var(--rd-ink);
+	font-family: var(--np-body);
+	padding-bottom: 5rem !important;
+}
+
+.reader [data-tone='blue'] { --tone: var(--d-blue); }
+.reader [data-tone='ochre'] { --tone: var(--p-ochre); }
+.reader [data-tone='plum'] { --tone: var(--p-plum); }
+.reader [data-tone='ink'] { --tone: var(--np-ink-soft); }
+.reader [data-tone='gray'] { --tone: var(--np-muted); }
+
+/* ---------- Progress bar ---------- */
+
+.rd-progress {
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 60;
+	width: 100%;
+	height: 4px;
+	background: var(--c-projects, #c0262d);
+	transform-origin: 0 50%;
+	transition: transform 0.1s linear;
+	pointer-events: none;
+}
+
+/* ---------- Back link and buttons ---------- */
+
+.reader .project-detail-back-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	padding: 0.3rem 0;
+	background: none;
+	border: 0;
+	box-shadow: none;
+	font-family: var(--np-label);
+	font-size: var(--t-small);
+	font-style: normal;
+	font-weight: 700;
+	color: var(--rd-muted);
+}
+
+.reader .project-detail-back-btn:hover {
+	background: none;
+	color: var(--rd-accent);
+	transform: none;
+}
+
+.reader .notice-link-btn,
+.reader .notice-link-btn:not(.notice-link-outline) {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	padding: 0.7rem 1.1rem;
+	background: var(--rd-accent);
+	border: 2px solid var(--rd-ink);
+	border-radius: 0;
+	box-shadow: 3px 3px 0 var(--rd-ink);
+	transform: none;
+	font-family: var(--np-label);
+	font-size: var(--t-small);
+	font-style: normal;
+	font-weight: 700;
+	color: #fff;
+	transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.reader .notice-link-outline {
+	background: var(--np-sheet);
+	color: var(--rd-ink);
+}
+
+.reader .notice-link-btn:hover,
+.reader .notice-link-btn:not(.notice-link-outline):hover {
+	background: var(--rd-accent);
+	border-color: var(--rd-ink);
+	color: #fff;
+	transform: translate(-1px, -1px);
+	box-shadow: 4px 4px 0 var(--rd-ink);
+}
+
+.reader .notice-link-outline:hover {
+	background: var(--np-sheet);
+	color: var(--rd-ink);
+}
+
+.reader a:not([class]) {
+	color: var(--rd-accent);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+/* ---------- Version tabs ---------- */
+
+/* ---------- Headline block ---------- */
+
+/* ---------- Stats ---------- */
+
+/* ---------- In brief / key finding ---------- */
+
+/* ---------- Generic project pages: at a glance ---------- */
+
+/* ---------- In this story ---------- */
+
+.reader .rd-contents {
+	margin: 0 0 2.8rem;
+	padding: 1.1rem 1.3rem 1.2rem;
+	background: var(--np-sheet);
+	border: 2px solid var(--rd-ink);
+	box-shadow: 5px 5px 0 var(--c-front);
+}
+
+.reader .rd-contents-label {
+	margin: 0 0 0.7rem;
+	font-family: var(--np-label);
+	font-size: var(--t-small);
+	font-weight: 800;
+	color: var(--rd-ink);
+}
+
+.reader .rd-contents-label span {
+	font-weight: 400;
+	color: var(--rd-muted);
+}
+
+.reader .rd-contents ol,
+.reader .rd-rail ol {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.reader .rd-contents ol {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	column-gap: 2rem;
+}
+
+@media (min-width: 720px) {
+	.reader .rd-contents ol {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+.reader .rd-contents li a,
+.reader .rd-rail li a {
+	display: flex;
+	align-items: baseline;
+	gap: 0.7rem;
+	padding: 0.45rem 0;
+	border-top: 1px solid var(--rd-line);
+	color: var(--rd-ink);
+	text-decoration: none;
+}
+
+.reader .rd-contents-no {
+	flex-shrink: 0;
+	font-family: var(--np-label);
+	font-size: var(--t-label);
+	font-weight: 800;
+	color: var(--rd-accent);
+	font-variant-numeric: tabular-nums;
+}
+
+.reader .rd-contents-title {
+	font-family: var(--np-display);
+	font-size: var(--t-body);
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.reader .rd-contents li a:hover .rd-contents-title {
+	color: var(--rd-accent);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+/* The rail follows the reader on screens wide enough to hold it beside the
+   article column; below that, the "In this story" box does the job alone. */
+.reader .rd-rail {
+	display: none;
+}
+
+@media (min-width: 1024px) {
+	.reader .rd-rail {
+		position: fixed;
+		top: calc(var(--np-sticky-h, 46px) + 2rem);
+		left: max(1.5rem, calc(50% - 28rem - 16.5rem));
+		z-index: 20;
+		display: block;
+		width: 14.5rem;
+		max-height: calc(100vh - var(--np-sticky-h, 46px) - 4rem);
+		overflow-y: auto;
+		opacity: 0;
+		visibility: hidden;
+		transform: translateX(-8px);
+		transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+	}
+
+	.reader .rd-rail.is-visible {
+		opacity: 1;
+		visibility: visible;
+		transform: none;
+	}
+
+	.reader .rd-rail li a {
+		padding: 0.4rem 0 0.4rem 0.7rem;
+		border-top: 0;
+		border-left: 3px solid var(--rd-line);
+	}
+
+	.reader .rd-rail .rd-contents-title {
+		font-family: var(--np-label);
+		font-size: var(--t-small);
+		font-weight: 400;
+		color: var(--rd-muted);
+	}
+
+	.reader .rd-rail li.is-active a {
+		border-left-color: var(--rd-accent);
+	}
+
+	.reader .rd-rail li.is-active .rd-contents-title {
+		font-weight: 700;
+		color: var(--rd-ink);
+	}
+}
+
+/* ---------- Sections ---------- */
+
+.reader .rd-section {
+	margin: 0 0 3.2rem;
+	scroll-margin-top: calc(var(--np-sticky-h, 46px) + 1.5rem);
+}
+
+.reader .rd-section-head {
+	margin: 0 0 1.2rem;
+	padding-top: 0.9rem;
+	border-top: 1px solid var(--rd-ink);
+}
+
+/* The kicker sits on a short bar of desk colour that overlays the rule. */
+.reader .rd-kicker {
+	display: inline-block;
+	margin: -1.15rem 0 0.5rem;
+	padding-top: 0.55rem;
+	border-top: 4px solid var(--rd-accent);
+	font-family: var(--np-label);
+	font-size: var(--t-small);
+	font-weight: 800;
+	color: var(--rd-accent);
+}
+
+.reader .rd-headline,
+.reader .fh-section h2 {
+	margin: 0;
+	font-family: var(--np-display);
+	font-size: var(--t-h2);
+	font-style: normal;
+	font-weight: 800;
+	line-height: 1.1;
+	letter-spacing: -0.02em;
+	text-shadow: none;
+	color: var(--rd-ink);
+	font-variant-numeric: lining-nums;
+}
+
+/* Sections without a headline (story intros and endings) sit as plain copy. */
+
+/* ---------- Reading text ---------- */
+
+.reader .rd-body p,
+.reader .fh-section p,
+.reader .fh-plain-list li,
+.reader .fh-finding-list li,
+.reader .fh-spec-row dd {
+	max-width: var(--rd-measure);
+	font-family: var(--np-body);
+	font-size: var(--t-body);
+	font-style: normal;
+	font-weight: 400;
+	line-height: 1.78;
+	color: var(--rd-text);
+}
+
+.reader .rd-body p,
+.reader .fh-section p {
+	margin: 0 0 1.1rem;
+}
+
+/* Each section opens on a drop cap in the desk colour. The paragraph contains
+   its own float, so a one-line opener doesn't push the cap into the next one. */
+.reader .rd-body > p:first-child,
+.reader .rd-rail + .fh-section > p:first-child {
+	display: flow-root;
+}
+
+.reader .rd-body > p:first-child::first-letter,
+.reader .rd-rail + .fh-section > p:first-child::first-letter {
+	float: left;
+	margin: 0.08em 0.12em 0 0;
+	font-family: var(--np-display);
+	font-size: 3.7em;
+	font-weight: 800;
+	line-height: 0.78;
+	color: var(--rd-accent);
+}
+
+.reader h3,
+.reader .fh-section h3 {
+	margin: 1.8rem 0 0.5rem;
+	font-family: var(--np-display);
+	font-size: var(--t-lead);
+	font-style: normal;
+	font-weight: 800;
+	letter-spacing: 0;
+	color: var(--rd-ink);
+}
+
+.reader strong,
+.reader .fh-section strong {
+	padding: 0;
+	font-weight: 700;
+	color: var(--rd-ink);
+	background: linear-gradient(transparent 64%, rgba(242, 183, 5, 0.35) 64%);
+}
+
+.reader em {
+	font-style: normal;
+	text-decoration: none;
+}
+
+.reader code {
+	font-family: var(--np-label);
+	padding: 0.05rem 0.35rem;
+	background: var(--np-sheet);
+	border: 1px solid var(--rd-line);
+	border-radius: 3px;
+	font-size: 0.9em;
+}
+
+/* ---------- Pull-quote callouts ---------- */
+
+/* ---------- Dialogue as a comic strip ---------- */
+
+/* One exchange = one panel: an inked frame on a light halftone screen, like
+   the strip on a newspaper's funnies page. */
+
+/* A small "caption" corner, the way strips credit their panel. */
+
+/* Speakers alternate across the panel, like a conversation. */
+
+/* The balloon, with a tail that points back at the speaker's portrait. */
+
+/* ---------- Drawn portraits ---------- */
+
+/* ---------- Who's who ---------- */
+
+/* ---------- "Continued in" jump line ---------- */
+
+.reader .rd-continued:empty {
+	display: none;
+}
+
+.reader .rd-continued {
+	display: flex;
+	justify-content: flex-end;
+	max-width: var(--rd-measure);
+	margin-top: 1.6rem;
+	padding-top: 0.8rem;
+	border-top: 1px dashed var(--rd-line);
+}
+
+.reader .rd-continued button {
+	display: inline-flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 0.1rem;
+	padding: 0.2rem 0;
+	background: none;
+	border: 0;
+	text-align: right;
+	cursor: pointer;
+}
+
+.reader .rd-continued-label {
+	font-family: var(--np-label);
+	font-size: var(--t-label);
+	font-weight: 800;
+	color: var(--rd-accent);
+}
+
+.reader .rd-continued-title {
+	font-family: var(--np-display);
+	font-size: var(--t-body);
+	font-style: normal;
+	font-weight: 700;
+	color: var(--rd-ink);
+}
+
+.reader .rd-continued-title span {
+	display: inline-block;
+	transition: transform 0.15s ease;
+}
+
+.reader .rd-continued button:hover .rd-continued-title {
+	text-decoration: underline;
+	text-decoration-color: var(--rd-accent);
+	text-underline-offset: 4px;
+}
+
+.reader .rd-continued button:hover .rd-continued-title span {
+	transform: translateX(4px);
+}
+
+/* ---------- Tables, charts, formulas ---------- */
+
+/* ---------- Small screens and motion ---------- */
+
+@media (max-width: 640px) {
+	.reader .rd-body p,
+	.reader .fh-section p {
+		font-size: var(--t-body);
+	}
+
+	.reader .rd-section {
+		margin-bottom: 2.6rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.rd-progress,
+	.reader .rd-rail,
+	.reader .notice-link-btn {
+		transition: none;
+	}
+}
+
+/* ==========================================================================
+   Consistency pass: the write-ups share the home page's flat print look,
+   outlined boxes with a coloured top rule, square corners, no offset shadows.
+   ========================================================================== */
+
+.reader .rd-tldr,
+.reader .rd-contents,
+.reader .rd-cast,
+.reader .rd-strip,
+.reader .fh-hero-stat,
+.reader .fh-table-wrap,
+.reader .fh-interactive,
+.reader .fh-chart-figure,
+.reader .fh-image-figure,
+.reader .fh-insight.fh-insight-final,
+.reader .notice-link-btn,
+.reader .notice-link-btn:not(.notice-link-outline),
+.reader .notice-link-btn:hover,
+.reader .notice-link-btn:not(.notice-link-outline):hover,
+.reader .fh-interactive select,
+.reader .fh-interactive button {
+	box-shadow: none;
+	transform: none;
+}
+
+.reader .rd-tldr,
+.reader .rd-contents,
+.reader .rd-cast,
+.reader .fh-hero-stat,
+.reader .fh-table-wrap,
+.reader .fh-interactive {
+	border: 1px solid var(--rd-line);
+	border-top: 4px solid var(--rd-accent);
+	background: var(--np-sheet, #ffffff);
+}
+
+.reader .rd-contents {
+	border-top-color: var(--c-front);
+}
+
+.reader .notice-link-btn,
+.reader .notice-link-btn:not(.notice-link-outline) {
+	background: var(--rd-ink);
+	border: 1.5px solid var(--rd-ink);
+}
+
+.reader .notice-link-btn:not(.notice-link-outline):hover {
+	background: var(--rd-accent);
+	border-color: var(--rd-accent);
+}
+
+.reader .notice-link-outline,
+.reader .notice-link-outline:hover {
+	background: transparent;
+	color: var(--rd-ink);
+}
+
+.reader .notice-link-outline:hover {
+	background: var(--np-paper-deep);
+}
+
+/* Generic project pages open parts on a bold "Label:", a drop cap would
+   split the label, so those parts start plainly. */
+.reader:not(.fh-page) .rd-body > p:first-child::first-letter {
+	float: none;
+	margin: 0;
+	font-family: inherit;
+	font-size: inherit;
+	font-weight: inherit;
+	line-height: inherit;
+	color: inherit;
+}
+
+.reader:not(.fh-page) .rd-body strong {
+	background: none;
+	color: var(--rd-accent);
+}
+
+/* ==========================================================================
+   PhotoCull project page: embedded demo, pipeline, ideas and editions.
+   Same flat print vocabulary as the rest of the write-ups, hairline boxes
+   with a coloured top rule, square corners, label/display type tokens.
+   ========================================================================== */
+
+/* ---------- Embedded demo ---------- */
+
+/* The stage holds the step guide and the live frame. Stacked on phones and
+   tablets; side by side from 1024px, where it also widens past the reading
+   column (by margin, not transform, so the fixed PiP state still works). */
+
+.reader .pc-demo-bar {
+	display: flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	padding: 0.4rem 0.6rem 0.4rem 0.8rem;
+	border-bottom: 1px solid var(--rd-line);
+	font-family: var(--np-label);
+	font-size: var(--t-label);
+	font-weight: 700;
+	color: var(--rd-muted);
+}
+
+.reader .pc-demo-bar-label {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	white-space: nowrap;
+}
+
+.reader .pc-demo-bar-label i {
+	width: 0.5rem;
+	height: 0.5rem;
+	border-radius: 50%;
+	background: var(--c-status);
+}
+
+.reader .pc-demo-bar-actions {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.25rem;
+}
+
+.reader .pc-demo-bar-actions a,
+.reader .pc-demo-bar-actions button {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	padding: 0.35rem 0.55rem;
+	background: transparent;
+	border: 1px solid var(--np-muted);
+	font: inherit;
+	letter-spacing: inherit;
+	text-transform: inherit;
+	text-decoration: none;
+	color: var(--rd-ink);
+	cursor: pointer;
+}
+
+.reader .pc-demo-bar-actions a:hover,
+.reader .pc-demo-bar-actions button:hover,
+.reader .pc-demo-bar-actions a:focus-visible,
+.reader .pc-demo-bar-actions button:focus-visible {
+	border-color: var(--rd-ink);
+	background: var(--np-paper-deep);
+}
+
+/* ---------- Guided walkthrough ---------- */
+
+/* The stage is three areas: the current instruction across the top, the
+   expect / how / next notes, and the live frame. */
+
+/* One segment per step on the current route. */
+
+/* Branch choices: native radios, set as cards. */
+
+/* The instruction itself: the most prominent thing in the bar. */
+
+/* An on-screen control in the demo, named exactly as it appears there. */
+
+/* Expect / How / Next */
+
+/* Here the contents rail pushes the article right (15.5rem from the edge), so
+   the demo centres on the window instead of the article. */
+
+/* ---------- Picture-in-picture ---------- */
+
+/* Floating: the instruction on top, notes on request, demo below. */
+
+/* Floating, the instruction and its button must stay in view: drop the
+   secondary text and tighten the choice cards. */
+
+@keyframes pc-pip-in {
+	from {
+		opacity: 0;
+		transform: translateY(12px);
+	}
+}
+
+/* The site's back-to-top button sits bottom-right; move it aside while the
+   window is on the right-hand side. */
+html.pc-pip-open:not(.pc-pip-left) .scrollToTop {
+	right: auto !important;
+	left: 1.5rem;
+}
+
+/* ---------- Pipeline ---------- */
+
+/* A thin rail joins the numbers, so the list reads as one flow. */
+
+/* ---------- Evaluation qualifier ---------- */
+
+/* Two short columns fit any phone, so this table never needs to scroll. */
+
+/* ---------- Ideas and editions ---------- */
+
+/* Wide screens: instruction on the left, completion buttons beside it, so the
+   bar stays short and the demo stays in view. */
+
+/* If a long step still overflows the floating bar, its buttons stay pinned. */
+
+/* ---------- Movable, minimizable floating window ---------- */
+
+.reader .pc-pip-handle {
+	grid-area: handle;
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	min-width: 0;
+	padding: 0.3rem 0.35rem 0.3rem 0.3rem;
+	background: var(--rd-ink);
+	color: #fff;
+	cursor: grab;
+	touch-action: none;
+	user-select: none;
+}
+
+.reader .pc-pip-handle button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2rem;
+	height: 2rem;
+	padding: 0;
+	background: transparent;
+	border: 1px solid transparent;
+	border-radius: 0;
+	color: #fff;
+	cursor: pointer;
+}
+
+.reader .pc-pip-handle .pc-pip-grip {
+	cursor: grab;
+}
+
+.reader .pc-pip-handle button:hover,
+.reader .pc-pip-handle button:focus-visible {
+	border-color: rgba(255, 255, 255, 0.6);
+	outline: none;
+}
+
+.reader .pc-pip-title {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	font-family: var(--np-label);
+	font-size: var(--t-label);
+	font-weight: 700;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.reader .pc-pip-actions {
+	display: inline-flex;
+	flex: 0 0 auto;
+}
+
+/* The demo's own header only holds inline controls; the strip replaces it. */
+
+/* While dragging, the cross-origin iframe must not swallow the pointer. */
+
+/* Minimized: just the title strip. The iframe is hidden, never removed, so
+   the demo session survives. */
+
+html.pc-pip-dragging,
+html.pc-pip-dragging * {
+	user-select: none;
+	cursor: grabbing;
+}

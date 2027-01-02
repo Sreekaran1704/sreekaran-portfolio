@@ -1,0 +1,200 @@
+.projects {
+	--pen: #233fba;
+	--gutter: clamp(2rem, 4vw, 4rem);
+	font-family: var(--np-body);
+	color: var(--np-ink);
+}
+:global(html[data-edition='bw']) .projects { --pen: var(--np-ink); }
+.bar {
+	display: flex;
+	flex-direction: row-reverse;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	margin: 1.75rem 0 0;
+	border-bottom: 1px solid var(--np-hairline);
+}
+.bar p { margin: 0; color: var(--np-muted); font-size: 0.9375rem; }
+.filters { display: flex; gap: clamp(1.5rem, 3vw, 3rem); }
+.filters button {
+	position: relative;
+	min-height: 48px;
+	min-width: 44px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--np-ink);
+	font: 500 1.125rem/1.3 var(--np-label);
+	cursor: pointer;
+}
+.filters sup { margin-left: 0.3em; font-size: 0.65em; font-variant-numeric: tabular-nums; }
+.filters button:is([aria-pressed='true'], :hover, :focus-visible) { color: var(--pen); }
+.filters button::after {
+	content: ''; position: absolute; inset: auto 0 -1px; height: 2px;
+	background: currentColor; transform: scaleX(0); transform-origin: left;
+}
+.filters button[aria-pressed='true']::after { transform: scaleX(1); }
+@media (prefers-reduced-motion: no-preference) {
+	.filters button::after { transition: transform 180ms ease; }
+}
+@media (max-width: 719px) {
+	.bar { margin: 0.85rem 0 0; }
+	.bar p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+	.filters { width: 100%; justify-content: space-between; gap: 0.25rem; }
+	.filters button { font-size: clamp(0.875rem, 4vw, 1.075rem); }
+}
+@media (max-width: 379px) { .filters sup { display: none; } }
+
+.browser {
+	display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
+	align-items: center; gap: 1rem; margin: 0.55rem 0 1.75rem;
+}
+.browser button {
+	display: flex; align-items: center; gap: 0.45rem;
+	cursor: pointer; min-height: 48px; padding: 0; border: 0;
+	background: none; color: var(--np-muted);
+	font: 450 clamp(1.1rem, 1.7vw, 1.45rem)/1.2 var(--np-body);
+	white-space: nowrap;
+}
+.browser button:focus-visible { outline: 2px solid var(--pen); outline-offset: -2px; }
+.browser .arrow { color: var(--np-ink); width: 44px; justify-content: center; font-size: 1.5rem; }
+.strip {
+	position: relative; display: flex; gap: 2rem; overflow-x: auto;
+	scrollbar-width: none; overscroll-behavior-x: contain;
+}
+.strip::-webkit-scrollbar { display: none; }
+.strip sup { font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+.browser button[aria-pressed='true'] { color: var(--pen); font-weight: 600; }
+.browser button:hover { color: var(--pen); }
+.card {
+	display: grid; grid-template-columns: 48% minmax(0, 1fr); gap: var(--gutter);
+	align-items: center; min-height: clamp(22rem, 33vw, 28rem);
+}
+.card .label { margin: 0; color: var(--pen); }
+.card .links { align-items: center; gap: 0.5rem 1.25rem; }
+.secondary {
+	display: inline-flex; align-items: center; gap: 0.35rem;
+	min-height: 44px; color: var(--np-ink); font: 600 0.9375rem var(--np-label);
+	text-decoration: underline; text-underline-offset: 4px;
+}
+.secondary:hover { color: var(--pen); }
+.projects .result em { color: var(--pen); background: none; }
+:global(html:not([data-edition='bw'])) .lead .links :global(.np-btn) {
+	--lead: var(--pen); --lead-hover: #19339f; --lead-deep: #142875; --lead-ink: white;
+}
+/* ---------- Words ---------- */
+
+.label { display: flex; justify-content: space-between; gap: 1rem; margin: 1.25rem 0 0; font-family: var(--np-label); font-size: 0.8125rem; font-weight: 600; line-height: 1.4; color: var(--np-ink); }
+.label span + span { font-weight: 400; letter-spacing: 0.02em; text-transform: none; color: var(--np-muted); white-space: nowrap; }
+.title { margin: 0.4rem 0 0; font-family: var(--np-headline); font-size: 1.5rem; font-weight: 530; line-height: 1.12; letter-spacing: -0.005em; text-wrap: balance; color: var(--np-ink); }
+.title a { color: inherit; text-decoration: none; }
+.card .title { font-size: clamp(1.8rem, 3.05vw, 2.625rem); font-weight: 510; line-height: 1.07; letter-spacing: -0.03em; }
+.line, .result { max-width: 60ch; font-family: var(--np-body); font-size: var(--t-body); line-height: 1.6; text-wrap: pretty; }
+.line { margin: 0.6rem 0 0; color: var(--np-ink-soft); }
+.lead .line { margin-top: 0.75rem; font-size: 1.0625rem; }
+.result { margin: 0.75rem 0 0; font-weight: 500; line-height: 1.5; color: var(--np-ink); }
+.lead .result { font-size: 1.0625rem; }
+.result em { font-weight: 650; font-style: normal; background: var(--np-marker); }
+.links { display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; gap: 0.6rem; margin: 1.1rem 0 0; }
+
+/* ---------- Pictures ---------- */
+
+.picture { display: flex; align-items: flex-end; justify-content: center; height: 14.5rem; position: relative; z-index: 1; color: inherit; text-decoration: none; }
+.lead .picture { height: auto; aspect-ratio: 560 / 330; width: 100%; align-self: center; }
+.picture img { display: block; height: auto; }
+@media (hover: hover) {
+	.card:has(.picture:hover, .title a:hover) .title a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: var(--pen); }
+}
+
+.letters, .headphones { overflow-x: visible; overflow-y: clip; }
+.letters { position: relative; width: 100%; height: 100%; }
+/* The envelope stops short of the diary on the sill, which is the point of that screen. */
+.letters > img { position: absolute; top: 0; right: 4%; width: 43%; clip-path: inset(1px 1px 0 round 20px 20px 0 0); }
+.envelope img { width: 100%; clip-path: inset(1px round 8px); }
+.letters .envelope { position: absolute; bottom: 10%; left: 3%; width: 62%; rotate: -6deg; filter: drop-shadow(0 7px 8px rgba(40, 30, 18, 0.22)); }
+
+.phones { display: flex; gap: 1.5rem; height: 100%; }
+.phones figure { display: flex; flex-direction: column; gap: 0.5rem; height: 100%; margin: 0; }
+.phones span { position: relative; display: block; height: calc(100% - 1.6rem); }
+.before span { z-index: 1; }
+.phones img { width: auto; height: 100%; }
+.phones img:first-child { clip-path: inset(0 round 11px); }
+.phones figcaption { font-family: var(--np-label); font-size: 0.8125rem; font-weight: 600; line-height: 1.1; text-align: center; color: var(--np-ink); }
+
+.headphones { position: relative; width: 100%; height: 100%; }
+.mac { position: absolute; top: 0.5rem; right: 0; width: 82%; }
+.mac img { width: 100%; border: 1px solid var(--np-ink); }
+.headphones > img { transform-origin: 50% 90%; position: absolute; bottom: 0; left: 0; width: 9.75rem; filter: drop-shadow(0 8px 10px rgba(40, 30, 18, 0.35)); }
+
+.screen { position: relative; align-self: center; width: 100%; overflow: hidden; }
+.screen img { width: 100%; max-height: 14.5rem; object-fit: cover; object-position: top; border: 1px solid var(--np-ink); }
+
+.picture svg { display: block; width: 100%; height: 100%; }
+
+.chart { overflow: visible; }
+.story .chart { --d-blue: #244963; --d-compare: #706861; }
+.story .chart text { font-size: 14px; }
+.story .chart .key { font-size: 15px; }
+.story .chart .tag { font-weight: 600; }
+:global(html[data-edition='bw']) .story .chart { --d-blue: #111; --d-compare: #777; }
+.chart text { font-family: var(--np-label); font-size: 12px; fill: var(--np-ink); }
+.chart .note { fill: var(--np-muted); }
+.chart .tag { font-weight: 600; }
+.chart .key { font-size: 13px; font-weight: 600; }
+.chart .verdict { font-weight: 400; }
+.chart .big { font-family: var(--np-headline); font-size: 50px; font-weight: 600; }
+.lead .chart text:not(.big) { font-size: 17px; }
+.guide { stroke: var(--np-hairline); stroke-width: 1; }
+.period0 { fill: #244963; }
+.period1 { fill: #a86419; }
+.period2 { fill: #923830; }
+/* Without color the periods go open, gray, solid. */
+:global(html[data-edition='bw']) .period0 { fill: var(--np-paper); stroke: var(--np-ink); stroke-width: 1.5; }
+:global(html[data-edition='bw']) .period1 { fill: #888; }
+:global(html[data-edition='bw']) .period2 { fill: var(--np-ink); }
+.axis { stroke: var(--np-ink); stroke-width: 1.5; }
+.zero { fill: none; stroke: var(--np-ink); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.stem { stroke: var(--d-compare); stroke-width: 1.5; }
+.film { fill: #1b1917; }
+.twin { opacity: 0.62; }
+.cross { fill: none; stroke: #f4efe6; stroke-width: 2.5; stroke-linecap: round; }
+.ring { fill: none; stroke: var(--lead); stroke-width: 6; stroke-linecap: round; }
+:global(html[data-edition='bw']) .ring { stroke: #fff; }
+
+/* These two carry a shadow, which would otherwise replace the edition's gray filter. */
+:global(html[data-edition='bw']) :is(.letters .envelope, .headphones > img) { filter: grayscale(1) drop-shadow(0 8px 10px rgba(0, 0, 0, 0.3)); }
+
+/* Short dispatches have no illustration. Let their titles fill the spread. */
+.briefs { padding: 2rem 0 3rem; }
+.briefs h3 { margin: 0 0 1rem; font: 500 1rem var(--np-label); color: var(--pen); }
+.briefs ul { margin: 0; padding: 0; list-style: none; }
+.brief a { display: flex; align-items: center; gap: 1rem; justify-content: space-between; color: inherit; text-decoration: none; }
+.brief strong { display: block; font: 500 clamp(2.2rem, 5vw, 4.75rem)/1.05 var(--np-headline); letter-spacing: -0.04em; }
+.brief strong + span { display: block; max-width: 52ch; margin-top: 1rem; font-size: 1.15rem; line-height: 1.55; }
+.brief svg { flex: none; width: clamp(2rem, 6vw, 6rem); height: auto; color: var(--pen); }
+.brief a:hover strong { color: var(--pen); }
+.story .picture { height: clamp(15rem, 26vw, 22rem); align-items: center; }
+.story .screen img { max-height: 22rem; }
+@media (prefers-reduced-motion: no-preference) {
+	.card, .briefs { animation: turn 300ms ease-out; }
+}
+@keyframes turn { from { opacity: 0; transform: translateX(10px); } }
+@media (max-width: 1019px) {
+	.lead .chart text:not(.big) { font-size: 19px; }
+	.card .links { gap: 0.5rem 0.875rem; }
+}
+@media (max-width: 719px) {
+	.browser { gap: 0.3rem; margin: 0 0 1rem; }
+	.strip { gap: 1.25rem; }
+	.browser button { font-size: 1.0625rem; }
+	.strip sup { font-size: 0.65rem; }
+	.card { display: flex; flex-direction: column; align-items: stretch; gap: 1rem; min-height: 0; }
+	.story .picture { height: clamp(11rem, 56vw, 15rem); }
+	.story .screen img { max-height: 14rem; }
+	.card .title { font-size: clamp(1.75rem, 7.7vw, 2.2rem); }
+	.card .links :global(.np-btn) { padding-inline: 0.75rem; font-size: 0.9375rem; }
+	.card .line, .card .result { font-size: 1rem; }
+	.phones { gap: 1rem; }
+	.brief strong { overflow-wrap: anywhere; }
+	.brief a > span { min-width: 0; }
+}

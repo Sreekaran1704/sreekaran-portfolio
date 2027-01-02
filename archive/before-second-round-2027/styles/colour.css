@@ -1,0 +1,85 @@
+/* ==========================================================================
+   Colour jobs, listed in newspaper.css. Teal means press here; buttons
+   have their own families in states.css.
+   Loaded last, so it settles what the older sheets left to
+   the seven section colours. The black & white edition turns it to ink.
+   ========================================================================== */
+
+/* ---------- Press here: words ---------- */
+
+html .np-teaser-all,
+html .np-show-all,
+html .np-rec-more-title,
+html .np-rec-report,
+html .np-ab-more,
+html .np-story-links a:not(.np-btn),
+html .hw li a,
+html .reader a:not([class]),
+html .np-ab-glance dd a:hover,
+html .np-resume-contacts a:hover,
+html .np-resume-links a:hover,
+html .np-ask .askme-suggestion:hover .askme-suggestion-text,
+html .reader .project-detail-back-btn:hover,
+html .reader .rd-contents li a:hover .rd-contents-title { color: var(--c-action); }
+
+/* Outlined, so the filled button on a page is the one that matters most. */
+
+.np-letter:hover .np-letter-headline,
+.np-letter:focus-within .np-letter-headline,
+.np-rec-more:hover .np-rec-more-title,
+.reader .rd-continued button:hover .rd-continued-title { text-decoration-color: var(--c-action); }
+
+/* ---------- Press here: buttons ---------- */
+
+.np-cta-primary,
+.np-cta-primary:hover,
+.np-hero-page .np-ask .askme-send,
+.np-ask .askme-send,
+.np-ask .askme-send:hover:not(:disabled),
+.reader .notice-link-btn:not(.notice-link-outline),
+.reader .notice-link-btn:not(.notice-link-outline):hover,
+.reader .pc-walk-actions .pc-walk-primary:not(:disabled),
+.pj-video-start-icon { background: var(--c-action); border-color: var(--c-action); }
+
+/* ---------- Chosen: a state, not a button, so it is ink ---------- */
+
+.np-filter button.is-active,
+.np-sections li a.is-active .np-tab-icon,
+.np-tab-more-btn.is-active .np-tab-icon,
+.rd-progress,
+.reader .pc-walk-progress li.is-current { background: var(--np-ink); }
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible { outline-color: var(--c-action); }
+
+/* ---------- Quiet what used to shout ---------- */
+
+/* One rule under the nameplate, in ink. The seven-colour strip said nothing. */
+
+/* The colour squares only repeated the section colours. */
+
+/* Filled number blocks become numbers on paper: size already ranks them. */
+
+/* A line has to do something. These only sat under titles. */
+.np-section-title::after { display: none; }
+
+/* Later or longer selectors that still pulled these links back to ink. */
+
+/* Small names in a person's own colour, a shade deeper so they read at 4.5:1. */
+
+/* ---------- Remember this: one marker, wherever a phrase is worth keeping ---------- */
+
+:root { --np-marker: linear-gradient(transparent 62%, rgba(242, 183, 5, 0.55) 62%, rgba(242, 183, 5, 0.55) 90%, transparent 90%); }
+html[data-edition='bw'] { --np-marker: linear-gradient(transparent 90%, #0d0d0d 90%, #0d0d0d 94%, transparent 94%); }
+
+/* ---------- The thirty: deeper paper for the parts about me, not the work ---------- */
+
+#byline,
+#about,
+#contact { background: var(--np-band); }
+
+/* ---------- Edges of things you can press or type in: 3:1 against the paper ---------- */
+.np-show-all { border: 1px solid var(--np-muted) !important; }
+
+/* Questions to try in the chat box: outlined like every other "also press". */

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lettersplus | Reading preview</title>
+<style>
+@font-face{font-family:Sentient;src:url(../../styles/fonts/sentient/Sentient-Variable.woff2)}
+*{box-sizing:border-box}
+body{margin:auto;width:min(90%,1130px);background:#faf9f5;color:#17150f;font:400 21px/1.63 Sentient,Georgia,serif;--blue:#233fba;--rule:1px solid #cdcac0}
+a,button,summary{color:var(--blue);text-underline-offset:4px;cursor:pointer}
+a:hover{text-decoration-thickness:2px}
+header,footer,.controls{display:flex;justify-content:space-between;align-items:center;font-size:17px}
+header{height:82px;border-bottom:1px solid}
+header img{width:195px;display:block}
+.intro{display:grid;grid-template-columns:57% 38%;justify-content:space-between;align-items:center;padding:clamp(48px,6vw,87px) 3%}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font-weight:500;line-height:1.12;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(62px,7.9vw,102px);letter-spacing:-.058em;margin:.05em 0 .19em}
+.intro p{font-size:clamp(22px,2vw,27px);line-height:1.43;max-width:39ch;text-wrap:pretty}
+small,figcaption,nav,summary,.links{font-size:17px;line-height:1.45}
+small,figcaption{color:#57554e}
+.links{display:flex;gap:24px;margin-top:24px}
+.envelope{width:98%;transform:rotate(6deg);filter:drop-shadow(2px 14px 12px #44240027) drop-shadow(0 2px 1px #44240022)}
+main{border-top:var(--rule);display:grid;grid-template-columns:23% minmax(0,655px);gap:6%;padding:0 3%}
+nav{position:sticky;top:40px;align-self:start;margin-top:55px}
+nav a,details a{display:block;text-decoration:none;color:#514e47;padding:7px 0}
+nav a[aria-current],nav a:hover{color:var(--blue);text-decoration:underline}
+nav strong{display:block;margin-bottom:10px;font-weight:550}
+details{display:none}
+section{padding:50px 0;border-bottom:var(--rule)}
+section:last-child{border:none}
+h2{font-size:clamp(34px,3.5vw,46px);margin-bottom:25px}
+h3{font-size:26px;margin-top:32px}
+article p{margin-top:17px;text-wrap:pretty}
+blockquote{font-size:1.43em;line-height:1.33;color:var(--blue);margin:29px 0;text-wrap:balance;letter-spacing:-.018em}
+figure{margin-top:28px}
+figure img{width:100%;display:block}
+figcaption{margin-top:14px}
+.gallery{display:grid;grid-template-columns:1.18fr 1fr;align-items:center;gap:6%}
+.gallery figcaption{margin:0;color:inherit;font-size:19px}
+.controls{margin-top:20px;border-top:var(--rule);padding-top:12px}
+button{font:inherit;background:none;border:0;padding:7px 0;text-decoration:underline}
+button:disabled{color:#79776f;text-decoration:none;cursor:default}
+.chart{margin-top:28px;padding:23px 0;border-block:var(--rule);font-size:18px}
+.bar{display:grid;grid-template-columns:64px 1fr 58px;align-items:center;gap:15px;margin:10px 0;text-align:right}
+.bar span{text-align:left}
+.bar i{background:linear-gradient(90deg,var(--c) var(--w),#eae7dd var(--w));height:14px}
+footer{border-top:1px solid;padding:26px 0 45px}
+@media(max-width:850px){
+body{width:min(89%,660px);font-size:19px}
+header{height:66px;font-size:16px}header img{width:148px}
+.intro,main{display:block;padding:0}
+.intro{padding:34px 0}
+h1{font-size:min(15vw,80px);margin:.08em 0 .22em}
+.intro p{font-size:21px}
+.envelope{display:block;width:min(65%,300px);margin:39px auto 11px;transform:rotate(5deg)}
+nav{display:none}details{display:block;padding:16px 0;border-bottom:var(--rule)}
+details a{font-size:17px;padding:10px 0}
+section{padding:34px 0}h2{margin-bottom:17px}
+}
+@media(max-width:540px){
+.gallery{display:block}.gallery img{max-width:310px;margin:auto}.gallery figcaption{margin-top:16px}
+.controls{margin-top:12px}.links{gap:20px}
+}
+</style>
+<header><a href="https://sreekaran-portfolio.vercel.app/"><img src="../../public/nameplate/name-small.svg" alt="Sreekaran Reddy"></a><a href="https://sreekaran-portfolio.vercel.app/#projects">← All projects</a></header>
+<div class="intro">
+<div><small>Android diary app &nbsp; / &nbsp; December 2026</small>
+<h1>Lettersplus</h1>
+<p>Write a short letter today. On the same day next year it comes back, and you get to answer the person who wrote it: you.</p>
+<div class="links"><a href="https://play.google.com/store/apps/details?id=com.yearbook.app">Google Play ↗</a><a href="https://github.com/Sreekaran1704/LookBack">GitHub ↗</a><a href="https://youtu.be/cGzIGfsKQNk">Film ↗</a></div></div>
+<img class="envelope" src="../../public/images/hook/envelope.webp" alt="A letter to Meera sealed with a clock and dated December 26, 2025">
+</div>
+<main>
+<nav aria-label="In this story"><strong>In this story</strong><a href="#idea">The idea</a><a href="#design">Eight designs</a><a href="#testing">Tester feedback</a><a href="#privacy">Privacy and speed</a><a href="#results">Results</a></nav>
+<details><summary>In this story</summary></details>
+<article>
+<section id="idea"><h2>It started with a question</h2>
+<p>I had sent 6,500 job applications, and I couldn’t tell you what I did yesterday. Wake up. Apply. Wait. Eat. Sleep. Repeat.</p>
+<p>A friend told me to start journaling. I laughed. Then came a question I couldn’t shake.</p>
+<blockquote>“Would you still feel the same about today, a year from now?”</blockquote>
+<p>Diaries want time and energy at the end of the day. I had neither. So I gave myself a limit: under a minute, with one hand, and not much to say.</p>
+</section>
+<section id="design"><h2>How a bookshelf became a window</h2>
+<figure class="gallery"><img id="picture" width="1000" height="1250" style="height:auto" alt="">
+<figcaption><div aria-live="polite" id="explanation"></div>
+<div class="controls"><button id="prev">← Previous</button><span id="count"></span><button id="next">Next →</button></div></figcaption></figure>
+</section>
+<section id="testing"><h2>23 people used it, and told me the truth</h2>
+<h3>Writing on the small Home page was hard.</h3>
+<p>Today’s page now lifts into a full sheet that rides on the keyboard.</p>
+<h3>Interesting features, but impossible to find.</h3>
+<p>A short tour when you first open it, and a hint where each feature lives.</p>
+<p>One tester’s favorite feature was keeping a chat as a memory. Another never noticed it. “Save chat” now sits in the chat’s own bar.</p>
+</section>
+<section id="privacy"><h2>A diary has to earn your trust</h2>
+<h3>The AI lives on your phone</h3>
+<p>It reads your handwriting, writes down your voice and searches by meaning. What you write stays on your phone unless you back it up or share it.</p>
+<h3>And it shouldn’t stutter</h3>
+<p>Scrolling a year of 73 memories, one frame in five came late. I measured before fixing anything. The slow part was usually drawing the picture, not running the code.</p>
+<figure class="chart">
+<div class="bar"><span>Before</span><i style="--w:95%;--c:#797770"></i>19%</div>
+<div class="bar"><span>After</span><i style="--w:9%;--c:#233fba"></i>1.8%</div>
+<figcaption>Slow frames per 100, measured on a OnePlus Nord 5.</figcaption></figure>
+</section>
+<section id="results"><h2>Do people need it every day?</h2>
+<p>A week after installing, 18 people were still opening it. It’s the only usage number I have, and the one I most want to grow.</p>
+<figure><blockquote>“It’s a good app with a nice concept and a clean design. However, I don’t find it particularly useful for my daily life.”</blockquote>
+<figcaption>From the first public review on Google Play, 12 December 2026</figcaption></figure>
+<p>They’re right. A letter that returns in a year is no reason to open the app on an ordinary Tuesday. That’s what I’m designing next.</p>
+</section>
+</article></main>
+<footer><a href="#">Back to top ↑</a><a href="https://sreekaran-portfolio.vercel.app/projects/southwest-assigned-seating">Next project · Southwest →</a></footer>
+<script>
+const tries = [
+	['The first shelf had a bunny peeking over a wall.', 'It was sweet. Then I imagined opening a hard memory here, and the cheerfulness felt wrong.'],
+	['I swapped it for dark wood and leather books.', 'A diary should have a cover you’d keep. It was better, but it still felt flat, and testers said the app looked like AI.'],
+	['I went back to pen and paper: an arch, a strip of glass, vines.', 'The app kept growing decorated, so I stopped and drew. But all of this only changed the frame, not the idea.'],
+	['I took out the back of the shelf, and drew a sun.', 'This one changed the idea. If the shelf is a window, there has to be something outside.'],
+	['I built one tree, with 391 branches.', 'A window needs a view, and a view has seasons. It’s the same tree all year. Only what it wears changes.'],
+	['I made the sun and moon follow the real sky.', 'The light on the books comes from that sky, so the shelf always belongs to the hour you open it.'],
+	['I let it rain on the glass when it rains outside.', 'A real window isn’t always sunny. The app checks the weather only while you’re looking out.'],
+	['Now your years stand with today behind them.', 'A shelf only held the past. With the window, you look back from where you are now.'],
+];
+const links = [...document.querySelectorAll('nav a')];
+const menu = document.querySelector('details');
+links.forEach(link=>menu.append(link.cloneNode(true)));
+menu.addEventListener('click',e=>{if(e.target.closest('a'))menu.open=false});
+function highlight(){
+ const active=links.filter(link=>document.querySelector(link.hash).getBoundingClientRect().top<=innerHeight*.35).pop()||links[0];
+ links.forEach(link=>link===active?link.setAttribute('aria-current','location'):link.removeAttribute('aria-current'));
+}
+addEventListener('scroll',highlight,{passive:true});highlight();
+let index=0;
+function show(){
+ const [line,description]=tries[index];
+ picture.src='../../public/images/lettersplus/flashback-'+(index+2)+'.webp';
+ picture.alt=line;
+ explanation.textContent=line+' '+description;
+ count.textContent=(index+1)+' / '+tries.length;
+ prev.disabled=index===0;next.disabled=index===tries.length-1;
+}
+prev.onclick=()=>{index--;show()};next.onclick=()=>{index++;show()};show();
+</script>
+</html>

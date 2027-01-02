@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import b from '../shared/Buttons.module.css';
 import { FiChevronDown, FiChevronUp, FiDownload, FiMaximize, FiMaximize2, FiMinimize2, FiMove, FiX } from 'react-icons/fi';
 
 // A live prototype in the same window as the project videos (ProjectVideo.jsx):
@@ -267,22 +268,19 @@ function PrototypeWindow({ label, title, storageKey, inset, size, scale, downloa
 						</div>
 					) : (
 						<div className="pc-demo-bar">
-							<span className="pc-demo-bar-label">
-								<i aria-hidden="true" /> {label}
-							</span>
-							<span className="pc-demo-bar-actions">
+							<span className={b.buttons}>
 								{wide && (
 									<>
-										<button type="button" onClick={popOut} title="Keep it in the corner while you scroll">
+										<button type="button" className={b.button} onClick={popOut} title="Keep it in the corner while you scroll">
 											<FiMinimize2 aria-hidden="true" /> Pop out
 										</button>
-										<button type="button" onClick={fullscreen} title="Full screen">
+										<button type="button" className={b.button} onClick={fullscreen} title="Full screen">
 											<FiMaximize aria-hidden="true" /> Full screen
 										</button>
 									</>
 								)}
 								{download && (
-									<a href={download.href} target="_blank" rel="noopener noreferrer" className="pj-proto-download">
+									<a href={download.href} target="_blank" rel="noopener noreferrer" className={b.button}>
 										{download.label} <FiDownload aria-hidden="true" />
 									</a>
 								)}

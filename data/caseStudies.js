@@ -24,7 +24,7 @@ export const caseStudies = {
 	'lookback-daily-memory-journal': {
 		problem: 'After 6,500 job applications, every day felt the same. Diary apps ask for a lot and give little back. I wanted one that asks for a sentence a day, and pays you back by letting you hear from the person you were.',
 		approach: 'Talked with all 23 alpha testers and changed the app after each round. When it grew decorated, I wrote design rules first and rebuilt every screen against them.',
-		after: 'On Google Play since 10 December 2026, and as Lettersplus since 26 December. 18 people were still opening it a week after installing. The first public review liked the design but saw no reason to use it regularly. That’s the problem I’m on now.',
+		after: 'On Google Play since 10 December 2026, and as Lettersplus since 26 December. 23 people are using it now. The first public review liked the design but saw no reason to use it regularly. That’s the problem I’m on now.',
 		result: 'Live on Google Play. Slow frames cut from 19% to 1.8%.',
 		board: [
 			{ idea: 'A cheerful scrapbook with bunnies and washi tape', verdict: 'cut', why: 'I imagined opening a hard memory from my job search inside it. The cheerfulness felt wrong.', img: '/images/lookback/study/early.webp', alt: 'The early scrapbook version, when the app was called LookBack' },
@@ -165,7 +165,7 @@ export const caseStudies = {
 	},
 	'recommenderx-cloud-movie-recommendation-saas': {
 		problem: 'Browsing a big catalog by title or genre ignores the best clue about what you’ll like: what you’ve already rated.',
-		approach: 'Built a Django app where ratings feed collaborative filtering, with watchlists, reviews and short AI summaries of them.',
+		approach: 'Built a Django app where ratings feed collaborative filtering, with watchlists, reviews and an AI review for each film.',
 		after: 'Deployed on Railway with Google Cloud SQL and Storage behind it. I didn’t measure recommendation quality with users.',
 		result: 'Built and deployed end to end. I haven’t tested the picks with real viewers.',
 		board: [

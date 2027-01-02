@@ -1,0 +1,90 @@
+.desk { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); align-items: start; gap: 3.5rem; margin-bottom: 3.5rem; padding-top: 2.25rem; border-top: 1px solid var(--np-ink); }
+/* One sheet of writing paper on the page. */
+.letter { container-type: inline-size; position: relative; padding: 2.75rem 3rem 2.75rem; background: var(--np-sheet); box-shadow: 0 1px 0 rgba(22, 20, 18, 0.25), 0 14px 30px -18px rgba(22, 20, 18, 0.55); font-family: var(--np-body); font-size: 1.25rem; line-height: 2.1; color: var(--np-ink); }
+.letter > p { margin: 0 0 0.6rem; }
+.letter .dear { margin-bottom: 1rem; font-family: var(--np-headline); font-size: 2rem; font-weight: 600; line-height: 1.2; }
+.from { display: flex; flex-wrap: wrap; gap: 0.15rem 0.4rem; padding-right: 4.75rem; }
+.from span { flex: 1 1 auto; display: flex; align-items: baseline; }
+.from input { flex: 1; min-width: 0; margin-left: 0.35rem; }
+.role span { white-space: nowrap; }
+.letter label { position: relative; display: block; }
+.stamp { position: absolute; top: 1.75rem; right: 2rem; width: 4.75rem; height: auto; transform: rotate(4deg); }
+/* The last writing line runs on past its end as a vine, down into the empty corner. It hangs from the line, so it
+   follows when the box is made taller. */
+.vine { position: absolute; z-index: 1; top: calc(100% - 2px); right: -20px; width: 250px; aspect-ratio: 750 / 390; background: url('/kalamkari/letter-vine.webp') 0 0 / 100% 100%; pointer-events: none; }
+/* The hem of the sheet, a strip of saree border. */
+.letter::after { content: ''; position: absolute; right: 0; bottom: 0; left: 0; height: 16px; background: url('/kalamkari/ikat-strip.webp') center / 288px 16px repeat-x; pointer-events: none; }
+.blank { width: 11.5rem; max-width: 100%; min-height: 44px; padding: 0 0.35rem; background: none; border: 0; border-bottom: 2px solid var(--np-ink); border-radius: 0; font-family: var(--np-body); font-size: 1.125rem; font-style: normal; line-height: 1.5; color: var(--np-ink); }
+.blank::placeholder { color: var(--np-muted); opacity: 1; }
+.blank:focus { background-color: #f3cf7355; outline: 2px solid var(--press); outline-offset: 2px; }
+select.blank { width: auto; padding-right: 2rem; appearance: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23161412' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 0.6rem center / 0.8rem; cursor: pointer; }
+textarea.blank { display: block; width: 100%; padding: 0.35rem; resize: vertical; }
+.letter .send { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.75rem 0 0.75rem; line-height: 1.4; }
+.letter .note { margin: 0; font-family: var(--np-label); font-size: var(--t-small); line-height: 1.5; color: var(--np-muted); }
+
+.ways { display: grid; gap: 1.75rem; }
+.slim { display: none; }
+.ways > div + div { padding-top: 1.75rem; border-top: 1px solid var(--np-hairline); }
+.ways h3 { margin: 0; font-family: var(--np-headline); font-size: var(--t-h3); font-weight: 600; line-height: 1.15; color: var(--np-ink); }
+.ways p { margin: 0.4rem 0 0.9rem; font-family: var(--np-body); font-size: var(--t-body); line-height: 1.55; color: var(--np-ink-soft); }
+.ways .address { display: block; margin-top: 0.4rem; font-family: var(--np-label); font-weight: 700; color: var(--c-action); overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: 3px; }
+
+:global(html[data-edition='bw']) :is(.stamp, .vine), :global(html[data-edition='bw']) .letter::after { filter: grayscale(1); }
+:global(html[data-edition='bw']) .letter { box-shadow: 0 0 0 1px #161616; }
+:global(html[data-edition='bw']) .blank:focus { background: #ececec; }
+
+@media (min-width: 720px) and (max-width: 819px), (min-width: 1020px) and (max-width: 1319px) {
+	.vine { right: -15px; width: 115px; aspect-ratio: 345 / 390; background-image: url('/kalamkari/letter-sprig.webp'); }
+	.letter .note { padding-right: 8rem; }
+}
+@media (min-width: 1020px) and (max-width: 1119px) {
+	.letter .send > :global(.np-btn) { padding-inline: 0.75rem; font-size: 0.9375rem; }
+}
+@media (max-width: 1019px) {
+	.desk { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+	.ways { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+	.ways > div + div { padding-top: 0; border-top: 0; }
+	.ways .address { font-size: var(--t-small); }
+}
+@media (max-width: 719px) {
+	.desk { padding-top: 1.25rem; gap: 1.75rem; margin-bottom: 2.5rem; }
+	.letter { padding: 1.5rem 1.25rem 2.25rem; font-size: 1.0625rem; line-height: 1.6; }
+	.letter .from { padding-right: 0; }
+	.blank { font-size: 1rem; }
+	.letter .role span { display: flex; align-items: baseline; }
+	.role select { flex: 1; min-width: 0; }
+	.letter .send { display: grid; grid-template-columns: minmax(0,1fr); margin-top: 1.35rem; padding-right: 5.25rem; }
+	.letter .send > :global(.np-btn) { justify-content: center; padding-inline: 0.45rem; font-size: 0.9375rem; }
+	.letter .note { padding-right: 0; text-wrap: pretty; }
+	.letter .vine { width: 80px; }
+	.letter .dear { font-size: 1.625rem; padding-right: 4.5rem; min-height: 4rem; }
+	.stamp { top: 1.25rem; right: 1.1rem; width: 3.75rem; }
+	.vine { right: -12px; width: 92px; aspect-ratio: 345 / 555; background-image: url('/kalamkari/letter-sprig-long.webp'); }
+	/* The other ways in, as one row of buttons with the address above it. */
+	.ways { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+	.ways > div { display: contents; }
+	.ways > div > :global(.np-btn) { flex: 1 1 auto; justify-content: center; padding-inline: 0.5rem; font-size: var(--t-small); }
+	.ways h3, .ways p:not(:has(.address)), .wide { display: none; }
+	.slim { display: inline; }
+	.ways p:has(.address) { order: -1; flex: 1 0 100%; margin: 0; text-align: center; }
+	.ways .address { margin: 0; font-size: var(--t-body); }
+}
+
+@container (max-width: 34rem) {
+	.from span { flex-basis: 100%; }
+	.from input { width: 0; }
+}
+@container (max-width: 28rem) {
+	.from span { display: grid; grid-template-columns: 6rem minmax(0, 1fr) auto; }
+	.from input { width: 100%; margin-left: 0; }
+}
+@media (max-width: 359px) {
+	.letter { padding-inline: 1rem; }
+	.letter .dear { font-size: 1.35rem; padding-right: 3.25rem; min-height: 3.4rem; }
+	.stamp { width: 3rem; right: 0.8rem; }
+	.letter .send { padding-right: 4rem; }
+	.letter .send > :global(.np-btn) { font-size: 0.875rem; }
+	.letter .vine { width: 66px; }
+	.ways { gap: 0.5rem; }
+	.ways > div > :global(.np-btn) { padding-inline: 0.3rem; gap: 0.25rem; font-size: 0.8125rem; }
+}

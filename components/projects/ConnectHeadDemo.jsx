@@ -333,7 +333,7 @@ function NowPlaying({ player, setPlayer }) {
 				<span className="chd-art"><Icon name="note" size={20} /></span>
 				<div className="chd-np-copy">
 					<p className="chd-np-title">{track.title}</p>
-					<p className="chd-np-artist">{track.artist} — {track.album}</p>
+					<p className="chd-np-artist">{track.artist} · {track.album}</p>
 					<p className="chd-np-source">{track.source} · This Mac</p>
 				</div>
 				<div className="chd-np-controls">
@@ -1010,19 +1010,25 @@ function ConnectHeadApp({ device, theme }) {
 	);
 }
 
-// One app on its own raised stage: a "Live prototype" tag, a note and an
+// One app on its own raised stage: its name and an
 // appearance switch, then the app in a window that can pop out like the
 // project videos.
-function Stage({ device, tag, note, children }) {
+function Stage({ device, tag, children }) {
 	const [theme, setTheme] = useState('light');
+	// The app scrolls inside only once it has been pressed, so the page never gets stuck on it.
+	const [live, setLive] = useState(false);
+	const box = useRef(null);
+	useEffect(() => {
+		if (!live) return undefined;
+		const away = (e) => { if (!box.current.contains(e.target)) setLive(false); };
+		document.addEventListener('pointerdown', away);
+		return () => document.removeEventListener('pointerdown', away);
+	}, [live]);
 
 	return (
-		<section className={`chd-stage chd-stage-${device}`} aria-label={tag}>
-			<p className="chd-stage-tag">
-				<span className="chd-stage-pulse" aria-hidden="true" /> {tag}
-			</p>
+		<section ref={box} className={`chd-stage chd-stage-${device}`} aria-label={tag} data-live={live || undefined} onPointerDown={() => setLive(true)} onFocus={(e) => { if (e.target.matches(':focus-visible')) setLive(true); }} onPointerLeave={(e) => { if (e.pointerType === 'mouse') setLive(false); }}>
 			<div className="chd-bar">
-				<p className="chd-bar-note">{note}</p>
+				<h3 className="chd-stage-tag">{tag}</h3>
 				<div className="chd-theme" role="group" aria-label="Appearance">
 					{['light', 'dark'].map((t) => (
 						<button key={t} type="button" className={theme === t ? 'is-on' : ''} aria-pressed={theme === t} onClick={() => setTheme(t)}>
@@ -1041,7 +1047,7 @@ function Stage({ device, tag, note, children }) {
 export default function ConnectHeadDemo() {
 	return (
 		<div className="chd-wrap" id="live-prototype">
-			<Stage device="mac" tag="On the Mac" note="Press anything.">
+			<Stage device="mac" tag="On the Mac">
 				{(theme) => (
 					<PrototypeWindow
 						className="chd-mac-window"
@@ -1059,7 +1065,7 @@ export default function ConnectHeadDemo() {
 				)}
 			</Stage>
 
-			<Stage device="android" tag="On the phone" note="Press anything.">
+			<Stage device="android" tag="On the phone">
 				{(theme) => (
 					<PrototypeWindow
 						className="chd-android-window"

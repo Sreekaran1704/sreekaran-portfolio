@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 // Copies text and flips the label to a confirmation for a moment.
-function CopyButton({ text, children }) {
+function CopyButton({ text, className, children }) {
 	const [copied, setCopied] = useState(false);
 	const timer = useRef();
 
@@ -31,8 +31,8 @@ function CopyButton({ text, children }) {
 	};
 
 	return (
-		<button type="button" className="np-btn is-reach" onClick={copy}>
-			<span aria-live="polite">{copied ? 'Copied ✓' : children}</span>
+		<button type="button" className={className} onClick={copy}>
+			<span aria-live="polite">{copied ? 'Copied' : children}</span>
 		</button>
 	);
 }

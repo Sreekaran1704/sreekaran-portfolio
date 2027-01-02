@@ -1,0 +1,47 @@
+/* The pencils are placed in the units they were drawn in (design/last-draft/last.py): --k is one unit. */
+.skills { --k: calc(var(--u) * 6.25); --gap: 0.9; --short: 3.1; --each: 0.4; --start: 7.25; --top: 2; --far: 9.5; --out: 0.55; }
+.skills .words { width: calc(var(--u) * 24); }
+.now { position: absolute; top: calc(50% - var(--u) * 31.25 + max(84px, var(--u) * 7.2) + var(--u) * 20.5); left: 9.17vw; width: calc(var(--u) * 26); }
+.skills h4 { font-size: var(--f-sub); letter-spacing: -0.02em; line-height: 1.15; }
+.now .more, .skills .now p { margin-top: calc(var(--u) * 0.7); }
+.pencil { position: absolute; top: calc(var(--k) * (var(--top) + var(--i) * var(--gap) - var(--gap) / 2)); left: calc(var(--k) * (var(--start) + var(--nudge) - 0.65)); width: calc(var(--k) * (var(--short) + var(--each) * var(--n) + 0.65)); height: calc(var(--k) * var(--gap)); padding: 0; border: 0; background: none; color: inherit; cursor: pointer; transition: transform 0.45s cubic-bezier(0.3, 0, 0.12, 1); }
+.pencil img { position: absolute; top: calc(50% - var(--k) * 0.8); left: calc(var(--k) * -0.25); width: calc(var(--k) * var(--far)); max-width: none; height: calc(var(--k) * 1.6); pointer-events: none; }
+.pencil .blue { opacity: 0; transition: opacity 0.25s; }
+.pencil span { position: absolute; top: 46%; left: calc(var(--k) * 0.85); transform: translateY(-50%); font: 500 var(--f-read)/1.2 var(--np-body); white-space: nowrap; }
+.pencil[data-dark] span { color: #f6f0e2; }
+.pencil[aria-pressed='true'] { transform: translateX(calc(var(--k) * var(--out))); }
+.pencil[aria-pressed='true'] .blue { opacity: 1; }
+.pencil[aria-pressed='true'] span { color: #fff; }
+@media (hover: hover) { .pencil:not([aria-pressed='true']):hover { transform: translateX(calc(var(--k) * 0.2)); } }
+
+@media (max-width: 1000px) {
+	.skills { --k: min(15.15vw, 97px); --gap: 0.74; --short: 2.2; --each: 0.28; --start: 0.61; --top: 0.5; --far: 7.2; --out: 0.18; }
+	.skills .words { width: auto; }
+	.desk { height: calc(var(--k) * 6.1); margin: 10px 0 8px; }
+	.pencil span { left: calc(var(--k) * 0.8); font-size: var(--f-note); }
+	.now { position: relative; top: auto; left: auto; width: auto; min-height: 190px; scroll-margin-bottom: 100px; }
+	.skills h4 { font-size: min(6.2vw, 2.25rem); }
+	.skills .now p { margin-top: 4px; }
+}
+.short { display: none; }
+/* Short phones: the pencils and the pressed one's list fit above the menu bar. */
+@media (max-width: 760px) and (max-height: 720px) {
+	.skills { --gap: 0.68; --top: 0.38; }
+	.skills .screen { padding-top: 14px; }
+	.skills .desk { height: calc(var(--k) * 5.55); margin: 4px 0; }
+	.skills .words p { margin-top: 2px; }
+	.why { display: none; }
+	.short { display: inline; }
+}
+@media (max-width: 340px) and (max-height: 720px) { .skills .screen { padding-top: 6px; } .skills .desk { margin: 0; } }
+/* Everything at once, for whoever is checking a list of their own. */
+.all { padding: 0 max(5.13vw, 50vw - 72rem) 48px; }
+.all summary { width: fit-content; padding: 10px 0; font-size: var(--f-read); font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; cursor: pointer; list-style: none; }
+.all summary::-webkit-details-marker { display: none; }
+.all summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.all dl { display: grid; margin: 18px 0 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 24px 40px; }
+.all dt { font-size: var(--f-read); font-weight: 500; }
+.all dd { margin: 4px 0 0; font-size: var(--f-note); line-height: 1.5; }
+@media (min-width: 1001px) { .skills .screen { margin-bottom: calc(var(--u) * -6); } .all { position: relative; padding-inline: 9.17vw; } }
+@media (max-width: 1000px) { .skills .screen { padding-bottom: 8px; } .all { padding-bottom: 112px; } }
+@media (prefers-reduced-motion: reduce) { .pencil, .pencil .blue { transition: none; } }

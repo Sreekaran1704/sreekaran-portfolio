@@ -1,0 +1,84 @@
+/* Rust is only ever "worse" and green is only ever "better". In the pictures of
+   the two models, the original is quiet and the one I trained is ink. */
+
+.lead { margin: 0.5rem 0 0; padding-top: 1.1rem; border-top: 3px solid var(--np-ink); }
+.lead h2 { font-size: clamp(1.5rem, 2.6vw, 2.125rem); line-height: 1.15; }
+.lead mark { background: none; color: var(--c-worse); }
+.lead > div { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 2rem; }
+.lead section > p { margin: 0.35rem 0 1rem; }
+.lead dl { margin: 0; }
+.lead dl > div { display: grid; grid-template-columns: 4.5rem 1fr; align-items: center; }
+.lead dl > div + div { margin-top: 0.6rem; }
+.lead dt { font-family: var(--np-label); font-size: var(--t-small); font-weight: 700; color: var(--np-ink); }
+.lead dd { display: flex; align-items: center; gap: 0.7rem; margin: 0; padding-right: 4.5rem; border-left: 3px solid var(--np-ink); }
+.lead dd i { flex: none; height: 2.75rem; border-right: 4px solid var(--d-quiet-edge); background: var(--d-quiet); }
+.lead dd span { margin-right: -4.5rem; font-family: var(--np-headline); font-size: 1.75rem; font-weight: 900; line-height: 1; color: var(--np-ink); }
+.lead section > strong { display: block; margin-top: 1rem; font-family: var(--np-headline); font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; line-height: 1; }
+.lead .good > strong { color: var(--c-status); }
+.lead .bad > strong { color: var(--c-worse); }
+.good dl > div:last-child i { border-color: var(--c-status); background: var(--c-status); }
+.bad dl > div:last-child i { border-color: var(--c-worse); background: var(--c-worse); }
+.note { margin: 1.5rem 0 0; font-family: var(--np-label); font-size: var(--t-small); line-height: 1.5; color: var(--np-muted); }
+
+/* ---------- Pick the better one ---------- */
+
+.idea { scroll-margin-top: 7rem; outline: 0; margin: 0 0 2.25rem; max-width: 34ch; font-family: var(--np-headline); font-size: clamp(1.375rem, 2.4vw, 1.875rem); font-weight: 900; line-height: 1.25; color: var(--np-ink); text-wrap: balance; }
+.idea span { display: block; margin-bottom: 0.4rem; font-family: var(--np-label); font-size: var(--t-small); font-weight: 700; color: var(--np-muted); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+.two section { display: flex; flex-direction: column; padding-top: 1rem; border-top: 1px solid var(--np-ink); }
+.two .picked { border-top-width: 4px; padding-top: calc(1rem - 3px); }
+.two h3 em { margin-left: 0.6rem; font-size: 0.8em; font-weight: 400; font-style: normal; }
+.two p { margin: 0.75rem 0 0; font-size: 1.125rem; line-height: 1.7; color: var(--np-ink); text-wrap: pretty; }
+.two .skip { display: flex; align-items: center; gap: 0.8rem; font-family: var(--np-label); font-size: var(--t-small); color: var(--np-muted); }
+.skip::before, .skip::after { content: ''; flex: 1; border-top: 1px dashed var(--np-muted); }
+.skip::before { flex: 0 0 1.5rem; }
+/* Where the writing stopped. */
+.two b { display: inline-block; width: 0.55em; height: 1em; margin-left: 0.2em; vertical-align: -0.15em; background: var(--c-worse); }
+.two button { align-self: start; margin-top: auto; }
+.two p:nth-last-of-type(1) { margin-bottom: 1.35rem; }
+.after { display: flex; align-items: center; justify-content: space-between; gap: 2rem; min-height: 3.6rem; margin-top: 2rem; }
+.after p { margin: 0; max-width: 52ch; font-size: 1.1875rem; line-height: 1.5; color: var(--np-ink); }
+.after button { flex: none; }
+
+/* ---------- Six stories ---------- */
+
+.six { margin: 0 0 3.5rem; }
+.key { display: flex; flex-wrap: wrap; gap: 0.4rem 1.75rem; margin: 0 0 1.25rem; font-family: var(--np-label); font-weight: 700; color: var(--np-ink); }
+.key span { display: inline-flex; align-items: center; gap: 0.6rem; }
+.six i { flex: none; width: 1.5rem; height: 1.5rem; clip-path: circle(50%); }
+.was { background: var(--d-quiet-edge); }
+.now { background: var(--c-worse); }
+.six dl { margin: 0; }
+.six dl > div { display: grid; grid-template-columns: 14rem 1fr; gap: 2rem; align-items: center; border-top: 1px solid var(--np-hairline); }
+.six dt { font-family: var(--np-label); font-weight: 600; color: var(--np-ink); }
+.six dd { position: relative; height: 3.25rem; margin: 0 1.5rem 0 0.75rem; }
+.six dd i { position: absolute; top: 50%; transform: translate(-50%, -50%); }
+/* On a tie the two dots share one place, so each shows half. */
+.six dd:has(small) .now { clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%); mask: radial-gradient(circle, #000 69%, transparent 71%); }
+.six dd u { position: absolute; top: calc(50% - 2px); height: 4px; background: var(--c-worse); }
+.six small { position: absolute; top: 50%; margin-left: 1.4rem; transform: translateY(-50%); font-family: var(--np-label); font-size: var(--t-small); white-space: nowrap; color: var(--np-muted); }
+.scale { display: flex; justify-content: space-between; margin: 0.4rem 1.2rem 0 16.45rem; font-family: var(--np-label); font-size: var(--t-small); color: var(--np-muted); }
+.six figcaption { margin-top: 0.9rem; font-family: var(--np-label); font-size: var(--t-small); color: var(--np-muted); }
+
+/* ---------- The pile ---------- */
+
+.pile { margin: 0 0 3.5rem; }
+.pile > div { display: flex; gap: 4px; }
+.pile span { flex-basis: 0; min-width: 6.5rem; font-family: var(--np-label); font-size: var(--t-small); line-height: 1.4; color: var(--np-ink); }
+.pile b { display: block; font-family: var(--np-headline); font-size: 1.75rem; font-weight: 900; line-height: 1.15; }
+/* Seen from the side: a shelf of page edges. */
+.pile i { display: block; height: 5.5rem; margin-bottom: 0.6rem; border-bottom: 3px solid var(--np-ink); background: repeating-linear-gradient(90deg, var(--d-quiet-edge) 0 2px, var(--np-sheet) 2px 6px); }
+.pile figcaption { margin-top: 1rem; }
+.list { display: grid; gap: 0.6rem; max-width: 68ch; margin: 0; padding: 0; list-style: none; }
+
+@media (max-width: 1019px) { .lead > div, .two { gap: 2.25rem; } }
+@media (max-width: 719px) {
+	.lead > div, .two { grid-template-columns: minmax(0, 1fr); }
+	.lead > div { gap: 2.75rem; }
+	.after { flex-direction: column; align-items: flex-start; gap: 1rem; }
+	.after p { min-height: 4.5em; }
+	.six dl > div { grid-template-columns: 1fr; gap: 0; padding-top: 0.75rem; }
+	.scale { margin-left: 0.45rem; }
+	.six, .pile { margin-bottom: 2.5rem; }
+	.pile span { min-width: 4.4rem; }
+}

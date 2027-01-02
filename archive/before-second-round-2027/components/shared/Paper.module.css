@@ -1,0 +1,40 @@
+/* One idea on plain paper: the base of Byline, Skills and Contact. --u is a hundredth of a 16:10 frame that fits
+   the window, as in Experience.module.css. On a phone or tablet everything simply follows top to bottom. */
+.paper { --blue: #233fba; --f: max(min(100vw, 160svh), min(100vw, 1000px)); --u: calc(var(--f) / 100); position: relative; overflow: clip; background: #faf9f5; font-family: var(--np-body); color: #161412; }
+.paper :is(h1, h2, h3, h4, p, ul) { margin: 0; padding: 0; font-family: inherit; font-weight: 400; color: inherit; list-style: none; text-wrap: pretty; }
+.screen { position: relative; height: max(100svh, var(--f) * 0.625); }
+.frame { position: absolute; top: calc(50% - var(--u) * 31.25); left: calc(50% - var(--u) * 50); width: calc(var(--u) * 100); height: calc(var(--u) * 62.5); }
+.words { position: absolute; z-index: 1; top: calc(50% - var(--u) * 31.25 + max(84px, var(--u) * 7.2)); left: 9.17vw; width: calc(var(--u) * 31); }
+.paper .slug { margin-bottom: calc(var(--u) * 2.2); font-size: var(--f-read); font-weight: 500; line-height: 1.3; }
+.paper .big { font-size: var(--f-big); letter-spacing: -0.03em; line-height: 1.04; text-wrap: balance; }
+.paper .text { max-width: calc(var(--u) * 27); margin-top: calc(var(--u) * 1.5); font-size: var(--f-read); line-height: 1.5; }
+.paper .links { display: flex; flex-wrap: wrap; column-gap: calc(var(--u) * 2); margin-top: calc(var(--u) * 1.4); font-size: var(--f-read); line-height: 1.5; }
+.link, .links :is(a, button) { padding: 8px 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 500; text-align: left; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; cursor: pointer; }
+.links :is(a, button) { white-space: nowrap; }
+.links { align-items: baseline; }
+/* In a pair, the first is the next step: blue, heavier and larger. The other is a smaller, lighter word. */
+.links > :first-child { color: var(--blue); text-decoration-thickness: 2px; }
+.links > :not(:first-child) { font-size: var(--f-note); font-weight: 400; }
+.link:hover, .links :is(a, button):hover { text-decoration-thickness: 3px; }
+.link:active, .links :is(a, button):active { opacity: 0.65; }
+.paper .first { color: var(--blue); }
+.paper :is(a, button):focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+@media (max-width: 1000px) {
+	.screen { height: auto; min-height: 100svh; padding: 28px max(5.13vw, 50vw - 20rem) 112px; }
+	.frame { position: relative; top: auto; left: auto; width: auto; height: auto; }
+	.words { position: relative; top: auto; left: auto; width: auto; }
+	.paper .slug { margin-bottom: 4px; }
+	.paper .big { font-size: min(8.4vw, 3.75rem); }
+	.paper .text { max-width: none; margin-top: 8px; line-height: 1.5; }
+	.paper .links { column-gap: 22px; margin-top: 6px; }
+	.links :is(a, button) { padding: 9px 0; }
+}
+:global(html[data-edition='bw']) .paper { --blue: #161412; }
+:global(html[data-edition='bw']) .paper img { filter: grayscale(1); }
+:is(:global(#byline), :global(#skills), :global(#contact)):has(.paper) { margin: 0; padding: 0; background: #faf9f5; scroll-margin-top: 0; }
+/* A thumb needs 44px, the smaller words too. */
+@media (max-width: 1000px) { .paper .links :is(a, button) { min-height: 44px; } .paper .links a { display: inline-flex; align-items: center; } }
+
+/* On phones the press area reaches past the word, to at least 44px. Nothing moves. */
+@media (max-width: 1000px) { .links > :is(a, button) { position: relative; } .links > :is(a, button)::after { content: ''; position: absolute; inset: -5px 0; } }

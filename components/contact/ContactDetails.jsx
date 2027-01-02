@@ -1,49 +1,38 @@
-import { FiGithub, FiLinkedin } from 'react-icons/fi';
-import AskTheDesk from '../home/AskTheDesk';
-import SectionHead from '../shared/SectionHead';
+import AskMe from './AskMe';
 import CopyButton from './CopyButton';
-import LetterToMe from './LetterToMe';
+import LetterToMe, { Paper } from './LetterToMe';
+import { EMAIL } from '../../data/contact';
+import SocialIcons from '../shared/SocialIcons';
+import b from '../shared/Buttons.module.css';
+import p from '../shared/Paper.module.css';
 import s from './Contact.module.css';
 
-const EMAIL = 'sreekaran.2021@gmail.com';
-
-const Out = ({ href, children }) => <a className="np-btn is-reach" href={href} target="_blank" rel="noopener noreferrer">{children}<span className="sr-only"> (opens in a new tab)</span></a>;
-
-function ContactDetails() {
+// A letter to me, already started. Below it, Ask Me for a reader who isn't ready to write.
+export default function ContactDetails() {
 	return (
-		<div className="np-wrap np-section">
-			<SectionHead
-				section="Section G · Letters"
-				page="Page G1"
-				title="Your turn to write"
-				dek="I’ve started the letter. You only need to fill in the blanks."
-			/>
-
-			<div className={s.desk}>
-				<LetterToMe email={EMAIL} />
-
+		<div className={`${p.paper} ${s.contact}`}>
+			<div className={`${p.screen} ${s.screen}`}>
+				<div className={p.frame}>
+					<Paper name="plane" className={s.plane} />
+					<LetterToMe email={EMAIL} />
+					<Paper name="pen" className={s.pen} />
+				</div>
+				<div className={`${p.words} ${s.words}`}>
+					<h2 className={p.slug}>Contact</h2>
+					<h3 className={p.big}>Your turn to write</h3>
+					<p className={p.text}>I’ve started the letter. You only need to fill in the blanks.</p>
+				</div>
 				<div className={s.ways}>
-					<div>
-						<h3>Not a letter person?</h3>
-						<p>Say hi on LinkedIn. One line is plenty.</p>
-						<Out href="https://www.linkedin.com/in/sree1704"><FiLinkedin aria-hidden="true" /> <span><span className={s.wide}>Connect on </span>LinkedIn</span></Out>
-					</div>
-					<div>
-						<h3>Want to see the code?</h3>
-						<p>It’s on my GitHub, if you’d like a look around.</p>
-						<Out href="https://github.com/Sreekaran1704"><FiGithub aria-hidden="true" /> <span><span className={s.wide}>Browse my </span>GitHub</span></Out>
-					</div>
-					<div>
-						<h3>Just the address?</h3>
-						<p><span className={s.wide}>Lettersplus takes a year to answer. I’m quicker.</span><a className={s.address} href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
-						<CopyButton text={EMAIL}>Copy <span className={s.wide}>address</span><span className={s.slim}>email</span></CopyButton>
-					</div>
+					<p className={p.links}>
+						<a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+					</p>
+					<p className={b.buttons}>
+						<SocialIcons email={false} />
+						<CopyButton text={EMAIL} className={b.quiet}>Copy my email</CopyButton>
+					</p>
 				</div>
 			</div>
-
-			<AskTheDesk />
+			<AskMe />
 		</div>
 	);
 }
-
-export default ContactDetails;

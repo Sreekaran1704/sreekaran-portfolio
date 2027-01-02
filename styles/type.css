@@ -1,15 +1,33 @@
-/* ==========================================================================
-   One headline face, everywhere.
-   Merriweather Headline is the narrow black cut of Merriweather that opens the
-   front page. The menu, section titles, story headlines and case-study titles
-   all use it, so the paper speaks in one voice under the drawn nameplate.
-   Below about 17px its thin strokes fade, so reading text stays Merriweather
-   and small labels stay Merriweather Sans. Loaded after the other sheets.
-   ========================================================================== */
+/* Upright type for the paper, including semantic emphasis. */
+em, i, cite, address, dfn, var { font-style: normal; }
 
+/* The steps of the front page's type. --type is a hundredth of a 16:10 frame that fits the window, so words grow with
+   the pictures. On a laptop: 13 for names on a picture, 15 for notes, 17 for reading, 20 for openings, 25 for a name or
+   result, 49 for a headline. The long versions use the same 15, 17 and 20 (LightStory.module.css). Don't set a size in between. */
 :root {
-	--np-headline: 'Merriweather Headline', 'Merriweather', Georgia, 'Times New Roman', serif;
+	--type: max(min(1vw, 1.6svh), min(1vw, 10px));
+	--f-label: max(0.8125rem, var(--type) * 0.92);
+	--f-note: max(0.9375rem, var(--type) * 1.06);
+	--f-read: max(1.0625rem, var(--type) * 1.25);
+	--f-lead: max(1.25rem, var(--type) * 1.55);
+	--f-sub: calc(var(--type) * 2.15);
+	--f-big: calc(var(--type) * 4.3);
 }
+/* tablets and phones on their side, where words lie on a smaller picture */
+@media (max-width: 1000px) { :root { --f-label: 0.75rem; --f-note: 0.8125rem; --f-read: 0.9375rem; --f-lead: 1.125rem; } }
+@media (max-width: 760px) and (max-aspect-ratio: 4/5) {
+	:root { --f-label: clamp(0.75rem, 3.35vw, 0.8125rem); --f-note: clamp(0.8125rem, 3.85vw, 0.9375rem); --f-read: clamp(0.9375rem, 4.36vw, 1.0625rem); --f-lead: clamp(1.125rem, 5.13vw, 1.25rem); --f-sub: 6.2vw; --f-big: 8.4vw; }
+}
+
+:root, .app-paper-bg {
+	--np-body: var(--sentient, Georgia), serif;
+	--np-label: var(--np-body);
+	--np-display: var(--np-body);
+	--np-headline: var(--np-body);
+	font-family: var(--np-body);
+}
+
+code, kbd, pre, samp { font-family: inherit; }
 
 .np-section-title,
 .np-story-headline,
@@ -39,150 +57,50 @@
 .reader .pc-demo-note h2,
 .reader .pc-walk-title {
 	font-family: var(--np-headline);
-	font-weight: 900;
+	font-weight: 650;
 	letter-spacing: -0.005em;
-}
-
-/* Quotes and film titles only. A headline's key words stay upright and take the
-   yellow marker: one italic word in a headline is what everyone's template does. */
-.np-hero-copy .np-promise em,
-.np-ab-headline span,
-.sr-banner-title,
-.np-ab-quote p {
-	font-family: var(--np-headline);
-	font-style: italic;
-	font-weight: 400;
 }
 
 .reader :is(h1, h2, h3, h4) em { background: var(--np-marker); font-style: normal; }
 
 /* ---------- The menu: one ruled strip, like the index under a nameplate ---------- */
 
-.np-sections li a,
-.np-sections li a.is-active,
-.np-tab-more-btn {
-	position: relative;
-	font-family: var(--np-headline);
-	font-style: normal;
-	font-weight: 900;
-	letter-spacing: 0.005em;
-	text-transform: none;
-	text-decoration: none;
-	color: var(--np-ink);
-}
-
 /* Where you are: a bar below the word, in ink. Teal is for what you can press, and you are already here. */
-.np-sections li a.is-active,
-.np-tab-more-btn.is-active,
-.np-tab-more-btn.is-open { background: none; color: var(--np-ink); }
-
-.np-sections li a::after,
-.np-tab-more-btn::after {
-	content: '';
-	position: absolute;
-	bottom: 0;
-	right: 0;
-	left: 0;
-	height: 4px;
-	background: var(--np-ink);
-	transform: scaleX(0);
-	transition: transform 0.22s ease;
-}
-
-.np-sections li a.is-active::after,
-.np-tab-more-btn.is-active::after,
-.np-tab-more-btn.is-open::after { transform: none; }
-
-@media screen and (min-width: 720px) {
-	.np-sections-inner { align-items: stretch; }
-	.np-sections-mark,
-	.np-page-turner { align-self: center; }
-
-	.np-sections ul { flex: 1; justify-content: stretch; align-items: stretch; }
-	.np-sections li:not(.np-tab-more) { display: flex; flex: 1 1 auto; }
-	.np-sections li + li,
-	.np-sections.is-stuck li:first-child { border-left: 1px solid var(--np-hairline); }
-	.np-sections.is-stuck li:nth-child(7) { border-right: 1px solid var(--np-hairline); }
-
-	.np-sections li a {
-		display: flex;
-		flex: 1;
-		align-items: center;
-		justify-content: center;
-		margin: 0;
-		padding: 0.15rem 0.5rem 0;
-		font-size: 1.1875rem;
-		line-height: 1;
-	}
-}
-
-@media (hover: hover) and (min-width: 720px) {
-	.np-sections li a:hover { background: none; color: var(--c-action); }
-	.np-sections li a:hover::after { background: var(--c-action); transform: none; }
-	.np-sections li a.is-active:hover { color: var(--np-ink); }
-	.np-sections li a.is-active:hover::after { background: var(--np-ink); }
-}
-
-@media screen and (min-width: 720px) and (max-width: 1099px) {
-	.np-sections li a { padding-inline: 0.3rem; font-size: 1.0625rem; }
-	.np-sections.is-stuck .np-sections-mark { display: none; }
-}
 
 /* On a phone the menu is a tab bar: see tabbar.css. */
 
 /* The black & white strip reverses the word out. */
-@media screen and (min-width: 720px) {
-	html[data-edition='bw'] .np-sections li a.is-active { background: #0d0d0d; color: #fff; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.np-sections li a::after,
-	.np-tab-more-btn::after { transition: none; }
-}
 
 /* These two were set in small capitals; the headline cut needs its lowercase. */
-.np-top-stories-title,
-.np-classified-title { font-size: var(--t-h3); line-height: 1.15; letter-spacing: 0; text-transform: none; }
-.np-classified-title { font-size: 1.2rem; }
-
-/* The italic is only drawn light, so never let the browser fake a bold one. */
-.np-hero-name span { font-weight: 400; }
 .np-section-title,
 .np-ab-headline,
 .np-story-headline,
 .np-section-dek { text-wrap: balance; }
-.np-ab-headline { max-width: none; }
 
 /* Skills: the group's name leads, and its line explains. */
-.np-classified-title { font-size: 1.375rem; }
-.np-classified-lede { font-size: var(--t-body); font-weight: 400; line-height: 1.5; }
 
 /* ---------- Ask: the same ruled columns as the letters above it, no box ---------- */
 
-.np-box.np-ask,
-html[data-edition='bw'] .np-box.np-ask {
-	position: relative;
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-	margin-top: 3rem;
-	padding: 1.25rem 0 0;
-	background: none;
-	border: 0 !important;
-	border-top: 1px solid var(--np-ink) !important;
-	box-shadow: none;
+/* The sections following the byline share a headline and introduction grid. */
+@media (min-width: 1020px) {
+	#byline ~ section .np-section-head {
+		display: grid;
+		grid-template-columns: 57% 1fr;
+		align-items: center;
+		column-gap: 4%;
+		margin-bottom: 1.75rem;
+	}
+	#byline ~ section .np-section-slug { grid-column: 1 / -1; }
+	#byline ~ section .np-section-title {
+		margin: 1.5rem 0 0;
+		font-size: clamp(2.75rem, 4.25vw, 3.9rem);
+		letter-spacing: -0.03em;
+		text-align: left;
+	}
+	#byline ~ section .np-section-dek { margin: 1.5rem 0 0; text-align: left; text-wrap: balance; }
+	#byline ~ :is(#projects, #experience) .np-section-dek { text-wrap: pretty; }
 }
-.np-box.np-ask::before { content: ''; position: absolute; top: -3px; left: 0; width: 4rem; height: 5px; background: var(--np-ink); }
-.np-ask-lead { padding-right: 1.5rem; }
-.np-ask-desk { min-width: 0; padding-left: 1.5rem; border-left: 1px solid var(--np-hairline); }
-
-@media (min-width: 720px) {
-	.np-ask-desk .askme-recommended-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.4rem; }
-}
-
 @media (max-width: 719px) {
-	.np-box.np-ask,
-	html[data-edition='bw'] .np-box.np-ask { grid-template-columns: minmax(0, 1fr); margin-top: 1.5rem; }
-	.np-ask-lead { padding: 0; }
-	.np-ask-desk { padding: 0; border: 0; }
-	.np-ask .askme-recommended-grid { margin-right: -1rem; padding-right: 1rem; }
+	#byline ~ section .np-section-head { margin-bottom: 1.25rem; }
+	#byline ~ section .np-section-title { font-size: clamp(1.5rem, 7.65vw, 2.5rem); letter-spacing: -0.025em; }
 }

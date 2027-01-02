@@ -1,0 +1,40 @@
+/* Things lie where design/last-draft/last.py put them: --k is one of its units. */
+.contact { --k: calc(var(--u) * 6.25); }
+.contact img { position: absolute; max-width: none; pointer-events: none; }
+.plane { top: calc(var(--k) * 6.6); left: calc(var(--k) * 0.6); width: calc(var(--k) * 4.2); height: calc(var(--k) * 3.3); }
+.pen { top: calc(var(--k) * 3); left: calc(var(--k) * 12.95); width: calc(var(--k) * 3.2); height: calc(var(--k) * 6.4); }
+.ways { position: absolute; top: calc(50% - var(--u) * 31.25 + max(84px, var(--u) * 7.2) + var(--u) * 18); left: 9.17vw; width: calc(var(--u) * 27); }
+.contact .ways p + p { margin-top: 12px; }
+.letter { position: absolute; top: calc(var(--k) * 1.7); left: calc(var(--k) * 7.15); width: calc(var(--k) * 6.3); height: calc(var(--k) * 7.5); padding: calc(var(--u) * 3.4) calc(var(--u) * 2.9); font-size: var(--f-read); line-height: 1.5; }
+.letter > :not(img) { position: relative; }
+.contact .sheet { top: -4%; left: -1.587%; width: 111.11%; height: 109.33%; }
+.letter > p + p, .letter label { display: block; margin-top: calc(var(--u) * 1.1); }
+.letter span:has(> .blank) { white-space: nowrap; }
+.contact .blank { box-sizing: border-box; width: auto; min-width: 4em; max-width: min(17em, 62vw); height: 2.1em; padding: 0 0.25em; border: 0; border-radius: 0; outline: 0; background: linear-gradient(var(--blue), var(--blue)) 0 calc(100% - 0.28em) / 100% 1px no-repeat; color: var(--blue); font: inherit; field-sizing: content; }
+.blank::placeholder { color: var(--blue); opacity: 0.8; }
+/* The blank you are in: a thick line, and the paper around it turns a little blue. */
+.contact .letter .blank:hover { background-size: 100% 2px; }
+.contact .letter .blank:focus { background-size: 100% 3px; background-color: color-mix(in srgb, var(--blue) 11%, transparent); }
+:global(html) .contact .letter .blank:is(:focus, :focus-visible) { outline: 0; box-shadow: none; }
+.contact select.blank { appearance: none; cursor: pointer; }
+.contact textarea.blank { display: block; width: 100%; max-width: none; height: auto; min-height: 2.1em; max-height: 7.1em; padding: 0.25em 0 0.45em; resize: none; }
+.letter .send { margin-top: calc(var(--u) * 1.6); }
+.letter .note { margin-top: calc(var(--u) * 0.8); font-size: var(--f-note); }
+
+@media (max-width: 1000px) {
+	.contact { --k: min(15.15vw, 97px); }
+	.contact .screen { display: flex; flex-direction: column; padding-bottom: 24px; min-height: 0; }
+	.words { order: -1; }
+	.contact .words p { max-width: 66%; }
+	.pen { display: none; }
+	.plane { top: -70px; right: -10px; left: auto; width: 118px; height: 93px; }
+	.letter { position: relative; top: auto; left: auto; width: auto; height: auto; margin-top: 26px; padding: 18px 20px 26px; }
+	.letter > p + p, .letter label { margin-top: 6px; }
+	.contact .blank { max-width: min(89.7vw - 52px, 36rem); height: 44px; background-position: 0 calc(100% - 6px); }
+	.contact textarea.blank { min-height: 44px; padding: 8px 0 12px; }
+	.letter .send { margin-top: 16px; }
+	.letter .send > :first-child { flex: 1 0 100%; }
+	.letter .note { margin-top: 10px; }
+	.ways { position: relative; top: auto; left: auto; width: auto; }
+	.contact .ways { margin-top: 16px; }
+}

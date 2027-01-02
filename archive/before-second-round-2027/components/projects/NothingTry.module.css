@@ -1,0 +1,34 @@
+/* The phone you can press (NothingTry.jsx), on the Nothing X try page. */
+/* Opens flush with the top: the page's own gap for the menu is already in the padding. */
+section.try { scroll-margin-top: 0; }
+.try { --high: calc(100svh - var(--bar) - max(92px, 7.6vw) - 28px); position: relative; display: grid; grid-template-columns: 42vw 1fr; min-height: 100svh; box-sizing: border-box; padding: max(92px, 7.6vw) 9.17vw calc(var(--bar) + 28px); align-items: start; }
+.words { padding-bottom: clamp(0px, calc(7svh - 28px), 3vw); }
+.switch { display: flex; gap: 0 28px; margin-top: 1vw; }
+.switch button { padding: 10px 0; border: 0; background: none; color: inherit; font: 500 clamp(1.0625rem, 1.8vw, 2.25rem)/1.42 var(--np-body); text-underline-offset: 6px; cursor: pointer; }
+.switch button:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+.switch button[aria-pressed='true'] { color: var(--pen); text-decoration: underline; text-decoration-thickness: 2px; }
+.switch button:active { opacity: 0.65; }
+.words .note { max-width: 31vw; margin-top: 1vw; color: #5c584e; font-size: clamp(0.9375rem, 1.1vw, 1.25rem); }
+.phone { position: relative; width: min(100%, var(--high) * 0.454, 26vw); margin: 0 auto; border-radius: 9% / 4.1%; box-shadow: 0 0 0 max(6px, 0.5vw) #161412; background: #000; }
+.phone img { display: block; width: 100%; height: auto; border-radius: 9% / 4.1%; animation: come 0.18s ease; }
+@keyframes come { from { opacity: 0.35; } }
+.phone > button { position: absolute; padding: 0; border: 2px solid rgba(255, 255, 255, 0.75); border-radius: 12px; background: none; cursor: pointer; touch-action: manipulation; }
+.phone > button[data-far] { border: 2px dashed #ff5a4d; }
+.phone > button:hover { background: rgba(255, 255, 255, 0.14); }
+.phone > button:active { background: rgba(255, 255, 255, 0.3); }
+.phone > button:focus-visible { outline: 3px solid #fff; outline-offset: 1px; }
+.phone > button span { position: absolute; bottom: 6px; left: 50%; padding: 1px 10px; border-radius: 4px; background: #faf9f5; color: #161412; font: 500 0.875rem/1.5 var(--np-body); white-space: nowrap; transform: translateX(-50%); }
+:global(html[data-edition='bw']) .phone img { filter: grayscale(1); }
+:global(html[data-edition='bw']) .phone > button[data-far] { border-color: #fff; }
+
+@media (max-width: 760px) and (max-aspect-ratio: 4/5) {
+	.try { display: block; padding: 48px 5.13vw calc(var(--bar) + 28px); }
+	.words { padding: 0; }
+	.switch { margin-top: 1vw; }
+	.switch button { font-size: clamp(1.0625rem, 4.9vw, 2rem); }
+	.words .note { max-width: none; margin: 0 0 6vw; }
+	.phone { width: min(78vw, (100svh - var(--bar) - 32px) * 0.454); }
+}
+/* A phone on its side: the page scrolls past the phone, so its buttons stay big enough. */
+@media (max-height: 520px) { .try { align-items: start; } .phone { width: 230px; } }
+@media (prefers-reduced-motion: reduce) { .phone img { animation: none; } }

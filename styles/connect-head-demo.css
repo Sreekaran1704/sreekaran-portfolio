@@ -5,170 +5,31 @@
    paper is the apps’ dark mode; the Android app has its own layout below.
    ========================================================================== */
 
-/* Each app sits on its own raised stage, so it stands apart from the write-up
-   around it: a tinted panel with an ink border, a hard offset shadow like the
-   site's other print panels, and a "Live prototype" tag set into its top
-   edge. Blue for the Mac app, green for the Android app. A stage lifts a
-   little under the pointer; no transform, because a transformed ancestor
-   would trap the floating windows inside it. */
-.chd-wrap {
-	margin: 2.8rem 0 2.4rem;
-	scroll-margin-top: calc(var(--np-sticky-h, 46px) + 1.5rem);
-}
-
-.chd-stage {
-	--stage: var(--np-ink, #161412);
-	position: relative;
-	top: 0;
-	margin: 0 -1.25rem;
-	padding: 2.4rem 1.5rem 1.5rem;
-	background: color-mix(in srgb, var(--stage) 8%, var(--np-paper, #f7f3ea));
-	border: 1.5px solid var(--np-ink, #161412);
-	box-shadow: 9px 9px 0 var(--np-ink, #161412);
-	transition: top 0.2s ease, box-shadow 0.2s ease;
-}
-
-.chd-stage + .chd-stage {
-	margin-top: 3.4rem;
-}
-
-.chd-stage-android {
-	--stage: var(--c-experience, #2b7a4b);
-}
-
-@media (hover: hover) {
-	.chd-stage:hover {
-		top: -3px;
-		box-shadow: 12px 12px 0 var(--np-ink, #161412);
-	}
-}
-
-.chd-stage-tag {
-	position: absolute;
-	top: 0;
-	left: 1.25rem;
-	display: inline-flex;
-	align-items: center;
-	gap: 0.55rem;
-	margin: 0;
-	padding: 0.45rem 0.85rem;
-	background: var(--stage);
-	border: 1.5px solid var(--np-ink, #161412);
-	box-shadow: 3px 3px 0 var(--np-ink, #161412);
-	font-family: var(--np-label, Inter, sans-serif);
-	font-size: var(--t-small);
-	font-weight: 700;
-	letter-spacing: 0.12em;
-	text-transform: uppercase;
-	color: #fff;
-	transform: translateY(-50%);
-}
-
-.chd-stage-pulse {
-	position: relative;
-	flex: none;
-	width: 0.5rem;
-	height: 0.5rem;
-	border-radius: 50%;
-	background: currentColor;
-}
-
-.chd-stage-pulse::after {
-	content: '';
-	position: absolute;
-	inset: 0;
-	border-radius: 50%;
-	border: 1.5px solid currentColor;
-	animation: chd-stage-pulse 1.6s ease-out infinite;
-}
-
-/* The window bar's download link. A second button, so the colors come from states.css. */
-.reader .pc-demo-bar-actions a.pj-proto-download {
-	color: var(--press);
-	background: transparent;
-	border-color: var(--press);
-}
+/* Each app stands straight on the page's paper, under its own small title. */
+.chd-wrap { margin: 0; scroll-margin-top: calc(var(--np-sticky-h, 46px) + 1.5rem); }
+.chd-stage + .chd-stage { margin-top: 3.4rem; }
+.reader .chd-stage-tag { margin: 0; font-family: var(--np-body); font-size: 1.25rem; font-weight: 500; letter-spacing: 0; line-height: 1.35; color: inherit; }
+.chd-stage:not([data-live]) .chd-main { overflow-y: hidden; }
+.chd-stage .pj-proto-window:not(.is-pip, :fullscreen) { border: 0; background: none; }
+.reader .chd-stage .pj-proto-window:not(.is-pip) .pc-demo-bar { justify-content: flex-end; padding-inline: 0; }
+@media (max-width: 719px) { .reader .chd-stage .pj-proto-window:not(.is-pip) .pc-demo-bar { justify-content: flex-start; } }
+.chd-stage .pj-proto-window:not(.is-pip, :fullscreen) .pj-proto-inner { padding: 1rem 0 0; background: none; }
+.chd-stage .pj-proto-window:not(.is-pip, :fullscreen) .chd { box-shadow: none; }
 
 /* Under the download buttons: versions and requirements. */
-.pj-downloads-note {
-	margin: 0.75rem 0 0;
-	font-family: var(--np-label, Inter, sans-serif);
-	font-size: var(--t-label);
-	letter-spacing: 0.02em;
-	color: var(--np-muted, #5b544a);
-}
 
 /* Under the project title: a pointer down to the prototypes. */
-.pj-try-line {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.6rem;
-	margin-top: 1.1rem;
-	padding: 0.55rem 0.9rem;
-	background: var(--np-sheet);
-	border: 1.5px solid var(--np-ink, #161412);
-	box-shadow: 3px 3px 0 var(--np-ink, #161412);
-	font-family: var(--np-label, Inter, sans-serif);
-	font-size: var(--t-small);
-	font-weight: 600;
-	color: var(--np-ink, #161412);
-	text-decoration: none;
-	transition: box-shadow 0.15s ease, background 0.15s ease;
-}
-
-.pj-try-line .chd-stage-pulse {
-	color: var(--c-status);
-}
-
-.pj-try-line:hover,
-.pj-try-line:focus-visible {
-	background: var(--np-paper-deep);
-	box-shadow: 5px 5px 0 var(--np-ink, #161412);
-}
-
-@keyframes chd-stage-pulse {
-	from { opacity: 0.9; transform: scale(1); }
-	to { opacity: 0; transform: scale(2.6); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.chd-stage,
-	.pj-try-line {
-		transition: none;
-	}
-
-	.chd-stage-pulse::after {
-		animation: none;
-	}
-}
-
-@media (max-width: 719px) {
-	.chd-stage {
-		margin: 0 -0.5rem;
-		padding: 2rem 0.4rem 0.8rem;
-		box-shadow: 5px 5px 0 var(--np-ink, #161412);
-	}
-
-	.chd-stage-tag {
-		left: 0.75rem;
-		font-size: var(--t-label);
-	}
-
-	.pj-try-line {
-		font-size: var(--t-small);
-	}
-}
 
 .chd {
-	--chd-paper: #f4f0e8;
-	--chd-sheet: #fbf9f4;
-	--chd-ink: #1a1917;
-	--chd-shade: #1a1917;
+	--chd-paper: #f4f1e8;
+	--chd-sheet: #faf9f5;
+	--chd-ink: #161412;
+	--chd-shade: #161412;
 	--chd-accent: #c83f28;
 	--chd-soft: rgba(26, 25, 23, 0.68);
 	--chd-faint: rgba(26, 25, 23, 0.16);
-	--chd-serif: 'Source Serif 4', 'New York', Georgia, serif;
-	--chd-sans: Inter, -apple-system, 'Helvetica Neue', sans-serif;
+	--chd-serif: var(--np-body);
+	--chd-sans: var(--np-body);
 
 	position: relative;
 	display: flex;
@@ -185,10 +46,10 @@
 }
 
 .chd[data-theme='dark'] {
-	--chd-paper: #11100f;
-	--chd-sheet: #1a1917;
+	--chd-paper: #161412;
+	--chd-sheet: #161412;
 	--chd-ink: #e7e2d7;
-	--chd-shade: #66635d;
+	--chd-shade: #5c584e;
 	--chd-accent: #e86248;
 	--chd-soft: rgba(231, 226, 215, 0.6);
 	--chd-faint: rgba(231, 226, 215, 0.16);
@@ -245,7 +106,7 @@
 	align-items: center;
 	gap: 0.5rem;
 	margin: 0;
-	font-family: var(--np-label, Inter, sans-serif);
+	font-family: var(--np-label, sans-serif);
 	font-size: var(--t-small);
 	font-weight: 600;
 	letter-spacing: 0.04em;
@@ -258,33 +119,33 @@
 	border-radius: 3px;
 	overflow: hidden;
 }
+/* On the page's own paper, so it looks like the page's other buttons. */
+.chd-theme { border: 1.5px solid #161412; border-radius: 0; }
 
 .chd-theme button,
 .chd-range-picker button {
 	padding: 0.35rem 0.75rem;
 	background: transparent;
 	border: 0;
-	font-family: var(--np-label, Inter, sans-serif);
+	font-family: var(--np-label, sans-serif);
 	font-size: var(--t-label);
 	font-weight: 600;
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
 	color: inherit;
 	cursor: pointer;
 }
 
 .chd-theme button.is-on {
 	background: var(--np-ink, #161412);
-	color: var(--np-paper, #f7f3ea);
+	color: var(--np-paper, #faf9f5);
 }
 
 .chd-caption {
 	margin: 0.9rem 0 0;
-	font-family: var(--np-body, Georgia, serif);
+	font-family: var(--np-body);
 	font-size: var(--t-small);
-	font-style: italic;
+	font-style: normal;
 	text-align: center;
-	color: var(--np-muted, #5b544a);
+	color: var(--np-muted, #5c584e);
 }
 
 /* ---------- Window chrome ---------- */
@@ -383,10 +244,8 @@
 	align-items: center;
 	gap: 6px;
 	font-family: var(--chd-sans);
-	font-size: 9.5px;
+	font-size: 12px;
 	font-weight: 600;
-	letter-spacing: 0.16em;
-	text-transform: uppercase;
 }
 
 .chd-status-name {
@@ -397,7 +256,7 @@
 
 .chd-status-detail {
 	font-size: 12px;
-	font-style: italic;
+	font-style: normal;
 	color: var(--chd-soft);
 }
 
@@ -418,7 +277,6 @@
 	flex: 1;
 	min-width: 0;
 	overflow-y: auto;
-	overscroll-behavior: contain;
 	padding: 26px 32px 28px;
 	background-image: radial-gradient(var(--chd-faint) 0.5px, transparent 0.6px);
 	background-size: 5px 5px;
@@ -459,28 +317,26 @@
 
 .chd-wordmark {
 	display: inline-block;
-	font-family: Superclarendon, 'Clarendon BT', Clarendon, Rockwell, 'Roboto Slab', Georgia, serif;
+	font-family: var(--np-body);
 	font-size: 22px;
 	font-weight: 800;
 	letter-spacing: 0.04em;
 	line-height: 1.1;
-	background: linear-gradient(#8f8f8f 0%, #5e5e5e 45%, #3b3b3b 50%, #666 75%, #4a4a4a 100%);
+	background: linear-gradient(#8f8f8f 0%, #666666 45%, #3b3b3b 50%, #666 75%, #4a4a4a 100%);
 	-webkit-background-clip: text;
 	background-clip: text;
 	color: transparent;
 }
 
 .chd[data-theme='dark'] .chd-wordmark {
-	background-image: linear-gradient(#f5f5f5 0%, #bababa 45%, #8a8a8a 50%, #c9c9c9 75%, #9c9c9c 100%);
+	background-image: linear-gradient(#f2f2f2 0%, #bababa 45%, #8a8a8a 50%, #c9c9c9 75%, #9c9c9c 100%);
 }
 
 .chd-edition {
 	margin-top: 3px;
 	font-family: var(--chd-sans);
-	font-size: 9.5px;
+	font-size: 12px;
 	font-weight: 600;
-	letter-spacing: 0.22em;
-	text-transform: uppercase;
 	color: var(--chd-soft);
 }
 
@@ -507,10 +363,8 @@
 	padding-bottom: 8px;
 	border-bottom: 0.75px solid var(--chd-ink);
 	font-family: var(--chd-sans);
-	font-size: 11px;
+	font-size: 12px;
 	font-weight: 600;
-	letter-spacing: 0.16em;
-	text-transform: uppercase;
 }
 
 .chd-kicker-bare {
@@ -539,7 +393,7 @@
 .chd-page-head p {
 	margin-top: 6px;
 	font-size: 14px;
-	font-style: italic;
+	font-style: normal;
 	color: var(--chd-soft);
 }
 
@@ -557,7 +411,7 @@
 .chd-note,
 .chd-muted {
 	font-size: 12px;
-	font-style: italic;
+	font-style: normal;
 	color: var(--chd-soft);
 }
 
@@ -587,7 +441,7 @@
 .chd-row-detail {
 	margin-top: 2px;
 	font-family: var(--chd-sans);
-	font-size: 11.5px;
+	font-size: 12px;
 	color: var(--chd-soft);
 }
 
@@ -793,7 +647,7 @@
 .chd-dateline {
 	margin-top: 3px;
 	font-size: 12.5px;
-	font-style: italic;
+	font-style: normal;
 	color: var(--chd-soft);
 }
 
@@ -809,10 +663,8 @@
 	border: 1px solid var(--chd-soft);
 	border-radius: 3px;
 	font-family: var(--chd-sans);
-	font-size: 10px;
+	font-size: 12px;
 	font-weight: 600;
-	letter-spacing: 0.14em;
-	text-transform: uppercase;
 }
 
 /* ---------- Now playing ---------- */
@@ -852,17 +704,15 @@
 
 .chd-np-artist {
 	font-size: 13px;
-	font-style: italic;
+	font-style: normal;
 	color: var(--chd-soft);
 }
 
 .chd-np-source {
 	margin-top: 4px;
 	font-family: var(--chd-sans);
-	font-size: 9.5px;
+	font-size: 12px;
 	font-weight: 600;
-	letter-spacing: 0.14em;
-	text-transform: uppercase;
 	color: var(--chd-soft);
 }
 
@@ -896,7 +746,7 @@
 	display: flex;
 	align-items: center;
 	gap: 10px;
-	font-size: 11px;
+	font-size: 12px;
 	font-variant-numeric: tabular-nums;
 	color: var(--chd-soft);
 }
@@ -968,7 +818,7 @@
 
 .chd-mode-sub {
 	font-family: var(--chd-sans);
-	font-size: 11px;
+	font-size: 12px;
 	opacity: 0.7;
 }
 
@@ -1059,11 +909,9 @@
 	border: 0.75px solid var(--chd-soft);
 	border-radius: 2px;
 	font-family: var(--chd-sans);
-	font-size: 9px;
+	font-size: 12px;
 	font-style: normal;
 	font-weight: 600;
-	letter-spacing: 0.12em;
-	text-transform: uppercase;
 	vertical-align: 2px;
 }
 
@@ -1079,10 +927,8 @@
 	align-items: center;
 	gap: 6px;
 	font-family: var(--chd-sans);
-	font-size: 10px;
+	font-size: 12px;
 	font-weight: 600;
-	letter-spacing: 0.14em;
-	text-transform: uppercase;
 }
 
 /* ---------- Equalizer ---------- */
@@ -1170,7 +1016,7 @@
 	background: var(--chd-ink);
 	border-radius: 2px;
 	color: var(--chd-sheet);
-	font-size: 11px;
+	font-size: 12px;
 	font-style: normal;
 	font-weight: 500;
 	transform: translateX(-50%);
@@ -1182,7 +1028,7 @@
 	display: flex;
 	margin-top: 4px;
 	font-family: var(--chd-sans);
-	font-size: 9px;
+	font-size: 12px;
 	font-weight: 500;
 	color: var(--chd-soft);
 }
@@ -1283,10 +1129,8 @@
 .chd-fader-label {
 	height: 16px;
 	font-family: var(--chd-sans);
-	font-size: 9.5px;
+	font-size: 12px;
 	font-weight: 600;
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
 	color: var(--chd-soft);
 	white-space: nowrap;
 }
@@ -1306,7 +1150,7 @@
 }
 
 .chd-stat .chd-kicker {
-	font-size: 10px;
+	font-size: 12px;
 }
 
 .chd-stat p {
@@ -1325,7 +1169,7 @@
 .chd-readout {
 	min-height: 1.2em;
 	font-size: 12px;
-	font-style: italic;
+	font-style: normal;
 	color: var(--chd-soft);
 }
 
@@ -1388,7 +1232,7 @@
 	right: 0;
 	margin-top: -16px;
 	font-family: var(--chd-sans);
-	font-size: 10px;
+	font-size: 12px;
 	font-weight: 600;
 	color: var(--chd-accent);
 }
@@ -1417,7 +1261,7 @@
 	flex: 1;
 	overflow: hidden;
 	font-size: 12px;
-	font-style: italic;
+	font-style: normal;
 	color: var(--chd-soft);
 	white-space: nowrap;
 	text-overflow: ellipsis;
@@ -1622,8 +1466,7 @@
 }
 
 .chd.is-android .chd-edition {
-	font-size: 8.5px;
-	letter-spacing: 0.16em;
+	font-size: 12px;
 }
 
 /* Dial beside the figures, as on the Android home page; Power off below. */
@@ -1660,8 +1503,7 @@
 	grid-column: 1 / -1;
 	justify-self: end;
 	padding: 6px 12px;
-	font-size: 11px;
-	letter-spacing: 0.08em;
+	font-size: 12px;
 	text-transform: none;
 }
 
@@ -1710,7 +1552,7 @@
 }
 
 .chd.is-android .chd-fader-label {
-	font-size: 8.5px;
+	font-size: 12px;
 	letter-spacing: 0.04em;
 }
 
@@ -1750,10 +1592,8 @@
 
 .chd.is-android .chd-tabs > button span {
 	font-family: var(--chd-sans);
-	font-size: 9px;
+	font-size: 12px;
 	font-weight: 600;
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
 }
 
 .chd.is-android .chd-tabs > button.is-on {
@@ -1789,10 +1629,8 @@
 
 .chd.is-android .chd-more span {
 	font-family: var(--chd-sans);
-	font-size: 9.5px;
+	font-size: 12px;
 	font-weight: 600;
-	letter-spacing: 0.12em;
-	text-transform: uppercase;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1895,15 +1733,25 @@
 	height: min(var(--proto-h), 100%);
 }
 
+/* The phone app is pressed with a finger: every control is at least 44px tall. */
+.chd-theme button { min-height: 44px; padding-inline: 1rem; font-family: var(--np-body); font-size: 0.9375rem; font-weight: 500; }
+.chd.is-android :is(.chd-btn, .chd-select, .chd-power, .chd-presets button, .chd-range-picker button) { min-height: 44px; }
+.chd.is-android .chd-link { min-height: 44px; padding: 0 2px; }
+.chd.is-android .chd-np-controls button { width: 44px; height: 44px; }
+.chd.is-android .chd-curve-point button { inset: -19px; }
+.chd.is-android .chd-range { height: 44px; }
+.chd.is-mac .chd-np-controls button { width: 36px; height: 36px; }
+.chd.is-mac .chd-np-controls button.is-main { width: 44px; height: 44px; }
+.chd.is-mac .chd-link { min-height: 32px; }
+.chd.is-android .chd-switch { overflow: visible; }
+.chd.is-android .chd-switch::after { content: ''; position: absolute; inset: -13px -6px; }
+
 /* Phones get the Android app only: the Mac window needs the width. */
 @media (max-width: 719px) {
 	.chd-stage-mac {
 		display: none;
 	}
 
-	.chd-android-window .pj-proto-inner {
-		padding: 0.75rem 0.3rem;
-	}
 
 	.pj-proto-inner > .chd.is-android {
 		height: min(var(--proto-h), 80vh);

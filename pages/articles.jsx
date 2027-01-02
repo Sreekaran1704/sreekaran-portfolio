@@ -1,4 +1,4 @@
-import ArticlesGrid from '../components/articles/ArticlesGrid';
+import Writing from '../components/articles/Writing';
 import PagesMetaHead from '../components/PagesMetaHead';
 
 function articles() {
@@ -7,7 +7,7 @@ function articles() {
 			<PagesMetaHead title="Articles" />
 
 			<div>
-				<ArticlesGrid />
+				<Writing />
 			</div>
 		</div>
 	);

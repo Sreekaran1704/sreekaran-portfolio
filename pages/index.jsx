@@ -1,17 +1,16 @@
 import AppBanner from '../components/shared/AppBanner';
 import Byline from '../components/home/Byline';
 import ProjectsGrid from '../components/projects/ProjectsGrid';
-import ArticlesGrid from '../components/articles/ArticlesGrid';
+import Writing from '../components/articles/Writing';
 import Skills from '../components/about/Skills';
-import Experience from '../components/about/Experience';
+import Experience from '../components/experience/Experience';
 import PagesMetaHead from '../components/PagesMetaHead';
-import AboutMe from '../components/about/AboutMeBio';
+import AboutMe from '../components/about/About';
 import ContactDetails from '../components/contact/ContactDetails';
-import { getProjectCards } from '../lib/projectCards';
 
-// The paper reads as a story: the strongest work, how it was made, then the
-// person. The proof is not a section: each number sits beside its own work.
-export default function Home({ projects }) {
+// The paper reads as a story: who I am, where I have worked, what I made, then
+// the person. The proof is not a section: each number sits beside its own work.
+export default function Home() {
 	return (
 		<div>
 			<PagesMetaHead title="Sreekaran Reddy" />
@@ -24,12 +23,12 @@ export default function Home({ projects }) {
 				<Byline />
 			</section>
 
-			<section id="projects">
-				<ProjectsGrid projects={projects} />
-			</section>
-
 			<section id="experience">
 				<Experience />
+			</section>
+
+			<section id="projects">
+				<ProjectsGrid />
 			</section>
 
 			<section id="about">
@@ -37,7 +36,7 @@ export default function Home({ projects }) {
 			</section>
 
 			<section id="articles">
-				<ArticlesGrid />
+				<Writing />
 			</section>
 
 			<section id="skills">
@@ -49,8 +48,4 @@ export default function Home({ projects }) {
 			</section>
 		</div>
 	);
-}
-
-export function getStaticProps() {
-	return { props: { projects: getProjectCards() } };
 }

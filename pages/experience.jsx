@@ -1,4 +1,4 @@
-import Experience from '../components/about/Experience';
+import Experience from '../components/experience/Experience';
 import PagesMetaHead from '../components/PagesMetaHead';
 
 function experience() {
